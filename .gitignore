@@ -20,6 +20,14 @@ ehthumbs.db
 .env.*
 *.log
 
+# OAuth & credential files
+credentials.json
+token.json
+client_secret*.json
+*.oauth*
+.gdrive-*
+.vercel/
+
 # Dependencies & build output
 node_modules/
 dist/
