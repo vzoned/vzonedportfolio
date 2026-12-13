@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
