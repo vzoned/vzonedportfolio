@@ -759,16 +759,17 @@
     .hero-content {
       position: relative;
       z-index: 10;
-      max-width: 620px;
+      max-width: 680px;
+      padding-top: 40px;
     }
     .hero-meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
-    .exp-badge, .timecode-pill {
+    .exp-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -781,7 +782,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--text-primary);
     }
     .exp-badge .dot {
@@ -791,40 +792,32 @@
       background: #22c55e;
       box-shadow: 0 0 10px #22c55e;
     }
-    .timecode-pill { color: var(--text-muted); }
 
     .sub-services {
       display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
+      font-size: 10.5px;
+      letter-spacing: 0.36em;
       text-transform: uppercase;
-      color: var(--accent-primary);
-      margin-bottom: 14px;
+      color: var(--vz-purple);
+      font-weight: 600;
+      margin-bottom: 22px;
     }
     .tall-heading {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(4.6rem, 11.5vw, 9.6rem);
-      line-height: 0.84;
-      letter-spacing: 0.02em;
+      font-size: clamp(4.5rem, 12vw, 11rem);
+      line-height: 0.82;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
       color: var(--text-primary);
       user-select: none;
       transition: text-shadow 0.12s linear;
     }
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
 
-    /* 13-Logo Seamless Edge-Faded Software Marquee */
+    /* Seamless Edge-Faded Software Logo Marquee (Clean & Crisp) */
     .software-carousel-container {
-      margin-top: 32px;
+      margin-top: 38px;
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
       overflow: hidden;
       position: relative;
       mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
@@ -833,27 +826,34 @@
     .software-track {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 34px;
       width: max-content;
-      animation: scrollLogos 26s linear infinite;
+      animation: scrollLogos 22s linear infinite;
     }
     .software-track:hover { animation-play-state: paused; }
     .sw-chip {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
+      height: 40px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px;
       flex-shrink: 0;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.28s var(--ease-apple), filter 0.28s ease;
     }
-    .sw-chip:hover { transform: translateY(-3px) scale(1.08); border-color: var(--accent-primary); }
-    .sw-chip img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sw-chip:hover { transform: translateY(-3px) scale(1.18); }
+    .sw-chip img {
+      height: 36px;
+      width: auto;
+      max-width: 44px;
+      object-fit: contain;
+      display: block;
+      opacity: 0.88;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .sw-chip:hover img {
+      opacity: 1;
+      filter: drop-shadow(0 6px 14px rgba(157, 80, 187, 0.55));
+    }
     @keyframes scrollLogos {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -864,8 +864,8 @@
       position: absolute;
       top: 0;
       right: 0;
-      width: 56%;
-      height: 100%;
+      width: 60%;
+      height: 100vh;
       z-index: 2;
       overflow: hidden;
     }
@@ -1327,28 +1327,31 @@
     }
     .clients-logo-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 36px 26px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 32px 28px;
       align-items: center;
       justify-items: center;
     }
     .client-logo-bare {
-      height: 64px;
-      max-width: 150px;
+      height: 76px;
+      max-width: 168px;
       width: 100%;
       object-fit: contain;
       display: block;
+      border-radius: 14px;
+      padding: 6px;
       background: transparent;
       border: none;
       box-shadow: none;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.38));
       opacity: 0;
       transform: translateX(38px);
       transition: opacity 0.85s var(--ease-apple), transform 0.85s var(--ease-apple), filter 0.3s ease;
       will-change: opacity, transform;
     }
     .client-logo-bare.pan-left { transform: translateX(-38px); }
-    .client-logo-bare.in-view { opacity: 0.92; transform: translateX(0); }
-    .client-logo-bare.in-view:hover { opacity: 1; transform: scale(1.09); }
+    .client-logo-bare.in-view { opacity: 0.96; transform: translateX(0); }
+    .client-logo-bare.in-view:hover { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 10px 24px rgba(157, 80, 187, 0.4)); }
 
     /* =========================================================================
        12. EDITORIAL WORKFLOW 3D PARALLAX (#editorial)
@@ -1823,18 +1826,12 @@
               <span class="dot"></span>
               <span><span id="exp-counter">48</span>+ MONTHS EXPERIENCE</span>
             </div>
-            <div class="timecode-pill" id="nleTimecode">00:00:00:00 · 24FPS</div>
           </div>
 
-          <span class="sub-services">Video Editor • Graphic Designer • Social Media Manager • Creative Head • Content Creator</span>
+          <span class="sub-services">Video Editor • Graphic Designer • Social Media Manager • Content Creator</span>
           <h1 class="tall-heading dynamic-glow">VAIBHAV<br>PATIL</h1>
 
-          <div class="hero-cta-row">
-            <button type="button" class="btn-primary-vz magnetic-btn" id="heroWatchReelsBtn">▶ WATCH REELS</button>
-            <a href="#work" class="btn-ghost-vz magnetic-btn">EXPLORE 3D ORBIT</a>
-          </div>
-
-          <!-- 13 Verified Software Logos (Seamless Edge-Faded Marquee) -->
+          <!-- Verified Software Logos (Seamless Edge-Faded Marquee) -->
           <div class="software-carousel-container" aria-label="Software Stack">
             <div class="software-track" id="heroSoftwareTrack"></div>
           </div>
@@ -2835,8 +2832,8 @@
         if (!grid) return;
 
         grid.innerHTML = CLIENTS.map((c, idx) => {
-          const rowAlt = Math.floor(idx / 7) % 2 === 1 ? 'pan-left' : '';
-          const delay = (idx % 7) * 75;
+          const rowAlt = Math.floor(idx / 5) % 2 === 1 ? 'pan-left' : '';
+          const delay = (idx % 5) * 75;
           return `
             <img
               class="client-logo-bare ${rowAlt}"
@@ -3239,9 +3236,9 @@
         });
 
         // Reels, Modals, Asset Manager & Retro TV Easter Egg
-        document.getElementById('openReels').addEventListener('click', openReelOverlay);
-        document.getElementById('heroWatchReelsBtn').addEventListener('click', openReelOverlay);
-        document.getElementById('rankingWatchBtn').addEventListener('click', openReelOverlay);
+        document.getElementById('openReels')?.addEventListener('click', openReelOverlay);
+        document.getElementById('heroWatchReelsBtn')?.addEventListener('click', openReelOverlay);
+        document.getElementById('rankingWatchBtn')?.addEventListener('click', openReelOverlay);
         document.getElementById('closeReels').addEventListener('click', closeReelOverlay);
         document.getElementById('vzModalClose').addEventListener('click', closeVzModal);
         document.getElementById('vzModal').addEventListener('click', (e) => { if (e.target.id === 'vzModal') closeVzModal(); });
