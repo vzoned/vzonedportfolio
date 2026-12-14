@@ -1,156 +1,3256 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaibhav Patil | VZONED — Turning Visions</title>
 
-  <title>Vaibhav Patil | Creative Director</title>
+  <!-- Google Fonts: Bebas Neue, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Early Google Drive Image Fallback Pipeline (Runs before any <img> parses) -->
+  <script>
+    window.vzImgFallback = function (img, fileId, label) {
+      if (!img) return;
+      const step = Number(img.dataset.fbStep || '0');
+      if (step === 0 && fileId) {
+        img.dataset.fbStep = '1';
+        img.src = 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w800';
+      } else if (step === 1 && fileId) {
+        img.dataset.fbStep = '2';
+        img.src = 'https://drive.google.com/uc?export=view&id=' + fileId;
+      } else {
+        img.onerror = null;
+        const safeText = String(label || 'VZ').replace(/[^a-zA-Z0-9 ]/g, '').trim();
+        const words = safeText.split(/\s+/).filter(Boolean);
+        const initials = words.length >= 2
+          ? (words[0][0] + words[1][0]).toUpperCase()
+          : (safeText.slice(0, 2) || 'VZ').toUpperCase();
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#9d50bb"/><stop offset="100%" stop-color="#1e1b38"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="120" height="120" rx="22" fill="url(#g)"/>' +
+          '<text x="60" y="72" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-weight="700" font-size="38">' +
+          initials + '</text></svg>';
+        img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+    };
+  </script>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & 4 DYNAMIC THEMES
+    ========================================================================= */
+    :root {
+      --vz-purple: #9d50bb;
+      --vz-purple-dark: #7d3f96;
+      --vz-purple-light: #c084fc;
+      --vz-emerald: #22c55e;
+      --ease-apple: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="Stylesheet/style.css" />
+      /* Default Theme: Neon City (Dark Grey / Deep Blue + Apple Tinted Glass) */
+      --surface-bg: #05070b;
+      --text-primary: #f3f5f8;
+      --text-secondary: rgba(243, 245, 248, 0.72);
+      --text-muted: rgba(243, 245, 248, 0.48);
+      --accent-primary: #c084fc;
+      --accent-secondary: #9d50bb;
+      --glass-bg: rgba(16, 20, 32, 0.56);
+      --glass-hover: rgba(26, 32, 48, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --nav-bg: rgba(5, 7, 11, 0.74);
+      --ambient-grad: radial-gradient(circle at 22% 18%, rgba(157, 80, 187, 0.14) 0%, transparent 48%),
+                      radial-gradient(circle at 80% 78%, rgba(34, 197, 94, 0.08) 0%, transparent 46%),
+                      linear-gradient(150deg, #05070b 0%, #0a0f1d 55%, #060912 100%);
+    }
+
+    body.sunset-gold {
+      --surface-bg: #110907;
+      --text-primary: #fff7ed;
+      --text-secondary: rgba(255, 237, 213, 0.76);
+      --text-muted: rgba(255, 237, 213, 0.5);
+      --accent-primary: #f59e0b;
+      --accent-secondary: #ec4899;
+      --glass-bg: rgba(34, 18, 16, 0.58);
+      --glass-hover: rgba(48, 24, 20, 0.74);
+      --glass-border: rgba(251, 191, 36, 0.18);
+      --nav-bg: rgba(17, 9, 7, 0.78);
+      --ambient-grad: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.2) 0%, transparent 48%),
+                      radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.16) 0%, transparent 50%),
+                      linear-gradient(150deg, #110907 0%, #221016 55%, #120c09 100%);
+    }
+
+    body.midnight-blue {
+      --surface-bg: #060c18;
+      --text-primary: #f5f8ff;
+      --text-secondary: rgba(226, 232, 240, 0.76);
+      --text-muted: rgba(226, 232, 240, 0.5);
+      --accent-primary: #6a8aff;
+      --accent-secondary: #9d50bb;
+      --glass-bg: rgba(14, 24, 48, 0.58);
+      --glass-hover: rgba(22, 36, 68, 0.74);
+      --glass-border: rgba(106, 138, 255, 0.2);
+      --nav-bg: rgba(6, 12, 24, 0.8);
+      --ambient-grad: radial-gradient(circle at 80% 18%, rgba(106, 138, 255, 0.22) 0%, transparent 48%),
+                      radial-gradient(circle at 20% 78%, rgba(157, 80, 187, 0.18) 0%, transparent 50%),
+                      linear-gradient(150deg, #060c18 0%, #0d1b38 55%, #070d19 100%);
+    }
+
+    body.silver-screen {
+      --surface-bg: #f3f5f8;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #7d3f96;
+      --accent-secondary: #9d50bb;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-hover: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(15, 23, 42, 0.12);
+      --nav-bg: rgba(243, 245, 248, 0.84);
+      --ambient-grad: radial-gradient(circle at 20% 20%, rgba(157, 80, 187, 0.12) 0%, transparent 45%),
+                      radial-gradient(circle at 82% 76%, rgba(106, 138, 255, 0.14) 0%, transparent 48%),
+                      linear-gradient(150deg, #f3f5f8 0%, #e8edf6 55%, #f5f2f9 100%);
+    }
+
+    /* =========================================================================
+       2. RESET, GLOBAL BACKGROUND & UTILITIES
+    ========================================================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.35s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+
+    .bg-placeholder {
+      position: fixed;
+      inset: 0;
+      background: var(--ambient-grad);
+      z-index: -999;
+      pointer-events: none;
+      transition: background 0.5s ease;
+    }
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.75) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--vz-purple), var(--accent-primary));
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .section-pad { padding: 92px 0; position: relative; }
+    .section-head-center { text-align: center; margin-bottom: 46px; }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      letter-spacing: 0.08em;
+      line-height: 0.98;
+      color: var(--text-primary);
+    }
+    .section-sub {
+      max-width: 560px;
+      margin: 10px auto 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .section-head-row .section-sub { margin: 8px 0 0; }
+
+    /* Shared Buttons & Filter Pills */
+    .btn-primary-vz {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(157, 80, 187, 0.34);
+      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s ease;
+    }
+    .btn-primary-vz:hover {
+      box-shadow: 0 12px 30px rgba(157, 80, 187, 0.55);
+      transform: translateY(-2px);
+    }
+    .btn-ghost-vz {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-apple), border-color 0.25s ease, background 0.25s ease;
+    }
+    .btn-ghost-vz:hover {
+      border-color: var(--accent-primary);
+      background: var(--glass-hover);
+      transform: translateY(-2px);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .filter-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .magnetic-btn { will-change: transform; }
+
+    /* =========================================================================
+       3. GLASSMORPHIC NAVBAR, THEME PILL & HIRE ME DOCK + PAGE BLUR
+    ========================================================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      inset-x: 0;
+      z-index: 2000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      transition: transform 0.4s var(--ease-apple);
+    }
+    .navbar-hidden { transform: translateY(-100%); }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-brand img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.42));
+      transition: transform 0.25s ease;
+    }
+    .nav-brand:hover img { transform: scale(1.04); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 18px;
+    }
+    .nav-links a {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      transition: color 0.22s ease;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .theme-btn.active {
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #ffffff;
+    }
+    .shuffle-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      transition: all 0.22s ease;
+    }
+    .shuffle-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); transform: rotate(90deg); }
+
+    /* Purple Gradient Capsule HIRE ME + Hover Dock */
+    .hire-me-container { position: relative; }
+    .hire-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 16px rgba(157, 80, 187, 0.38);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hire-btn:hover { box-shadow: 0 6px 24px rgba(157, 80, 187, 0.6); transform: translateY(-1px); }
+
+    .hire-dock {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 18px;
+      background: rgba(10, 13, 22, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .hire-me-container::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 160px;
+      height: 16px;
+    }
+    .hire-me-container:hover .hire-dock,
+    .hire-me-container:focus-within .hire-dock {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .hire-dock-link {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s ease;
+    }
+    .hire-dock-link svg { width: 18px; height: 18px; display: block; }
+    .hire-dock-link:hover { transform: scale(1.28) translateY(-4px); background: var(--vz-purple); }
+
+    /* Full-page cinematic blur on HIRE ME hover */
+    main, footer { transition: filter 0.45s ease; }
+    body:has(.hire-me-container:hover) main,
+    body:has(.hire-me-container:hover) footer {
+      filter: blur(12px) brightness(0.55);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .mobile-drawer {
+      display: none;
+      padding: 14px 22px 20px;
+      border-top: 1px solid var(--glass-border);
+      background: var(--nav-bg);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-bottom: 14px;
+    }
+    .mobile-drawer-links a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       4. PERSISTENT FLOATING WATCH REELS FAB & VERTICAL REEL-STREAM PORTAL
+    ========================================================================= */
+    .reel-trigger-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 8800;
+    }
+    .reel-fab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      background: rgba(10, 12, 20, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(157, 80, 187, 0.4);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .reel-fab:hover { background: var(--vz-purple); transform: scale(1.05); }
+    .pulse-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      animation: pulseRing 2.2s infinite ease-out;
+      pointer-events: none;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+
+    body.reel-open > *:not(#reels):not(#vzToast) {
+      filter: blur(16px) brightness(0.45);
+      pointer-events: none;
+    }
+    .reel-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(5, 7, 11, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px);
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-apple), visibility 0.35s ease;
+    }
+    .reel-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .reel-header-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 96px);
+      overflow-x: auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(12, 16, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      scrollbar-width: none;
+    }
+    .reel-header-bar::-webkit-scrollbar { display: none; }
+    .reel-filter-pill {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .reel-filter-pill.active, .reel-filter-pill:hover {
+      background: var(--vz-purple);
+      color: #ffffff;
+    }
+    .reel-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 9650;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 16, 26, 0.88);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .reel-close:hover { background: var(--vz-purple); transform: rotate(90deg); }
+
+    .reel-container {
+      height: 100dvh;
+      width: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .reel-container::-webkit-scrollbar { display: none; }
+    .reel {
+      height: 100dvh;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 14px 20px;
+    }
+    .reel-frame-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 780px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #05070b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+    .reel-poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      filter: blur(4px);
+    }
+    .reel-iframe-slot {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    .reel-iframe-slot iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .reel-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .reel-tag-pill, .reel-drive-link {
+      pointer-events: auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(5, 7, 11, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: #ffffff;
+    }
+    .reel-drive-link:hover { border-color: var(--vz-purple-light); color: var(--vz-purple-light); }
+    .reel-ui {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      padding: 52px 16px 16px;
+      background: linear-gradient(to top, rgba(5, 7, 11, 0.92) 15%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .reel-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+    .reel-info p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--vz-purple-light);
+      margin-top: 2px;
+    }
+    .reel-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .reel-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 12, 20, 0.78);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .reel-action-btn:hover { transform: scale(1.06); border-color: var(--vz-purple-light); }
+    .reel-like-btn.active { background: #ec4899; border-color: #ec4899; }
+    .reel-create-btn { background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%); border-color: transparent; }
+
+    /* =========================================================================
+       5. HERO & IDENTITY SECTION (#hero) + 60FPS LIQUID GLASS CANVAS
+    ========================================================================= */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 88px 0 44px;
+    }
+    #liquidCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 620px;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .exp-badge, .timecode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+    }
+    .exp-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+    .timecode-pill { color: var(--text-muted); }
+
+    .sub-services {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 14px;
+    }
+    .tall-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.6rem, 11.5vw, 9.6rem);
+      line-height: 0.84;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      user-select: none;
+      transition: text-shadow 0.12s linear;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* 13-Logo Seamless Edge-Faded Software Marquee */
+    .software-carousel-container {
+      margin-top: 32px;
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+    }
+    .software-track {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: max-content;
+      animation: scrollLogos 26s linear infinite;
+    }
+    .software-track:hover { animation-play-state: paused; }
+    .sw-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .sw-chip:hover { transform: translateY(-3px) scale(1.08); border-color: var(--accent-primary); }
+    .sw-chip img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    @keyframes scrollLogos {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Right-Aligned Hero Portrait + 40% Left-Edge Transparency Fade + macOS Social Dock */
+    .hero-image-wrapper {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 56%;
+      height: 100%;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .hero-img-full {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: blur(18px) grayscale(100%);
+      transform: translateX(90px);
+      mask-image: linear-gradient(to right, transparent 0%, black 40%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40%);
+      transition: transform 1.2s var(--ease-apple), filter 1.2s var(--ease-apple);
+    }
+    .hero-img-full.revealed {
+      filter: blur(0px) grayscale(0%);
+      transform: translateX(0);
+    }
+    .hero-image-wrapper:hover .hero-img-full.revealed {
+      transform: scale(1.1);
+      transition-duration: 0.7s;
+    }
+    .social-dock {
+      position: absolute;
+      bottom: 8%;
+      right: 6%;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px;
+      border-radius: 20px;
+      background: rgba(12, 16, 26, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .dock-item {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dock-item svg { width: 20px; height: 20px; display: block; }
+    .dock-item:hover {
+      transform: scale(1.38) translateY(-10px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .dock-item:active {
+      background: #000000;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.85);
+      transform: scale(0.92);
+    }
+
+    /* =========================================================================
+       6. 3D VISUAL PORTFOLIO ORBIT (#work) + GHOST TRIVIA HUD
+    ========================================================================= */
+    .carousel-section {
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-wrapper {
+      perspective: 2200px;
+      position: relative;
+      width: 100%;
+      height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      margin-top: 20px;
+    }
+    .center-cutout {
+      position: absolute;
+      width: 280px;
+      height: 400px;
+      z-index: 40;
+      pointer-events: none;
+      transform: translateZ(90px) scale(1.06);
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.65));
+    }
+    .center-cutout img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .floating-carousel {
+      position: absolute;
+      width: 205px;
+      height: 295px;
+      transform-style: preserve-3d;
+      animation: rotateOrbit 42s infinite linear;
+    }
+    .floating-carousel.slow-mo { animation-play-state: paused; }
+    .orbit-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: rgba(12, 16, 26, 0.72);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .orbit-card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 36px rgba(157, 80, 187, 0.45);
+    }
+    .orbit-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.88;
+      transition: opacity 0.25s ease, transform 0.4s ease;
+    }
+    .orbit-card:hover img { opacity: 1; transform: scale(1.06); }
+    .orbit-card:nth-child(1) { transform: rotateY(0deg) translateZ(480px); }
+    .orbit-card:nth-child(2) { transform: rotateY(51.43deg) translateZ(480px); }
+    .orbit-card:nth-child(3) { transform: rotateY(102.86deg) translateZ(480px); }
+    .orbit-card:nth-child(4) { transform: rotateY(154.29deg) translateZ(480px); }
+    .orbit-card:nth-child(5) { transform: rotateY(205.71deg) translateZ(480px); }
+    .orbit-card:nth-child(6) { transform: rotateY(257.14deg) translateZ(480px); }
+    .orbit-card:nth-child(7) { transform: rotateY(308.57deg) translateZ(480px); }
+    @keyframes rotateOrbit {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .trivia-hud {
+      max-width: 560px;
+      margin: 22px auto 0;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: center;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .trivia-hud.active { border-color: var(--accent-primary); transform: translateY(-2px); }
+    .trivia-hud-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+    .trivia-hud-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       7. SILENT CINEMA (#cinema) — HORIZONTAL LONG-FORM SHOWCASE
+    ========================================================================= */
+    .cinema-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 6px 4px 18px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: var(--vz-purple) transparent;
+    }
+    .cinema-card {
+      flex: 0 0 360px;
+      scroll-snap-align: start;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-apple), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cinema-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .cinema-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a0d16;
+      overflow: hidden;
+    }
+    .cinema-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.75) brightness(0.86);
+      transition: transform 0.55s var(--ease-apple), filter 0.4s ease;
+    }
+    .cinema-card:hover .cinema-thumb img {
+      transform: scale(1.06);
+      filter: saturate(1.1) brightness(1);
+    }
+    .cinema-watch-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(5, 7, 11, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      backdrop-filter: blur(10px);
+      transition: background 0.25s ease;
+    }
+    .cinema-card:hover .cinema-watch-pill { background: var(--vz-purple); border-color: transparent; }
+    .cinema-body { padding: 16px 18px 18px; }
+    .cinema-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+    .cinema-body h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      margin: 4px 0 4px;
+      color: var(--text-primary);
+    }
+    .cinema-body p { font-size: 12px; color: var(--text-muted); }
+
+    /* =========================================================================
+       8. PEOPLE'S CHOICE RANKING (#ranking) — LIVE SORTED BY LIKES
+    ========================================================================= */
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .rank-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s var(--ease-apple), border-color 0.28s ease;
+    }
+    .rank-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
+    .rank-thumb {
+      position: relative;
+      aspect-ratio: 9 / 12;
+      background: #080b14;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .rank-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .rank-card:hover .rank-thumb img { transform: scale(1.06); }
+    .rank-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    .rank-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .rank-body h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      line-height: 1.08;
+    }
+    .rank-meta { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--text-muted); }
+    .rank-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rank-like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .rank-like-btn.active { background: #ec4899; border-color: #ec4899; color: #ffffff; }
+    .rank-play-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rank-play-btn:hover { text-decoration: underline; }
+
+    /* =========================================================================
+       9. SKILLSET (#skillset) — CLEAN PROFICIENCY SUITE
+    ========================================================================= */
+    .skillset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .skill-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.28s var(--ease-apple), border-color 0.28s ease;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: var(--accent-primary); }
+    .skill-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .skill-top h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+    .skill-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+    .skill-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--vz-purple), var(--accent-primary));
+      transition: width 1s var(--ease-apple);
+    }
+    .skill-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; flex: 1; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .skill-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* =========================================================================
+       10. CAREER JOURNEY — SIMPLIFIED MINIMAL TIMELINE (#journey)
+    ========================================================================= */
+    .journey-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--glass-border);
+    }
+    .journey-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 24px;
+      padding: 22px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      align-items: baseline;
+      transition: background 0.25s ease, padding-left 0.25s ease;
+    }
+    .journey-row:hover {
+      background: rgba(157, 80, 187, 0.05);
+      padding-left: 18px;
+    }
+    .journey-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+    }
+    .journey-main h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+    .journey-main h3 span {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--text-secondary);
+      margin-left: 8px;
+    }
+    .journey-main p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 5px;
+    }
+
+    /* =========================================================================
+       11. DELIVERED SUCCESSFULLY FOR THESE CLIENTS (#clients)
+           STRICTLY LOGOS ONLY · NO NAMES · NO BG · NO LIQUID GLASS · FADE-PAN
+    ========================================================================= */
+    .clients-clean-section {
+      padding: 92px 0;
+      background: transparent;
+    }
+    .clients-logo-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 36px 26px;
+      align-items: center;
+      justify-items: center;
+    }
+    .client-logo-bare {
+      height: 64px;
+      max-width: 150px;
+      width: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      opacity: 0;
+      transform: translateX(38px);
+      transition: opacity 0.85s var(--ease-apple), transform 0.85s var(--ease-apple), filter 0.3s ease;
+      will-change: opacity, transform;
+    }
+    .client-logo-bare.pan-left { transform: translateX(-38px); }
+    .client-logo-bare.in-view { opacity: 0.92; transform: translateX(0); }
+    .client-logo-bare.in-view:hover { opacity: 1; transform: scale(1.09); }
+
+    /* =========================================================================
+       12. EDITORIAL WORKFLOW 3D PARALLAX (#editorial)
+    ========================================================================= */
+    .editorial-section {
+      position: relative;
+      padding: 110px 0;
+      overflow: hidden;
+    }
+    .editorial-bg-fade {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(157, 80, 187, 0.14) 0%, transparent 72%);
+      mask-image: linear-gradient(to top, black 25%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 25%, transparent 100%);
+      pointer-events: none;
+    }
+    .story-ui-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .ui-swatches { display: inline-flex; gap: 6px; }
+    .ui-swatches span { width: 14px; height: 14px; border-radius: 3px; display: block; }
+    .collage-wrapper3d {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .fan-card {
+      position: absolute;
+      width: 175px;
+      height: 265px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      will-change: transform;
+    }
+    .fan-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.78; display: block; }
+    .fan-1 { left: 14%; top: 14%; transform: rotate(-16deg); z-index: 1; }
+    .fan-2 { left: 28%; top: 6%; transform: rotate(-6deg); z-index: 2; }
+    .fan-3 { right: 28%; top: 6%; transform: rotate(6deg); z-index: 2; }
+    .fan-4 { right: 14%; top: 14%; transform: rotate(16deg); z-index: 1; }
+    .main-subject-3d {
+      position: relative;
+      z-index: 10;
+      width: 280px;
+      height: 400px;
+      filter: drop-shadow(0 0 42px rgba(0, 0, 0, 0.7));
+      will-change: transform;
+    }
+    .main-subject-3d img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* =========================================================================
+       13. CLIENT WORDS, CONTACT, FOOTER & MODALS
+    ========================================================================= */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .review-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .review-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
+    .stars { color: #f59e0b; letter-spacing: 3px; font-size: 13px; }
+    .review-card p { font-style: italic; color: var(--text-secondary); font-size: 13px; line-height: 1.65; }
+    .review-author strong { display: block; font-size: 13px; }
+    .review-author span { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--accent-primary); text-transform: uppercase; }
+    .review-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .review-video-btn {
+      border: 1px solid var(--glass-border);
+      background: rgba(157, 80, 187, 0.16);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .review-video-btn:hover { background: var(--vz-purple); border-color: transparent; color: #ffffff; }
+
+    .contact-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 36px;
+      align-items: center;
+    }
+    .contact-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(157, 80, 187, 0.1);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .contact-pill:hover { background: var(--vz-purple); border-color: transparent; color: #ffffff; }
+
+    .brief-form { display: flex; flex-direction: column; gap: 12px; }
+    .vz-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(5, 7, 11, 0.45);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    body.silver-screen .vz-input { background: rgba(255, 255, 255, 0.9); }
+    .vz-input:focus { outline: none; border-color: var(--accent-primary); }
+    .brief-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .collab-footer {
+      padding: 46px 0;
+      border-top: 1px solid var(--glass-border);
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .footer-mark { height: 34px; width: auto; object-fit: contain; margin-bottom: 14px; }
+    .credit-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .badge-ai {
+      padding: 6px 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      border-radius: 8px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+    .footer-tools-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .footer-pill-btn {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .footer-pill-btn:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+
+    /* Unified Modal & CRT Scanlines */
+    .vz-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9700;
+      background: rgba(5, 7, 11, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .vz-modal-backdrop.open { opacity: 1; visibility: visible; }
+    .vz-modal-card {
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(12, 16, 26, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 24px;
+      color: #ffffff;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    }
+    .vz-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .vz-modal-close:hover { background: var(--vz-purple); }
+    .theater-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .theater-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .crt-scanlines::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 1px, transparent 1px, transparent 3px);
+    }
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 68vh;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #05070b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 68vh; object-fit: contain; display: block; }
+    .theater-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .vz-toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 10000;
+      background: rgba(12, 16, 26, 0.94);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      backdrop-filter: blur(14px);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+    .vz-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================================
+       14. RESPONSIVE BREAKPOINTS
+    ========================================================================= */
+    @media (max-width: 1080px) {
+      .ranking-grid { grid-template-columns: repeat(2, 1fr); }
+      .clients-logo-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    @media (max-width: 991px) {
+      .nav-links, .theme-switcher, .shuffle-btn { display: none; }
+      .mobile-toggle { display: inline-flex; }
+
+      /* Mobile Hero: Centered text below navbar, enlarged name, portrait at bottom with upward pan */
+      .hero-section {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 96px 0 0;
+        text-align: center;
+        min-height: auto;
+      }
+      .hero-content { max-width: 100%; margin: 0 auto 24px; }
+      .hero-meta-row, .hero-cta-row { justify-content: center; }
+      .tall-heading { font-size: clamp(4.8rem, 18vw, 7rem); }
+      .software-carousel-container { margin-left: auto; margin-right: auto; }
+      .hero-image-wrapper { position: relative; width: 100%; height: 54vh; right: auto; }
+      .hero-img-full {
+        transform: translateY(80px);
+        mask-image: linear-gradient(to top, black 68%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to top, black 68%, transparent 100%);
+      }
+      .hero-img-full.revealed { transform: translateY(0); }
+      .social-dock { bottom: 20px; right: 50%; transform: translateX(50%); }
+
+      .skillset-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-shell { grid-template-columns: 1fr; }
+
+      .carousel-wrapper { perspective: 1400px; height: 420px; }
+      .center-cutout { width: 180px; height: 260px; }
+      .floating-carousel { width: 148px; height: 210px; }
+      .orbit-card:nth-child(1) { transform: rotateY(0deg) translateZ(270px); }
+      .orbit-card:nth-child(2) { transform: rotateY(51.43deg) translateZ(270px); }
+      .orbit-card:nth-child(3) { transform: rotateY(102.86deg) translateZ(270px); }
+      .orbit-card:nth-child(4) { transform: rotateY(154.29deg) translateZ(270px); }
+      .orbit-card:nth-child(5) { transform: rotateY(205.71deg) translateZ(270px); }
+      .orbit-card:nth-child(6) { transform: rotateY(257.14deg) translateZ(270px); }
+      .orbit-card:nth-child(7) { transform: rotateY(308.57deg) translateZ(270px); }
+
+      .clients-logo-grid { grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+      .fan-card { width: 110px; height: 170px; }
+      .fan-1 { left: 4%; }
+      .fan-4 { right: 4%; }
+      .main-subject-3d { width: 200px; height: 290px; }
+    }
+
+    @media (max-width: 680px) {
+      .ranking-grid, .skillset-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .journey-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 6px; }
+      .clients-logo-grid { grid-template-columns: repeat(3, 1fr); gap: 24px 16px; }
+      .client-logo-bare { height: 50px; }
+      .reel { max-width: 100%; padding: 0; }
+      .reel-frame-shell { height: 100dvh; max-height: none; border-radius: 0; border: none; }
+      .reel-trigger-container { bottom: 16px; right: 16px; }
+      .contact-shell { padding: 22px; }
+      .cinema-card { flex: 0 0 290px; }
+    }
+  </style>
 </head>
+<body class="neon-city">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-placeholder" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-<body>
+  <!-- ================= PERSISTENT WATCH REELS TRIGGER ================= -->
+  <div class="reel-trigger-container">
+    <button type="button" class="reel-fab magnetic-btn" id="openReels" aria-label="Open Vertical Reels Portal">
+      <span class="pulse-ring" aria-hidden="true"></span>
+      <span>▶</span> WATCH REELS
+    </button>
+  </div>
 
-  <div class="bg-placeholder"></div>
+  <!-- ================= FULL-SCREEN VERTICAL REEL-STREAM PORTAL ================= -->
+  <div id="reels" class="reel-overlay" role="dialog" aria-modal="true" aria-label="Vertical Reel Stream">
+    <div class="reel-header-bar" id="reelFilterBar">
+      <button type="button" class="reel-filter-pill active" data-rcat="all">All (36)</button>
+      <button type="button" class="reel-filter-pill" data-rcat="ai">AI &amp; Editing</button>
+      <button type="button" class="reel-filter-pill" data-rcat="tattoo">Tattoo &amp; Lifestyle</button>
+      <button type="button" class="reel-filter-pill" data-rcat="podcasts">Podcasts</button>
+      <button type="button" class="reel-filter-pill" data-rcat="ads">Real Estate &amp; Ads</button>
+    </div>
+    <button type="button" class="reel-close" id="closeReels" aria-label="Close Reels">✕</button>
+    <div class="reel-container" id="reelContainer"></div>
+  </div>
 
-  <!-- ================= NAV ================= -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-
-      <a class="navbar-brand logo-glow" href="#">
-        <img src="images/vzoned.png" height="40" alt="Vzoned">
+  <!-- ================= 1. GLASSMORPHIC NAVBAR ================= -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="VZONED Home">
+        <img
+          id="navLogoImg"
+          src="https://lh3.googleusercontent.com/d/1n9Ssh-8qKFaGhD7HdQ1XF8neUw6ea5N6=w400"
+          alt="VZONED"
+          referrerpolicy="no-referrer"
+          onerror="vzImgFallback(this, '1n9Ssh-8qKFaGhD7HdQ1XF8neUw6ea5N6', 'VZ')"
+        />
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <ul class="nav-links">
+        <li><a href="#work">3D Orbit</a></li>
+        <li><a href="#cinema">Cinema</a></li>
+        <li><a href="#ranking">Top Rated</a></li>
+        <li><a href="#skillset">Skillset</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#editorial">Workflow</a></li>
+      </ul>
 
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav align-items-lg-center">
-
-          <li class="nav-item"><a class="nav-link" href="#editorial">Videos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#work">Graphics</a></li>
-          <li class="nav-item"><a class="nav-link" href="#scaleup">ScaleUp.Co</a></li>
-          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">About Me</a></li>
-
-          <li class="nav-item hire-me-container">
-            <a class="nav-link hire-btn magnetic-btn" href="#">HIRE ME</a>
-
-            <div class="hire-dock">
-              <a href="mailto:patilvaibhav5619@gmail.com" class="dock-link"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png"></a>
-              <a href="https://linkedin.com" target="_blank" class="dock-link"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"></a>
-              <a href="#" class="dock-link"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"></a>
-            </div>
-          </li>
-
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-
-  <!-- ================= HERO ================= -->
-  <section class="hero-section">
-
-    <div class="container hero-content">
-
-      <div class="exp-badge">
-        <span class="dot"></span>
-        <span id="exp-counter">0</span>+ MONTHS EXPERIENCE
-      </div>
-
-      <span class="sub-services">
-        Video Editor • Graphic Designer • Social Media Manager • Content Creator
-      </span>
-
-      <h1 class="tall-heading dynamic-glow">
-        VAIBHAV<br>PATIL
-      </h1>
-
-      <div class="software-carousel-container">
-        <div class="software-track">
-          <!-- duplicate logos for seamless loop -->
-          <img src="images/Logos/logo1.png"><img src="images/Logos/logo2.png"><img src="images/Logos/logo3.png"><img src="images/Logos/logo4.png"><img src="images/Logos/logo5.png">
-          <img src="images/Logos/logo6.png"><img src="images/Logos/logo7.png"><img src="images/Logos/logo8.png"><img src="images/Logos/logo9.png"><img src="images/Logos/logo10.png">
-<img src="images/Logos/logo11.png">
-          <img src="images/Logos/logo1.png"><img src="images/Logos/logo2.png"><img src="images/Logos/logo3.png"><img src="images/Logos/logo4.png"><img src="images/Logos/logo5.png">
-          <img src="images/Logos/logo6.png"><img src="images/Logos/logo7.png"><img src="images/Logos/logo8.png"><img src="images/Logos/logo9.png"><img src="images/Logos/logo10.png">
-<img src="images/Logos/logo11.png">
+      <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+          <button type="button" class="theme-btn active" data-theme="neon-city">Neon</button>
+          <button type="button" class="theme-btn" data-theme="sunset-gold">Sunset</button>
+          <button type="button" class="theme-btn" data-theme="midnight-blue">Midnight</button>
+          <button type="button" class="theme-btn" data-theme="silver-screen">Silver</button>
         </div>
-      </div>
 
-    </div>
+        <button type="button" class="shuffle-btn" id="shuffleThemeBtn" title="Shuffle Theme" aria-label="Shuffle Theme">✦</button>
 
-    <div class="hero-image-wrapper">
-      <img src="images/Pics/your-pic.jpg" class="hero-img-full">
+        <div class="hire-me-container">
+          <a href="#contact" class="hire-btn magnetic-btn">HIRE ME</a>
+          <div class="hire-dock" aria-label="Quick Contact Dock">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com" target="_blank" rel="noopener" class="hire-dock-link" title="Compose in Gmail">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="hire-dock-link" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a href="https://wa.me/919575091584" target="_blank" rel="noopener" class="hire-dock-link" title="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m5.81 13.99c-.25.7-1.44 1.33-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.31-4.99-4.37-5.14-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/></svg>
+            </a>
+          </div>
+        </div>
 
-      <div class="social-dock">
-        <a href="https://linkedin.com/vzoned" target="_blank" class="dock-item"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"></a>
-        <a href="https://twitter.com" target="_blank" class="dock-item"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png"></a>
-        <a href="https://instagram.com/__paav" target="_blank" class="dock-item"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png"></a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
 
-  </section>
-<!-- ===============================
-SECTION 1 — VERTICAL REEL SYSTEM
-COPY PASTE WHOLE
-================================ -->
-
-<button class="reel-fab" id="openReels">▶ Reels</button>
-
-<section id="editorial" class="reel-overlay">
-
-    <div class="reel-close" id="closeReels">✕</div>
-
-    <div class="reel-container" id="reelContainer">
-
-        <!-- Reel 1 -->
-        <div class="reel" data-link="https://drive.google.com/yourlink1">
-            <video src="videos/reel1.mp4" loop muted playsinline></video>
-
-            <div class="reel-ui">
-                <button class="like-btn">❤</button>
-                <button class="create-btn">Create This</button>
-            </div>
-        </div>
-
-        <!-- Reel 2 -->
-        <div class="reel" data-link="https://drive.google.com/yourlink2">
-            <video src="videos/reel2.mp4" loop muted playsinline></video>
-
-            <div class="reel-ui">
-                <button class="like-btn">❤</button>
-                <button class="create-btn">Create This</button>
-            </div>
-        </div>
-
-        <!-- Reel 3 -->
-        <div class="reel" data-link="https://drive.google.com/yourlink3">
-            <video src="videos/reel3.mp4" loop muted playsinline></video>
-
-            <div class="reel-ui">
-                <button class="like-btn">❤</button>
-                <button class="create-btn">Create This</button>
-            </div>
-        </div>
-
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#work">3D Orbit</a>
+        <a href="#cinema">Cinema</a>
+        <a href="#ranking">Top Rated</a>
+        <a href="#skillset">Skillset</a>
+        <a href="#journey">Journey</a>
+        <a href="#clients">Clients</a>
+        <a href="#editorial">Workflow</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="filter-row" style="justify-content:flex-start;">
+        <button type="button" class="theme-btn filter-pill" data-theme="neon-city">Neon</button>
+        <button type="button" class="theme-btn filter-pill" data-theme="sunset-gold">Sunset</button>
+        <button type="button" class="theme-btn filter-pill" data-theme="midnight-blue">Midnight</button>
+        <button type="button" class="theme-btn filter-pill" data-theme="silver-screen">Silver</button>
+      </div>
     </div>
-</section>
+  </header>
 
-  
+  <main>
+    <!-- ================= 2. HERO & IDENTITY SECTION (#hero) ================= -->
+    <section id="hero" class="hero-section">
+      <canvas id="liquidCanvas" aria-hidden="true"></canvas>
 
- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="script/script.js"></script>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-meta-row">
+            <div class="exp-badge">
+              <span class="dot"></span>
+              <span><span id="exp-counter">48</span>+ MONTHS EXPERIENCE</span>
+            </div>
+            <div class="timecode-pill" id="nleTimecode">00:00:00:00 · 24FPS</div>
+          </div>
 
+          <span class="sub-services">Video Editor • Graphic Designer • Social Media Manager • Creative Head • Content Creator</span>
+          <h1 class="tall-heading dynamic-glow">VAIBHAV<br>PATIL</h1>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary-vz magnetic-btn" id="heroWatchReelsBtn">▶ WATCH REELS</button>
+            <a href="#work" class="btn-ghost-vz magnetic-btn">EXPLORE 3D ORBIT</a>
+          </div>
+
+          <!-- 13 Verified Software Logos (Seamless Edge-Faded Marquee) -->
+          <div class="software-carousel-container" aria-label="Software Stack">
+            <div class="software-track" id="heroSoftwareTrack"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right-Aligned Portrait + 40% Left-Edge Fade + macOS Social Dock -->
+      <div class="hero-image-wrapper">
+        <img
+          id="heroPortrait"
+          src="https://lh3.googleusercontent.com/d/1mM896YbFnxQ4O67gG90j7bBQYrqdtye1=w1200"
+          alt="Vaibhav Patil — Creative Director"
+          class="hero-img-full"
+          loading="eager"
+          referrerpolicy="no-referrer"
+          onerror="vzImgFallback(this, '1mM896YbFnxQ4O67gG90j7bBQYrqdtye1', 'VP')"
+        />
+
+        <div class="social-dock" aria-label="Social Profiles">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="dock-item" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener" class="dock-item" title="X (Twitter)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://instagram.com/__paav" target="_blank" rel="noopener" class="dock-item" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 3D VISUAL PORTFOLIO ORBIT (#work) ================= -->
+    <section id="work" class="carousel-section">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-eyebrow">01 / 3D INTERACTIVE SHOWCASE</span>
+          <h2 class="section-title">VISUAL PORTFOLIO</h2>
+          <p class="section-sub">Hover any orbiting artwork to pause rotation and decrypt project intel. Click any piece to inspect in high resolution.</p>
+          <div class="filter-row" id="orbitSetFilters" style="margin-top:20px;">
+            <button type="button" class="filter-pill active" data-oset="0">Set 01 · Latest &amp; Auto</button>
+            <button type="button" class="filter-pill" data-oset="1">Set 02 · Retail &amp; Events</button>
+            <button type="button" class="filter-pill" data-oset="2">Set 03 · Lifestyle &amp; Ink</button>
+            <button type="button" class="filter-pill" data-oset="3">Set 04 · Murphism Studio</button>
+          </div>
+        </div>
+
+        <div class="carousel-wrapper" id="carouselWrapper">
+          <div class="center-cutout">
+            <img
+              src="https://lh3.googleusercontent.com/d/1mM896YbFnxQ4O67gG90j7bBQYrqdtye1=w800"
+              alt="Vaibhav Patil Center Cutout"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="vzImgFallback(this, '1mM896YbFnxQ4O67gG90j7bBQYrqdtye1', 'VP')"
+            />
+          </div>
+          <div class="floating-carousel" id="floatingCarousel"></div>
+        </div>
+
+        <div class="trivia-hud" id="triviaHud">
+          <span class="trivia-hud-label" id="triviaLabel">PROJECT INTEL</span>
+          <div class="trivia-hud-text" id="triviaText">HOVER OVER ANY ORBITING PROJECT TO DECRYPT DATA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SILENT CINEMA (#cinema) ================= -->
+    <section id="cinema" class="section-pad">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-eyebrow">02 / LONG-FORM &amp; COMMERCIAL FILMS</span>
+            <h2 class="section-title">SILENT CINEMA</h2>
+            <p class="section-sub">18 commercial cuts, CGI product ads, and showreels. Click any film to enter full-audio Theater Mode.</p>
+          </div>
+          <div class="filter-row" id="cinemaFilters">
+            <button type="button" class="filter-pill active" data-ccat="all">All (18)</button>
+            <button type="button" class="filter-pill" data-ccat="brand">Brand Films &amp; Ads</button>
+            <button type="button" class="filter-pill" data-ccat="cgi">3D &amp; CGI</button>
+            <button type="button" class="filter-pill" data-ccat="agency">Murphism &amp; Agency</button>
+          </div>
+        </div>
+
+        <div class="cinema-track" id="cinemaTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. PEOPLE'S CHOICE RANKING (#ranking) ================= -->
+    <section id="ranking" class="section-pad">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-eyebrow">03 / LIVE AUDIENCE LEADERBOARD</span>
+            <h2 class="section-title">PEOPLE'S CHOICE</h2>
+            <p class="section-sub">Dynamically re-ordered in real time based on audience likes across the Vertical Reel-Stream portal.</p>
+          </div>
+          <button type="button" class="btn-ghost-vz" id="rankingWatchBtn">▶ OPEN FULL 36-REEL STREAM</button>
+        </div>
+
+        <div class="ranking-grid" id="rankingGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 6. SKILLSET (#skillset) ================= -->
+    <section id="skillset" class="section-pad">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-eyebrow">04 / CRAFT &amp; CAPABILITIES</span>
+          <h2 class="section-title">SKILLSET</h2>
+          <p class="section-sub">End-to-end post-production, 3D CGI pipelines, graphic design systems, and AI-assisted creative direction.</p>
+          <div class="filter-row" id="skillFilters" style="margin-top:20px;">
+            <button type="button" class="filter-pill active" data-scat="all">All</button>
+            <button type="button" class="filter-pill" data-scat="video">Video &amp; Motion</button>
+            <button type="button" class="filter-pill" data-scat="design">Design &amp; 3D</button>
+            <button type="button" class="filter-pill" data-scat="ai">AI &amp; Direction</button>
+          </div>
+        </div>
+
+        <div class="skillset-grid" id="skillsetGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CAREER JOURNEY — SIMPLIFIED TIMELINE (#journey) ================= -->
+    <section id="journey" class="section-pad">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-eyebrow">05 / EXPERIENCE &amp; EDUCATION</span>
+          <h2 class="section-title">CAREER JOURNEY</h2>
+        </div>
+
+        <div class="journey-list" id="journeyList"></div>
+      </div>
+    </section>
+
+    <!-- ================= 8. DELIVERED SUCCESSFULLY FOR THESE CLIENTS (#clients) ================= -->
+    <!-- STRICTLY LOGOS ONLY · NO NAMES · NO BG · NO LIQUID GLASS · FADE-PAN ANIMATION -->
+    <section id="clients" class="clients-clean-section">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-eyebrow">06 / BRANDS &amp; COLLABORATIONS</span>
+          <h2 class="section-title">DELIVERED SUCCESSFULLY FOR THESE CLIENTS</h2>
+        </div>
+
+        <div class="clients-logo-grid" id="clientsLogoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 9. EDITORIAL WORKFLOW 3D PARALLAX (#editorial) ================= -->
+    <section id="editorial" class="editorial-section">
+      <div class="editorial-bg-fade" aria-hidden="true"></div>
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="story-ui-bar">
+          <span>FEATURED 1/3</span>
+          <span>stories/Vaibhav</span>
+          <div class="ui-swatches">
+            <span style="background:#a3e635;"></span>
+            <span style="background:#f3f5f8;"></span>
+            <span style="background:#f59e0b;"></span>
+          </div>
+        </div>
+
+        <div class="section-head-center" style="margin-bottom:20px;">
+          <h2 class="section-title">WORKFLOW</h2>
+          <p class="section-sub">Behind the scenes of the creative process — where chaos meets structure and raw footage becomes cinema.</p>
+        </div>
+
+        <div class="collage-wrapper3d" id="collageWrapper3d">
+          <div class="fan-card fan-1"><img src="https://lh3.googleusercontent.com/d/1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv=w600" alt="SamXInk" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv', 'SX')" /></div>
+          <div class="fan-card fan-2"><img src="https://lh3.googleusercontent.com/d/1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM=w600" alt="SamXInk Canvas" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM', 'SX')" /></div>
+          <div class="fan-card fan-3"><img src="https://lh3.googleusercontent.com/d/1jfnqDrL-nJAEWe_EqhPRwpCliEqacjML=w600" alt="Murphism Dhanteras" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '1jfnqDrL-nJAEWe_EqhPRwpCliEqacjML', 'MU')" /></div>
+          <div class="fan-card fan-4"><img src="https://lh3.googleusercontent.com/d/1RyzTXzeVLyQZVL8uLjPuBYpPKHT-3igs=w600" alt="Murphism Diwali" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '1RyzTXzeVLyQZVL8uLjPuBYpPKHT-3igs', 'MU')" /></div>
+
+          <div class="main-subject-3d" id="editorialSubject">
+            <img src="https://lh3.googleusercontent.com/d/1mM896YbFnxQ4O67gG90j7bBQYrqdtye1=w800" alt="Vaibhav Patil" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '1mM896YbFnxQ4O67gG90j7bBQYrqdtye1', 'VP')" />
+          </div>
+        </div>
+
+        <div class="story-ui-bar" style="margin-top:20px;margin-bottom:0;">
+          <span>@vzoned</span>
+          <span>SCROLL TO ZOOM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10. CLIENT & STUDENT WORDS (#testimonials) ================= -->
+    <section id="testimonials" class="section-pad">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-eyebrow">07 / COLLABORATIONS &amp; MENTORSHIP</span>
+          <h2 class="section-title">CLIENT &amp; STUDENT WORDS</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p style="margin-top:12px;">"Vaibhav took complete creative ownership of our Retro Carnival Season 11 campaign—from shoot direction to final reels and posters—driving a +430% jump in weekly reach."</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-author">
+                <strong>Brand Growth Partner</strong>
+                <span>ScaleUp.Co · Indore</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p style="margin-top:12px;">"Learning practical post-production, pacing, and AI-powered editing workflows directly from Vaibhav sir completely elevated how I cut client-ready reels."</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-author">
+                <strong>Lucky</strong>
+                <span>Video Editing Student · Murphism</span>
+              </div>
+              <button type="button" class="review-video-btn" data-testi-vid="1Qhws03iYZuWz7h10hIqThyPsxoOPb5ak" data-testi-name="Lucky — Student Video Review">▶ Watch Video</button>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p style="margin-top:12px;">"From Premiere Pro speed ramps to storytelling rhythm and AI tools, Vaibhav sir breaks down complex edits into repeatable studio workflows."</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-author">
+                <strong>Karan Rathore</strong>
+                <span>Video Editing Student · Murphism</span>
+              </div>
+              <button type="button" class="review-video-btn" data-testi-vid="1e6Yz4sv3hwUBX2X4NgZeIYLkFT_tatjQ" data-testi-name="Karan Rathore — Student Video Review">▶ Watch Video</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. CONTACT & PROJECT BRIEF (#contact) ================= -->
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="contact-shell">
+          <div>
+            <span class="section-eyebrow">08 / START A PROJECT</span>
+            <h2 class="section-title" style="font-size: clamp(2.8rem, 6vw, 4.4rem);">LET'S CREATE</h2>
+            <p class="section-sub">
+              Based in Indore, Madhya Pradesh · Available for freelance campaigns, agency retainers, video editing training, and AI media collaborations.
+            </p>
+            <div class="contact-pills">
+              <button type="button" class="contact-pill" id="copyEmailBtn">
+                <span>✉</span> patilvaibhav5619@gmail.com <strong style="opacity:0.7;">COPY</strong>
+              </button>
+              <a href="tel:+919575091584" class="contact-pill"><span>☏</span> +91 95750 91584</a>
+              <a href="tel:+919303731642" class="contact-pill"><span>☏</span> +91 93037 31642</a>
+            </div>
+          </div>
+
+          <form class="brief-form" id="briefForm">
+            <input type="text" id="briefName" class="vz-input" placeholder="Your Name / Brand" required />
+            <input type="text" id="briefType" class="vz-input" placeholder="Project Type (Reels, CGI Ad, Brand Design, Training...)" required />
+            <textarea id="briefMsg" class="vz-input" rows="4" placeholder="Share your goals, timeline, and references..." required></textarea>
+            <div class="brief-actions">
+              <button type="submit" class="btn-primary-vz magnetic-btn">✉ Send via Gmail</button>
+              <button type="button" id="briefWhatsappBtn" class="btn-ghost-vz magnetic-btn">💬 Send via WhatsApp</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 12. COLLABORATIVE CREDIT FOOTER ================= -->
+  <footer class="collab-footer">
+    <div class="container">
+      <img
+        src="https://lh3.googleusercontent.com/d/1n9Ssh-8qKFaGhD7HdQ1XF8neUw6ea5N6=w400"
+        alt="VZONED"
+        class="footer-mark"
+        referrerpolicy="no-referrer"
+        onerror="vzImgFallback(this, '1n9Ssh-8qKFaGhD7HdQ1XF8neUw6ea5N6', 'VZ')"
+      />
+      <p>© 2026 VAIBHAV PATIL · VZONED — TURNING VISIONS</p>
+      <div class="credit-badges">
+        <span class="badge-ai">CREATIVE DIRECTOR (100% VISION): VAIBHAV PATIL</span>
+        <span class="badge-ai">AI CODING PARTNER (90–95% SYNTAX): GEMINI AI</span>
+      </div>
+      <p style="max-width:560px;margin:8px auto 0;font-size:10.5px;">
+        "I directed 100% of the vision, logic, and aesthetic while partnering with Gemini AI for rapid code execution."
+      </p>
+      <div class="footer-tools-row">
+        <button type="button" class="footer-pill-btn" id="assetManagerBtn">⚙ Drive Asset Manager</button>
+        <button type="button" class="footer-pill-btn" id="retroTvBtn" title="Experimental Lab">📺 Retro TV</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified Theater / Lightbox / Asset Manager Modal -->
+  <div class="vz-modal-backdrop" id="vzModal" role="dialog" aria-modal="true" aria-labelledby="vzModalTitle">
+    <div class="vz-modal-card">
+      <button type="button" class="vz-modal-close" id="vzModalClose" aria-label="Close Modal">✕</button>
+      <span class="section-eyebrow" id="vzModalTag">THEATER MODE</span>
+      <h3 class="section-title" id="vzModalTitle" style="font-size:2rem;margin-bottom:14px;">PROJECT</h3>
+      <div id="vzModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         1. GOOGLE DRIVE MEDIA HELPERS, STORAGE & THEME CONSTANTS
+      ======================================================================= */
+      const THEMES = ['neon-city', 'sunset-gold', 'midnight-blue', 'silver-screen'];
+      const THEME_LABELS = {
+        'neon-city': 'Neon City • Liquid Glass',
+        'sunset-gold': 'Sunset Gold',
+        'midnight-blue': 'Midnight Blue',
+        'silver-screen': 'Silver Screen'
+      };
+      const THEME_KEY = 'vaibhavTheme';
+      const THEME_TIME_KEY = 'vaibhavThemeTime';
+      const THEME_TTL_MS = 15 * 60 * 1000;
+      const LIKES_KEY = 'vzonedReelLikesV2';
+      const CUSTOM_PORTRAIT_KEY = 'vzonedCustomPortraitId';
+
+      function driveImg(id, w = 800) {
+        return `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+      }
+      function driveVideoThumb(id) {
+        return `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+      }
+      function driveVideoEmbed(id) {
+        return `https://drive.google.com/file/d/${id}/preview`;
+      }
+      function extractDriveId(input) {
+        if (!input) return '';
+        const clean = input.trim();
+        const match = clean.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || clean.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+        if (match) return match[1];
+        return /^[a-zA-Z0-9_-]{15,}$/.test(clean) ? clean : '';
+      }
+      function safeGet(k) {
+        try { return localStorage.getItem(k); } catch (_) { return null; }
+      }
+      function safeSet(k, v) {
+        try { localStorage.setItem(k, String(v)); } catch (_) {}
+      }
+      function getCookie(name) {
+        try {
+          const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          return m ? decodeURIComponent(m[1]) : null;
+        } catch (_) { return null; }
+      }
+      function setThemeCookie(name) {
+        try { document.cookie = `theme=${encodeURIComponent(name)}; max-age=900; path=/; SameSite=Lax`; } catch (_) {}
+      }
+
+      /* =======================================================================
+         2. VERIFIED PORTFOLIO DATASETS
+      ======================================================================= */
+      // 13 Verified Software Logos (Hero Marquee ONLY)
+      const TOOLS = [
+        { name: 'Premiere Pro', id: '1bMTNq0uj44BBasQB0M5AgkW4zclfY_Qr' },
+        { name: 'After Effects', id: '1ikGsWjHFhY6nYZ0h0DV83TdQ4LG216Kr' },
+        { name: 'DaVinci Resolve', id: '1werlWQJYq-Zz9ig0KOUnh18Z-ojDM_ja' },
+        { name: 'Photoshop', id: '1sJAcAHv6SbunVui6mvVAqGFCL8flBMle' },
+        { name: 'Illustrator', id: '1qia4NOblYkWzyrtBnvQBRzlGKpG00Qd5' },
+        { name: 'CorelDRAW', id: '1lf8YYsN4LQ9rGKsNRuZhRvwMRRi_kuUi' },
+        { name: 'Canva', id: '1H7WYlYPpm9sbkt1rMVRHtk7inihVfhPr' },
+        { name: 'Blender', id: '1sVG8PaKq5PvcapFH_RMSNz_P_IG9_hEP' },
+        { name: 'Maya', id: '1_RIJOYils_S7gr2RTOE9ulsOa3nP-907' },
+        { name: 'CapCut', id: '1drmySc4KWEkBl_cENpqmqSN3bnHioVsG' },
+        { name: 'Gemini', id: '1qFuXKNLmkbX9yBBqvsqpXhihgSTUJT2m' },
+        { name: 'ChatGPT', id: '1toIgumB3c1ap09kdYHYANeo5v-vuSfdp' },
+        { name: 'AI Tool', id: '10t4E2d5rg7cl7Zz1zvV7rKIuhR83AkEe' }
+      ];
+
+      // 4 Switchable 7-Card 3D Visual Portfolio Orbit Sets (28 Verified Drive Artworks)
+      const ORBIT_SETS = [
+        [
+          { id: '1gFmoyqZ6QRZ9YnDflJfHgdWrG550s2qD', title: 'Tattoo Campaign Art', client: 'SamXInk', trivia: 'SamXInk • Editorial Tattoo Poster' },
+          { id: '1TsuXNAJSqlpHHjaU0mPwMX67kiyyUybk', title: 'Bhopal Tattoo Drive 2.0', client: 'SamXInk Bhopal', trivia: 'SamXInk Bhopal • Dec 2026 Event Poster' },
+          { id: '1vmeHpYF1WkiqPdFy9I_NWHbm08oO-aK3', title: 'Automotive Bike Series 01', client: 'Motorsport Visual', trivia: 'Motorsport Visual Concept • Artboard 01' },
+          { id: '1wsPzCX3PbrEfIgAsmopjmOlpNjEdZmzg', title: 'Automotive Bike Series 02', client: 'Motorsport Visual', trivia: 'Motorsport Visual Concept • Artboard 02' },
+          { id: '13IuuCg_muLX3qxxGXrR5AFFs3IZYyoT3', title: 'Automotive Bike Series 03', client: 'Motorsport Visual', trivia: 'Motorsport Visual Concept • Artboard 03' },
+          { id: '1XGXQ21g7UN_Dj84aC_vF1EM8eAVmCdYT', title: 'Murphism ₹6,999 Course', client: 'Murphism', trivia: 'Murphism • Creative Skills Campaign' },
+          { id: '15BtqEXhQ0U8c5IV8CDapSK2RCJO-74b_', title: 'Murphism Guru Purnima', client: 'Murphism', trivia: 'Murphism • Mentorship Tribute Visual' }
+        ],
+        [
+          { id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K', title: 'Samsung Galaxy Z Fold7', client: 'Samsung Experience Store', trivia: 'Samsung Experience Store • Retail Campaign' },
+          { id: '1PG_aEpOO_BDL4TtcflEEMqncTGsYLWpB', title: 'Retro Carnival Season 11', client: 'Retro Events', trivia: 'Retro Events • Event Key Art (430% Reach Boost)' },
+          { id: '1Je7RLYKiQnm9hqRRONzgCBtk-p9A2UT1', title: 'Sahab Ji Champaran', client: 'Sahab Ji', trivia: 'Food & Hospitality • Offer Creative' },
+          { id: '1RklltNMMQ2XQDLiaOSt-dLd9jpjylCgL', title: 'Retro First 300 Entries', client: 'Retro Events', trivia: 'Retro Carnival • Conversion Poster' },
+          { id: '1W7e7mOfh1CDeHwVNl68Q0Midq5JrX2LW', title: 'SUNMAX Technical Sheet', client: 'Sun Boilers', trivia: 'Sun Boilers • Industrial Print Layout' },
+          { id: '1pxr1TG8JTDO5rEWJBTJl-4JDtxlb9GZk', title: 'Tambola Tickets', client: 'Retro Events', trivia: 'Retro Events • Layered Type Announcement' },
+          { id: '1HL7nDlQ_kbGEoD5PpU__3kRLl1XgkVEq', title: 'T-Serv Scorpio Before/After', client: 'City Motor Works', trivia: 'City Motor Works • Automotive Visual' }
+        ],
+        [
+          { id: '1jaRFYfCcQevAYGNZEJYqPsdIYReza2Yh', title: 'Nature Nail Grand Opening', client: 'Nature Nail Studio', trivia: 'Nature Nail Estetic Studio • Launch Invite' },
+          { id: '1BFof_egKD4Yed5ywV3ZWX_tXxXsdC7kV', title: 'Nature Nail Luxury 01', client: 'Nature Nail Studio', trivia: 'Nature Nail Estetic Studio • Brand Poster' },
+          { id: '1FW7qKtC8dL5c5Vwr6kpeDEFfIdhzD_ri', title: 'Nature Nail Elegance 02', client: 'Nature Nail Studio', trivia: 'Nature Nail Estetic Studio • Service Menu' },
+          { id: '18uAkYvdShSJXVMUa7SHvkP_eBvdqxPyQ', title: 'Nature Nail Opening Alt', client: 'Nature Nail Studio', trivia: 'Nature Nail Estetic Studio • Calligraphy Invite' },
+          { id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv', title: 'SamXInk Tattoos', client: 'SamXInk', trivia: 'SamXInk • Where Skin Becomes Canvas' },
+          { id: '1lT5t3m7NV5UYOWUkSnbJNwpwHzlyHTkj', title: 'SamXInk Samantha', client: 'SamXInk', trivia: 'SamXInk • Monochrome Portrait Campaign' },
+          { id: '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM', title: 'SamXInk Canvas', client: 'SamXInk', trivia: 'SamXInk • Layered Editorial Composition' }
+        ],
+        [
+          { id: '1MDEfsfL2OU7FGokyhOyFkx4NqqWvIp54', title: 'Learn Video Editing', client: 'Murphism', trivia: 'Murphism • Indore Course Promotion' },
+          { id: '176J_ujRvFtBolVYGKkEWa10NLZ5j7bMZ', title: 'Murphism Dussehra', client: 'Murphism', trivia: 'Murphism • Festive Display Typography' },
+          { id: '1pNFbPxYzJ6yRAb9U0xtT1JXDuzwwNoyA', title: 'Murphism Diwali Offer', client: 'Murphism', trivia: 'Murphism • 15% Off Course Campaign' },
+          { id: '1RyzTXzeVLyQZVL8uLjPuBYpPKHT-3igs', title: 'Murphism Shubh Diwali', client: 'Murphism', trivia: 'Murphism • Diya & Digital Craft Greeting' },
+          { id: '1jfnqDrL-nJAEWe_EqhPRwpCliEqacjML', title: 'Murphism Dhanteras', client: 'Murphism', trivia: 'Murphism • Gold Festive Campaign' },
+          { id: '10XgkD6AUkboISNTFiFKL7ePS3I_1HOR2', title: '15% Off All Courses', client: 'Murphism', trivia: 'Murphism • Structured Program Offer' },
+          { id: '1eIvoYK5XBpiub6TYAwW-WmGBVhYzq435', title: 'SamXInk Tattoo Drive 2', client: 'SamXInk Bhopal', trivia: 'SamXInk Bhopal • Event Visual' }
+        ]
+      ];
+
+      // 18 Silent Cinema Films (Verified Public Drive Uploads)
+      const CINEMA_FILMS = [
+        { id: '1KK0uk0OUjYwT43lGLZz4z3JH_9N_xUAe', title: 'Murphism Official Showreel', cat: 'agency', catLabel: 'Murphism & Agency', desc: 'Flagship Studio Showreel • Pacing & Motion' },
+        { id: '1OYJPMwJCclDIYIo8XW-RyI910A4SyLQW', title: 'Wear Your Mind — Disney & Marvel EN', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'English Brand Commercial • Fast Pacing & Grade' },
+        { id: '1NIq2DzwpBM2nCTUFaYKAcpKDOX08j5Rf', title: 'Wear Your Mind — Brand Film HI', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Hindi Brand Film • Rhythmic Editorial Cut' },
+        { id: '1MCkF_SzYu3AJQlZG4vukB04J1L94FJgY', title: 'Sanghi Grand Launch Teaser', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Grand Launch Teaser • Cinematic Sound Design' },
+        { id: '1lD-KEHiQHPAvuhXMnjwj0P3Y3y3XRtd2', title: 'Matrix Plus COB — CGI Product Ad', cat: 'cgi', catLabel: '3D & CGI', desc: 'CGI Ad Film • Blender & After Effects' },
+        { id: '1lYXlTaFMzD-AM6ByQukYOq-HkeY5n6JO', title: 'Matrix COB — 3D Lighting Visual', cat: 'cgi', catLabel: '3D & CGI', desc: '3D Lighting Study • Procedural Shaders' },
+        { id: '1jK6CGCSi-qrTxgCSP9LDyURaQwMOazTv', title: 'Lotus Plus COB — 3D Product Film', cat: 'cgi', catLabel: '3D & CGI', desc: '3D Product Visualization • Lighting & Compositing' },
+        { id: '1ITtI5sNcSrwfsiemaSWlFvguFf_wSwZM', title: 'Aurelia COB — CGI Commercial', cat: 'cgi', catLabel: '3D & CGI', desc: 'CGI Commercial • Studio Reflections' },
+        { id: '1wWK-VMCnlKvrewMEDC0r27AI_FZ0Cg6n', title: 'Moon Panel — 3D Motion Ad', cat: 'cgi', catLabel: '3D & CGI', desc: '3D Motion Ad • Volumetric Lighting' },
+        { id: '1EIF1-VZ2ttiWWv4OYg_3NQ2vCTvBpT3B', title: 'Curve Button — 3D Product Reveal', cat: 'cgi', catLabel: '3D & CGI', desc: '3D Product Reveal • Smooth Camera Rig' },
+        { id: '1tfynY1PxsgIJ4aSxtjvaoomAdoCbQhlx', title: 'Estairra AI Construction SaaS Ad', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'SaaS Product Commercial • Motion Graphics' },
+        { id: '1r9_t6fghIV4W4r6WJceoGNAkVqY3iCcX', title: 'BidNDrive App Commercial', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'App Launch Ad • Dynamic Storyboarding' },
+        { id: '1h__I0VCZ2BFgNkrUBpPgs5GLZz1GaLm2', title: 'BidNDrive Smart Evaluation Ad', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Feature Commercial • UI Motion Callouts' },
+        { id: '1EWsHwSkx428MARkEYDp4b7f6o7tXpGOz', title: 'Trijal Pathlabs Healthcare Ad', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Healthcare Brand Film • Clean Editorial Cut' },
+        { id: '13VfIHunXq0P0x3j58hUaTQj2D40LXfw5', title: 'City Motor Works / T-Serv Ad', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Automotive Offer Commercial • High-Retention Edit' },
+        { id: '1pJ7C7cLnU861q6U1uhpNbOeUGUoOIxUg', title: 'Shyam Honda Activa Commercial', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Showroom Promo • High-Energy Cut' },
+        { id: '188v5wWt1N_Qgk-S_Fxc5FEfSWomcCSF5', title: 'Indore Home AC Servicing Ad', cat: 'brand', catLabel: 'Brand Films & Ads', desc: 'Local Service Commercial • Conversion Edit' },
+        { id: '1kNOIQykv5XdbsiUy9coX9nIr3jJDjyEM', title: 'Video Editing Cuts Breakdown', cat: 'agency', catLabel: 'Murphism & Agency', desc: 'Jump, Match, J & L Cuts • Educational Edit' }
+      ];
+
+      // 36 Vertical Reels (Reel-Stream Portal + People's Choice Ranking)
+      const REELS = [
+        { id: '1kNOIQykv5XdbsiUy9coX9nIr3jJDjyEM', title: 'Cuts That Control Story', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 548 },
+        { id: '1T3DrW3mjYe-hOvxWW-_3Qjwxxq22EsPb', title: 'Google Flow AI Video Magic', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 524 },
+        { id: '1MdkujlIWr1Yrm6-W78yRkVtNMs6PWWr1', title: 'Murphism Brand Positioning', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 460 },
+        { id: '1O11PJqnUfJQdM7W4Dp21Zeq_hqcGF9SO', title: 'Murphism Diwali 15% Off', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 445 },
+        { id: '1cGJdYapHkZe1nT3bo5mbD0_L0YLD0j23', title: 'Murphism Diwali Editing + AI', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 472 },
+        { id: '1cCEprY7ESsOFUADTamPxhKG9IMpUTVGM', title: 'Murphism ₹999 Career Skills', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 430 },
+        { id: '151xD1YX4FeLg54DrQCbVySR6AnWw0Dtz', title: 'Spider-Man Ticket Campaign', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 510 },
+        { id: '1jiYHM1DcA6IFE-btfzG9quwpeQcAs6Ms', title: 'Murphism ₹6,999 Launch', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 440 },
+        { id: '1pDsAJ7JirNNOslK7SAr8Cnmrq380Zdsx', title: 'GTA VI Style Creative Edit', client: 'Vzoned Lab', cat: 'ai', note: 'AI & Editing', likes: 596 },
+        { id: '15ZXxkheuYjvuTqZ6a-QYb76Ig_X2vbGw', title: 'Billi AI Comedy Concept', client: 'Vzoned Lab', cat: 'ai', note: 'AI & Editing', likes: 532 },
+        { id: '1AoL2DLouJ7tHiIGDcyXTbLvHxJtF6bVr', title: 'Tatakae Nemesis — SamXInk', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 515 },
+        { id: '1CWwoxOQm42O2DcLV4x0LV5fXaEyYl6HO', title: 'SamXInk Uday Cut 01', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 452 },
+        { id: '1SC05TgX169kgaIEn1qViIDw0_MbPryYX', title: 'SamXInk Uday Cut 02', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 448 },
+        { id: '1b7r4Y96htskome_1aEPaKEAl7MbjQL4W', title: 'Baldwin — SamXInk', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 492 },
+        { id: '1Du7LykyokdUiHNhLNlUnq1uL7RgPVOe7', title: 'Artist Kya Hai — SamXInk', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 486 },
+        { id: '1oeNSCsm-XIiX1gKLjl5OFeIhmHzvXfKE', title: 'Hayeinnnn! Studio BTS', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 438 },
+        { id: '1xtzgnBnI5EuK0Ahz16OOupTaeE6-bARy', title: 'Majnu Tattoo Reel', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 465 },
+        { id: '16ghmN-Nhuu7KKLapUr9XZSDIBNNMa0TR', title: 'SamXInk Aaru', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 470 },
+        { id: '119hVp6fnR0JSVf0Aj2Eza4WseGDTPeCm', title: 'Aradhy — SamXInk', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 444 },
+        { id: '1Fe61jDilh5bTPXsdkGRrcGwVAtiaHLkh', title: 'Sherrrr-ni Stylized Edit', client: 'Vzoned Lab', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 498 },
+        { id: '1obc8akuAx2I0HTI9sLHGWiolH8QbBeO4', title: 'Hope, Faith, Love', client: 'SamXInk', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 455 },
+        { id: '10GcEe_WXRfSKA7jSeUn2frxLmxiWsS6J', title: 'Cinematic Hip-Hop Vlog', client: 'Vzoned Lab', cat: 'tattoo', note: 'Tattoo & Lifestyle', likes: 504 },
+        { id: '1Zw9heYax396CLurFw6tUtCC5D147TBr6', title: 'WYM Fashion Reel', client: 'Wear Your Mind', cat: 'ads', note: 'Real Estate & Ads', likes: 482 },
+        { id: '1DMY0Jjy6EdAya5DrUiY3-UHbA3iZ_Y6P', title: 'Sawariya Real Estate', client: 'Sawariya', cat: 'ads', note: 'Real Estate & Ads', likes: 418 },
+        { id: '1EMOg2AkyC29sLyN6Up1cCuuNcZaAs1pf', title: 'Sapno Ka Kamra — Indore', client: 'Real Estate', cat: 'ads', note: 'Real Estate & Ads', likes: 426 },
+        { id: '1m6gk07zk2BLX83w3W6gM3qjbR5s0YrgV', title: 'Sapno Ka Ghar — Dream House', client: 'Real Estate', cat: 'ads', note: 'Real Estate & Ads', likes: 432 },
+        { id: '1LgYd3SdKGxHWYK46j5MLIh-lDpxSW70b', title: 'Real Estate Founder Advice', client: 'Podcast Cut', cat: 'podcasts', note: 'Podcasts', likes: 415 },
+        { id: '1DfFPwbKaIAoY6CcWfEbo3bCHVt-TQ4_P', title: 'Brand Building — NM Group', client: 'NM Group', cat: 'podcasts', note: 'Podcasts', likes: 468 },
+        { id: '15ugtNiXu41ocO_rY336aQhWOWiL_PPyR', title: 'NM Group 2000 Cr Turnover', client: 'NM Group', cat: 'podcasts', note: 'Podcasts', likes: 495 },
+        { id: '1YV8Lv9Os1TK6utDcKa4P-r-5MLIp0AeK', title: 'Hey Shishu — Vaishali Ma\'am', client: 'Hey Shishu', cat: 'podcasts', note: 'Podcasts', likes: 412 },
+        { id: '1QJtCm7CkX0affgaMgZfMRX992FYB4C27', title: 'Hey Shishu — Mayank Sahu Sir', client: 'Hey Shishu', cat: 'podcasts', note: 'Podcasts', likes: 420 },
+        { id: '1I4CaExU4NNI8jr-GxCxZeSqP2ulG7LTp', title: 'Hey Shishu — Aditya Tiwari Sir', client: 'Hey Shishu', cat: 'podcasts', note: 'Podcasts', likes: 424 },
+        { id: '1qnc9UTNVxMQ37HeRTkaZpgfxIv7LYuel', title: 'Hey Shishu — Atre Sir EQ', client: 'Hey Shishu', cat: 'podcasts', note: 'Podcasts', likes: 428 },
+        { id: '1meiY41VeVWIMpWh-Kc_BnEOQLUB2pYtn', title: 'Hey Shishu — Madhuri Ma\'am', client: 'Hey Shishu', cat: 'podcasts', note: 'Podcasts', likes: 416 },
+        { id: '1Qhws03iYZuWz7h10hIqThyPsxoOPb5ak', title: 'Lucky — Student Video Review', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 478 },
+        { id: '1e6Yz4sv3hwUBX2X4NgZeIYLkFT_tatjQ', title: 'Karan — Student Video Review', client: 'Murphism', cat: 'ai', note: 'AI & Editing', likes: 474 }
+      ];
+
+      // 6 Skillset Cards
+      const SKILLS = [
+        { name: 'Video Editing & Pacing', pct: 96, cat: 'video', desc: 'High-retention reels, commercials, podcasts, jump/match/J&L cuts, and rhythmic sound design.', tools: ['Premiere Pro', 'CapCut'] },
+        { name: 'Motion Graphics & VFX', pct: 92, cat: 'video', desc: 'Kinetic typography, speed ramps, UI motion studies, and seamless compositing.', tools: ['After Effects', 'Premiere Pro'] },
+        { name: 'Color Grading & Look Design', pct: 90, cat: 'video', desc: 'Cinematic LUT pipelines, skin-tone balancing, halation, and cohesive film emulation.', tools: ['DaVinci Resolve', 'Premiere Pro'] },
+        { name: 'Brand & Print Design', pct: 94, cat: 'design', desc: 'Event branding, social campaigns, key art, and large-format print collateral.', tools: ['Photoshop', 'Illustrator', 'CorelDRAW'] },
+        { name: '3D & CGI Production', pct: 85, cat: 'design', desc: 'Photoreal product commercials, studio lighting, procedural shaders, and character modeling.', tools: ['Blender', 'Maya'] },
+        { name: 'AI Content & Creative Direction', pct: 95, cat: 'ai', desc: 'Prompt-to-cinema workflows, hybrid AI ads, shoot direction, and team mentorship.', tools: ['Gemini', 'Google Flow', 'ChatGPT'] }
+      ];
+
+      // 6 Career Journey Milestones (Experience & Education)
+      const JOURNEY_STOPS = [
+        {
+          title: 'Murphism',
+          city: 'Indore · Experience',
+          date: 'JUN 2026 — PRESENT',
+          role: 'Video Editing Faculty & AI Content Creator',
+          desc: 'Training editors in practical post-production pipelines, motion graphics, and AI-powered content workflows.'
+        },
+        {
+          title: 'ScaleUp.Co',
+          city: 'Indore · Experience',
+          date: 'SEP 2025 — MAY 2026',
+          role: 'Creative Head',
+          desc: 'Directed shoot execution, brand reels, and social campaigns—driving +430% weekly reach growth on Retro Carnival Season 11.'
+        },
+        {
+          title: 'Zuper Studio',
+          city: 'Indore · Experience',
+          date: 'MAR 2025 — AUG 2025',
+          role: 'Video Editor & Team Lead (2× Employee of the Month)',
+          desc: 'Edited fashion, food, event, and corporate reels with motion graphics, speed ramps, teasers, and color grading.'
+        },
+        {
+          title: 'Yupp Events',
+          city: 'Indore · Experience',
+          date: '2022 — 2025',
+          role: 'Graphic Designer',
+          desc: 'Created print media, exhibition layouts, and large-scale event branding in CorelDRAW.'
+        },
+        {
+          title: 'Frameboxx 2.0',
+          city: 'Indore · Education',
+          date: '2022 — PRESENT',
+          role: 'B.Sc. in Animation & Multimedia (Renaissance University)',
+          desc: 'Expanding expertise in 3D animation, VFX compositing, and end-to-end post-production pipelines.'
+        },
+        {
+          title: 'Kendriya Vidyalaya No. 3',
+          city: 'Bhopal · Education',
+          date: '2009 — 2022',
+          role: 'SSC (CBSE, 2020) & HSC (CBSE, 2022)',
+          desc: 'Foundational schooling in Bhopal where curiosity for storytelling, design, and visual craft first began.'
+        }
+      ];
+
+      // 21 Client Marks (Strictly Logos Only — No Names, No BG, No Liquid Glass)
+      const CLIENTS = [
+        { name: 'Aangan', id: '1X4cyaa45NSrpNeL7ZeYsuyDu3_69aULK' },
+        { name: 'Asankhrang', id: '1PtHOtk3SCuxDy7VSB2_xdAS1jNc3p7By' },
+        { name: 'Blueprint', id: '1lyM1x1EHS_gnA2xSnPA6ho6yartNSh1_' },
+        { name: 'CIEMA', id: '1EfC3b7eE1aCqcRZEpsiNL18SMo8n6qVB' },
+        { name: 'EHawkers', id: '1p5rLFxT0feFfcKtv0m5ADETJUTMwaLQ3' },
+        { name: 'Ethnico', id: '1QML_xm0R-1ftMbJt2X_4e7j_35p53Lou' },
+        { name: 'Felina Fashion', id: '1x0Uhi5P92aRanczcA9bxgev8Aup9gaS4' },
+        { name: 'Garima Vidya Vihar', id: '1ObavEUisImEcyND_ubZv-oBM9h_WErAy' },
+        { name: 'HR Scoop', id: '1iwT77FjZqhU6heTnJLZGJ_Zjq0In5z7d' },
+        { name: 'Kratim', id: '15a17GLtW1SF7cIoWt1th_RmrblEHipz1' },
+        { name: 'Legend Rajwada', id: '1I8aR0bdrgXXE1BxQwVjPKJxk1zm109MZ' },
+        { name: 'Maa Ki Rasoi', id: '1IYOCo5R2bGtvEWlzX2fZFigRpzZJU-It' },
+        { name: 'Make It Happen', id: '19mlIvouaDLoc9oLUqGqTSGPtFnPaYBep' },
+        { name: 'Marqubs', id: '1Tzed1K0d7ASntLHcJOOFsFADHroTt_1K' },
+        { name: 'Nature Lovers Resort', id: '16vrhvRcNDn4WSbm8-q8pYqH8U_lNaXZT' },
+        { name: 'Rivaaz', id: '1rhz8KUeWc7d7d8gZsennRrix2RPydyqs' },
+        { name: 'Shri Mangal Bhog', id: '1xB2ZrSxVe7QeoOWDEqZe5RVa86vH465p' },
+        { name: 'Tasvir Photography', id: '1avB-scD4Q4x24uNkIUIyyPv9gG9gSeaP' },
+        { name: 'The Phoenix Club', id: '161MGEF_NbxtVP0GtXt8SzOF32qAXvEAV' },
+        { name: 'Vilayti Baisa', id: '1kCpbPoU_9T0oOMX9x3h1V5TiUvr9fZVe' },
+        { name: 'Zuper TV', id: '1xXyWtuAiWKfa90LeOscV8HLMHTXAWSQ8' }
+      ];
+
+      /* =======================================================================
+         3. APP STATE, TOAST & PERSISTENT LIKES
+      ======================================================================= */
+      let activeTheme = 'neon-city';
+      let activeOrbitSet = 0;
+      let activeCinemaCat = 'all';
+      let activeSkillCat = 'all';
+      let activeReelCat = 'all';
+      let reelObserver = null;
+      let toastTimer = null;
+      let liquidRaf = null;
+      let heroVisible = true;
+
+      function loadReelLikes() {
+        const defaults = {};
+        REELS.forEach((r) => { defaults[r.id] = { count: r.likes, liked: false }; });
+        try {
+          const saved = JSON.parse(safeGet(LIKES_KEY) || '{}');
+          Object.keys(saved).forEach((id) => {
+            if (defaults[id] && typeof saved[id].count === 'number') {
+              defaults[id] = { count: saved[id].count, liked: Boolean(saved[id].liked) };
+            }
+          });
+        } catch (_) {}
+        return defaults;
+      }
+      const reelLikes = loadReelLikes();
+
+      function toggleReelLike(id) {
+        const cur = reelLikes[id] || { count: 400, liked: false };
+        cur.liked = !cur.liked;
+        cur.count += cur.liked ? 1 : -1;
+        reelLikes[id] = cur;
+        safeSet(LIKES_KEY, JSON.stringify(reelLikes));
+        renderRankingGrid();
+        return cur;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('vzToast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      /* =======================================================================
+         4. 4-THEME ENGINE + 60FPS PROCEDURAL LIQUID GLASS CANVAS
+      ======================================================================= */
+      function resolveInitialTheme() {
+        const now = Date.now();
+        const storedTheme = safeGet(THEME_KEY);
+        const storedTime = Number(safeGet(THEME_TIME_KEY) || 0);
+        const cookieTheme = getCookie('theme');
+
+        if (storedTheme && THEMES.includes(storedTheme) && storedTime && now - storedTime < THEME_TTL_MS) {
+          return storedTheme;
+        }
+        if (cookieTheme && THEMES.includes(cookieTheme)) {
+          safeSet(THEME_KEY, cookieTheme);
+          safeSet(THEME_TIME_KEY, now);
+          return cookieTheme;
+        }
+        return 'neon-city';
+      }
+
+      function stopLiquidCanvas() {
+        if (liquidRaf !== null) {
+          cancelAnimationFrame(liquidRaf);
+          liquidRaf = null;
+        }
+      }
+
+      function startLiquidCanvas() {
+        stopLiquidCanvas();
+        const canvas = document.getElementById('liquidCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = 0;
+        let h = 0;
+        let mouseX = 0.5;
+        let mouseY = 0.5;
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(320, rect.width);
+          h = Math.max(320, rect.height);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX / Math.max(1, window.innerWidth);
+          mouseY = e.clientY / Math.max(1, window.innerHeight);
+        }, { passive: true });
+
+        const orbs = [
+          { rx: 0.24, ry: 0.34, r: 240, speed: 0.45, color: 'rgba(157, 80, 187, 0.22)' },
+          { rx: 0.72, ry: 0.62, r: 220, speed: 0.38, color: 'rgba(106, 138, 255, 0.16)' },
+          { rx: 0.52, ry: 0.25, r: 180, speed: 0.52, color: 'rgba(34, 197, 94, 0.12)' }
+        ];
+
+        const t0 = performance.now();
+        function frame(now) {
+          if (activeTheme !== 'neon-city') return;
+          if (!document.hidden && heroVisible) {
+            const t = (now - t0) / 1000;
+            ctx.clearRect(0, 0, w, h);
+
+            // Subtle architectural grid
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+            ctx.lineWidth = 1;
+            const step = 64;
+            for (let x = 0; x < w; x += step) {
+              ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let y = 0; y < h; y += step) {
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            // Drifting ambient glass orbs
+            orbs.forEach((o, i) => {
+              const cx = w * o.rx + Math.sin(t * o.speed + i * 2) * 70 + (mouseX - 0.5) * 45;
+              const cy = h * o.ry + Math.cos(t * o.speed * 0.9 + i) * 55 + (mouseY - 0.5) * 35;
+              const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, o.r);
+              g.addColorStop(0, o.color);
+              g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(cx, cy, o.r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // Liquid glass optical rim sweep
+            const gw = w * 0.62;
+            const gh = h * 0.62;
+            const gx = (w - gw) * 0.5 + Math.sin(t * 0.5) * 24 + (mouseX - 0.5) * 28;
+            const gy = (h - gh) * 0.5 + Math.cos(t * 0.4) * 18 + (mouseY - 0.5) * 20;
+            const r = 72;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(gx + r, gy);
+            ctx.arcTo(gx + gw, gy, gx + gw, gy + gh, r);
+            ctx.arcTo(gx + gw, gy + gh, gx, gy + gh, r);
+            ctx.arcTo(gx, gy + gh, gx, gy, r);
+            ctx.arcTo(gx, gy, gx + gw, gy, r);
+            ctx.closePath();
+            const rim = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+            rim.addColorStop(0, 'rgba(255, 255, 255, 0.11)');
+            rim.addColorStop(0.5, 'rgba(192, 132, 252, 0.08)');
+            rim.addColorStop(1, 'rgba(34, 197, 94, 0.09)');
+            ctx.strokeStyle = rim;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.restore();
+          }
+          liquidRaf = requestAnimationFrame(frame);
+        }
+        liquidRaf = requestAnimationFrame(frame);
+      }
+
+      function applyTheme(name, persist) {
+        if (!THEMES.includes(name)) name = 'neon-city';
+        activeTheme = name;
+        THEMES.forEach((t) => document.body.classList.remove(t));
+        document.body.classList.add(name);
+
+        if (persist) {
+          safeSet(THEME_KEY, name);
+          safeSet(THEME_TIME_KEY, Date.now());
+          setThemeCookie(name);
+        }
+
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.theme === name);
+        });
+
+        const canvas = document.getElementById('liquidCanvas');
+        if (name === 'neon-city') {
+          if (canvas) canvas.style.display = 'block';
+          startLiquidCanvas();
+        } else {
+          stopLiquidCanvas();
+          if (canvas) canvas.style.display = 'none';
+        }
+      }
+
+      /* =======================================================================
+         5. SECTION RENDERERS (HERO MARQUEE, 3D ORBIT, CINEMA, RANKING, SKILLSET)
+      ======================================================================= */
+      function renderHeroSoftwareMarquee() {
+        const track = document.getElementById('heroSoftwareTrack');
+        if (!track) return;
+        const setHtml = TOOLS.map((t) => `
+          <div class="sw-chip" title="${t.name}">
+            <img src="${driveImg(t.id, 180)}" alt="${t.name}" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${t.id}', '${t.name}')" />
+          </div>
+        `).join('');
+        track.innerHTML = setHtml + setHtml;
+      }
+
+      function renderOrbitCarousel() {
+        const container = document.getElementById('floatingCarousel');
+        const hud = document.getElementById('triviaHud');
+        const label = document.getElementById('triviaLabel');
+        const text = document.getElementById('triviaText');
+        if (!container) return;
+
+        const items = ORBIT_SETS[activeOrbitSet] || ORBIT_SETS[0];
+        container.innerHTML = items.map((item, idx) => `
+          <div class="orbit-card" data-idx="${idx}" tabindex="0" role="button" aria-label="Inspect ${item.title}">
+            <img src="${driveImg(item.id, 600)}" alt="${item.title}" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${item.id}', '${item.client}')" />
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.orbit-card').forEach((card) => {
+          const item = items[Number(card.dataset.idx)];
+          const onEnter = () => {
+            container.classList.add('slow-mo');
+            if (hud) hud.classList.add('active');
+            if (label) label.textContent = item.client.toUpperCase();
+            if (text) text.textContent = item.trivia;
+          };
+          const onLeave = () => {
+            container.classList.remove('slow-mo');
+            if (hud) hud.classList.remove('active');
+            if (label) label.textContent = 'PROJECT INTEL';
+            if (text) text.textContent = 'HOVER OVER ANY ORBITING PROJECT TO DECRYPT DATA';
+          };
+          card.addEventListener('mouseenter', onEnter);
+          card.addEventListener('focus', onEnter);
+          card.addEventListener('mouseleave', onLeave);
+          card.addEventListener('blur', onLeave);
+          card.addEventListener('click', () => openLightboxModal(item));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightboxModal(item); }
+          });
+        });
+      }
+
+      function renderCinema() {
+        const track = document.getElementById('cinemaTrack');
+        if (!track) return;
+        const list = activeCinemaCat === 'all'
+          ? CINEMA_FILMS
+          : CINEMA_FILMS.filter((f) => f.cat === activeCinemaCat);
+
+        track.innerHTML = list.map((f) => `
+          <article class="cinema-card" data-fid="${f.id}" tabindex="0" role="button" aria-label="Watch ${f.title}">
+            <div class="cinema-thumb">
+              <img src="${driveVideoThumb(f.id)}" alt="${f.title}" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${f.id}', '${f.title}')" />
+              <span class="cinema-watch-pill">► WATCH MODE</span>
+            </div>
+            <div class="cinema-body">
+              <span class="cinema-cat">${f.catLabel}</span>
+              <h3>${f.title}</h3>
+              <p>${f.desc}</p>
+            </div>
+          </article>
+        `).join('');
+
+        track.querySelectorAll('.cinema-card').forEach((card) => {
+          const film = list.find((x) => x.id === card.dataset.fid);
+          if (!film) return;
+          const open = () => openTheaterModal({ id: film.id, title: film.title, client: film.catLabel, note: film.desc });
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+        });
+      }
+
+      function renderRankingGrid() {
+        const grid = document.getElementById('rankingGrid');
+        if (!grid) return;
+
+        const ranked = [...REELS]
+          .map((r) => ({ ...r, liveLikes: (reelLikes[r.id] ? reelLikes[r.id].count : r.likes), isLiked: Boolean(reelLikes[r.id] && reelLikes[r.id].liked) }))
+          .sort((a, b) => b.liveLikes - a.liveLikes)
+          .slice(0, 4);
+
+        grid.innerHTML = ranked.map((r, idx) => `
+          <article class="rank-card">
+            <div class="rank-thumb" data-play-id="${r.id}">
+              <img src="${driveVideoThumb(r.id)}" alt="${r.title}" loading="lazy" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${r.id}', '${r.client}')" />
+              <span class="rank-badge">#0${idx + 1} TOP RATED</span>
+            </div>
+            <div class="rank-body">
+              <div>
+                <h3>${r.title}</h3>
+                <span class="rank-meta">${r.client} · ${r.note}</span>
+              </div>
+              <div class="rank-actions">
+                <button type="button" class="rank-like-btn ${r.isLiked ? 'active' : ''}" data-like-id="${r.id}">
+                  ❤ <span>${r.liveLikes}</span>
+                </button>
+                <button type="button" class="rank-play-btn" data-play-id="${r.id}">▶ PLAY</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-like-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const st = toggleReelLike(btn.dataset.likeId);
+            showToast(st.liked ? '❤ Vote recorded — leaderboard updated!' : 'Vote removed');
+          });
+        });
+        grid.querySelectorAll('[data-play-id]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const item = REELS.find((x) => x.id === el.dataset.playId);
+            if (item) openTheaterModal(item, 'PEOPLE\'S CHOICE WINNER');
+          });
+        });
+      }
+
+      function renderSkillset() {
+        const grid = document.getElementById('skillsetGrid');
+        if (!grid) return;
+
+        const list = activeSkillCat === 'all'
+          ? SKILLS
+          : SKILLS.filter((s) => s.cat === activeSkillCat);
+
+        grid.innerHTML = list.map((s) => `
+          <article class="skill-card">
+            <div class="skill-top">
+              <h3>${s.name}</h3>
+              <span class="skill-pct">${s.pct}%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-pct="${s.pct}"></div>
+            </div>
+            <p class="skill-desc">${s.desc}</p>
+            <div class="skill-tags">
+              ${s.tools.map((t) => `<span class="skill-tag">${t}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+
+        const fills = grid.querySelectorAll('.skill-bar-fill');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.style.width = e.target.dataset.pct + '%';
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        fills.forEach((f) => io.observe(f));
+      }
+
+      /* =======================================================================
+         6. CAREER JOURNEY — SIMPLIFIED MINIMAL TIMELINE
+      ======================================================================= */
+      function renderJourneySection() {
+        const list = document.getElementById('journeyList');
+        if (!list) return;
+
+        list.innerHTML = JOURNEY_STOPS.map((s) => `
+          <article class="journey-row">
+            <div class="journey-period">${s.date}</div>
+            <div class="journey-main">
+              <h3>${s.title}<span>${s.role} · ${s.city}</span></h3>
+              <p>${s.desc}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      /* =======================================================================
+         7. DELIVERED SUCCESSFULLY FOR THESE CLIENTS (21 BARE LOGOS + FADE-PAN)
+      ======================================================================= */
+      function renderClientsClean() {
+        const grid = document.getElementById('clientsLogoGrid');
+        if (!grid) return;
+
+        grid.innerHTML = CLIENTS.map((c, idx) => {
+          const rowAlt = Math.floor(idx / 7) % 2 === 1 ? 'pan-left' : '';
+          const delay = (idx % 7) * 75;
+          return `
+            <img
+              class="client-logo-bare ${rowAlt}"
+              style="transition-delay:${delay}ms"
+              src="${driveImg(c.id, 360)}"
+              alt="${c.name}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="vzImgFallback(this, '${c.id}', '${c.name}')"
+            />
+          `;
+        }).join('');
+
+        const logos = grid.querySelectorAll('.client-logo-bare');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in-view');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        logos.forEach((img) => io.observe(img));
+      }
+
+      /* =======================================================================
+         8. MODALS (THEATER, LIGHTBOX, RETRO TV, DRIVE ASSET MANAGER)
+      ======================================================================= */
+      function openTheaterModal(item, customTag = 'CINEMA THEATER MODE', isCrt = false) {
+        const modal = document.getElementById('vzModal');
+        const viewUrl = `https://drive.google.com/file/d/${item.id}/view`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com&su=${encodeURIComponent('want to create this')}&body=${encodeURIComponent('Video reference:\n' + viewUrl)}`;
+
+        document.getElementById('vzModalTag').textContent = customTag;
+        document.getElementById('vzModalTitle').textContent = item.title;
+        document.getElementById('vzModalBody').innerHTML = `
+          <div class="theater-frame-wrap ${isCrt ? 'crt-scanlines' : ''}">
+            <iframe src="${driveVideoEmbed(item.id)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${item.title}"></iframe>
+          </div>
+          <div class="theater-bar">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(255,255,255,0.75);">${item.client || ''} ${item.note ? '• ' + item.note : ''}</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${viewUrl}" target="_blank" rel="noopener" class="btn-ghost-vz" style="padding:8px 14px;color:#fff;">Open in Drive ↗</a>
+              <a href="${gmailUrl}" target="_blank" rel="noopener" class="btn-primary-vz" style="padding:8px 16px;">⚡ CREATE THIS</a>
+            </div>
+          </div>
+        `;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function openLightboxModal(item) {
+        const modal = document.getElementById('vzModal');
+        const viewUrl = `https://drive.google.com/file/d/${item.id}/view`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com&su=${encodeURIComponent('Request Similar Visual: ' + item.title)}&body=${encodeURIComponent('Visual reference:\n' + viewUrl)}`;
+
+        document.getElementById('vzModalTag').textContent = `${item.client} • ${item.trivia}`;
+        document.getElementById('vzModalTitle').textContent = item.title;
+        document.getElementById('vzModalBody').innerHTML = `
+          <div class="lightbox-img-wrap">
+            <img src="${driveImg(item.id, 1400)}" alt="${item.title}" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${item.id}', '${item.client}')" />
+          </div>
+          <div class="theater-bar">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(255,255,255,0.75);">High-Res Google Drive Artwork</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${viewUrl}" target="_blank" rel="noopener" class="btn-ghost-vz" style="padding:8px 14px;color:#fff;">Open in Drive ↗</a>
+              <a href="${gmailUrl}" target="_blank" rel="noopener" class="btn-primary-vz" style="padding:8px 16px;">⚡ REQUEST SIMILAR</a>
+            </div>
+          </div>
+        `;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function openAssetManagerModal() {
+        const modal = document.getElementById('vzModal');
+        const currentPortrait = safeGet(CUSTOM_PORTRAIT_KEY) || '';
+        document.getElementById('vzModalTag').textContent = 'GOOGLE DRIVE ASSET PIPELINE';
+        document.getElementById('vzModalTitle').textContent = 'DRIVE ASSET MANAGER';
+        document.getElementById('vzModalBody').innerHTML = `
+          <p style="font-size:13px;color:rgba(255,255,255,0.78);margin-bottom:16px;">
+            All portfolio media is wired directly to your verified Google Drive file IDs with cascading fallbacks (lh3 → thumbnail → uc?export=view → monogram).
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px;font-family:'JetBrains Mono',monospace;font-size:11px;">
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong>36</strong><br/>Vertical Reels</div>
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong>18</strong><br/>Silent Cinema Films</div>
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong>28</strong><br/>3D Orbit Artworks</div>
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong>13</strong><br/>Software Logos</div>
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);"><strong>21</strong><br/>Client Marks</div>
+          </div>
+          <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">
+            <label for="customPortraitInput" style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#c084fc;margin-bottom:8px;">OVERRIDE HERO PORTRAIT (GOOGLE DRIVE LINK OR FILE ID)</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="customPortraitInput" type="text" class="vz-input" style="flex:1;min-width:220px;color:#fff;background:rgba(0,0,0,0.45);" placeholder="https://drive.google.com/file/d/.../view" value="${currentPortrait}" />
+              <button type="button" id="applyPortraitBtn" class="btn-primary-vz" style="padding:9px 16px;">Apply</button>
+              <button type="button" id="resetPortraitBtn" class="btn-ghost-vz" style="padding:9px 14px;color:#fff;">Reset</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('applyPortraitBtn').addEventListener('click', () => {
+          const val = document.getElementById('customPortraitInput').value;
+          const id = extractDriveId(val);
+          if (!id) {
+            showToast('Please enter a valid Google Drive link or file ID');
+            return;
+          }
+          safeSet(CUSTOM_PORTRAIT_KEY, id);
+          const portrait = document.getElementById('heroPortrait');
+          if (portrait) {
+            portrait.dataset.fbStep = '0';
+            portrait.src = driveImg(id, 1200);
+          }
+          showToast('✓ Hero portrait updated from Google Drive');
+          closeVzModal();
+        });
+
+        document.getElementById('resetPortraitBtn').addEventListener('click', () => {
+          try { localStorage.removeItem(CUSTOM_PORTRAIT_KEY); } catch (_) {}
+          const portrait = document.getElementById('heroPortrait');
+          if (portrait) {
+            portrait.dataset.fbStep = '0';
+            portrait.src = driveImg('1mM896YbFnxQ4O67gG90j7bBQYrqdtye1', 1200);
+          }
+          showToast('Hero portrait reset to default');
+          closeVzModal();
+        });
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeVzModal() {
+        const modal = document.getElementById('vzModal');
+        if (!modal || !modal.classList.contains('open')) return;
+        modal.classList.remove('open');
+        document.getElementById('vzModalBody').innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      /* =======================================================================
+         9. VERTICAL REEL-STREAM PORTAL
+      ======================================================================= */
+      function renderReelStream() {
+        const container = document.getElementById('reelContainer');
+        if (!container) return;
+
+        const pool = activeReelCat === 'all' ? REELS : REELS.filter((r) => r.cat === activeReelCat);
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        container.innerHTML = shuffled.map((r) => {
+          const st = reelLikes[r.id] || { count: r.likes, liked: false };
+          const viewUrl = `https://drive.google.com/file/d/${r.id}/view`;
+          return `
+            <div class="reel" data-reel-id="${r.id}" data-preview="${driveVideoEmbed(r.id)}" data-title="${r.title}">
+              <div class="reel-frame-shell">
+                <img class="reel-poster-bg" src="${driveVideoThumb(r.id)}" alt="" referrerpolicy="no-referrer" />
+                <div class="reel-iframe-slot"></div>
+                <div class="reel-top-bar">
+                  <span class="reel-tag-pill">${r.note}</span>
+                  <a href="${viewUrl}" target="_blank" rel="noopener" class="reel-drive-link">Open in Drive ↗</a>
+                </div>
+                <div class="reel-ui">
+                  <div class="reel-info">
+                    <h3>${r.title}</h3>
+                    <p>${r.client}</p>
+                  </div>
+                  <div class="reel-actions">
+                    <button type="button" class="reel-action-btn reel-like-btn ${st.liked ? 'active' : ''}" data-like-id="${r.id}">
+                      ❤ <span class="cnt">${st.count}</span>
+                    </button>
+                    <button type="button" class="reel-action-btn reel-create-btn" data-view-url="${viewUrl}">
+                      ⚡ CREATE THIS
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (reelObserver) reelObserver.disconnect();
+        reelObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const slot = entry.target.querySelector('.reel-iframe-slot');
+            if (!slot) return;
+            if (entry.isIntersecting) {
+              if (!slot.querySelector('iframe')) {
+                slot.innerHTML = `<iframe src="${entry.target.dataset.preview}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${entry.target.dataset.title}"></iframe>`;
+              }
+            } else {
+              slot.innerHTML = '';
+            }
+          });
+        }, { root: container, threshold: 0.65 });
+
+        container.querySelectorAll('.reel').forEach((el) => reelObserver.observe(el));
+
+        container.querySelectorAll('.reel-like-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const st = toggleReelLike(btn.dataset.likeId);
+            btn.classList.toggle('active', st.liked);
+            btn.querySelector('.cnt').textContent = st.count;
+            showToast(st.liked ? '❤ Liked reel!' : 'Like removed');
+          });
+        });
+
+        container.querySelectorAll('.reel-create-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const su = encodeURIComponent('want to create this');
+            const body = encodeURIComponent('Video reference:\n' + btn.dataset.viewUrl);
+            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com&su=${su}&body=${body}`, '_blank', 'noopener');
+          });
+        });
+
+        container.scrollTop = 0;
+      }
+
+      function openReelOverlay() {
+        const overlay = document.getElementById('reels');
+        if (!overlay) return;
+        renderReelStream();
+        overlay.classList.add('active');
+        document.body.classList.add('reel-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReelOverlay() {
+        const overlay = document.getElementById('reels');
+        const container = document.getElementById('reelContainer');
+        if (!overlay || !overlay.classList.contains('active')) return;
+        if (reelObserver) reelObserver.disconnect();
+        overlay.classList.remove('active');
+        document.body.classList.remove('reel-open');
+        document.body.style.overflow = '';
+        if (container) container.innerHTML = '';
+      }
+
+      /* =======================================================================
+         10. INITIALIZATION & INTERACTIONS
+      ======================================================================= */
+      function copyEmail() {
+        const email = 'patilvaibhav5619@gmail.com';
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('✓ Copied: patilvaibhav5619@gmail.com');
+        } catch (_) {
+          showToast('Email: ' + email);
+        }
+        document.body.removeChild(ta);
+      }
+
+      window.addEventListener('load', () => {
+        // Apply any custom saved Hero portrait ID
+        const savedPortraitId = safeGet(CUSTOM_PORTRAIT_KEY);
+        const portrait = document.getElementById('heroPortrait');
+        if (portrait && savedPortraitId) {
+          portrait.src = driveImg(savedPortraitId, 1200);
+        }
+
+        // Observe Hero visibility to auto-pause Liquid Canvas off-screen
+        const heroEl = document.getElementById('hero');
+        if (heroEl && 'IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            heroVisible = entries[0].isIntersecting;
+          }, { threshold: 0.05 }).observe(heroEl);
+        }
+
+        applyTheme(resolveInitialTheme(), false);
+        renderHeroSoftwareMarquee();
+        renderOrbitCarousel();
+        renderCinema();
+        renderRankingGrid();
+        renderSkillset();
+        renderJourneySection();
+        renderClientsClean();
+
+        // 1.2s Hero Portrait Pan-In + Color Reveal
+        if (portrait) requestAnimationFrame(() => portrait.classList.add('revealed'));
+
+        // Live Experience Counter from 2022-11-22
+        const start = new Date('2022-11-22');
+        const now = new Date();
+        const targetMonths = Math.max(1, (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth()));
+        const expEl = document.getElementById('exp-counter');
+        if (expEl) {
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(targetMonths / 34));
+          const timer = setInterval(() => {
+            cur += step;
+            if (cur >= targetMonths) { expEl.textContent = targetMonths; clearInterval(timer); }
+            else expEl.textContent = cur;
+          }, 28);
+        }
+
+        // Live 24FPS NLE Timecode
+        const tcEl = document.getElementById('nleTimecode');
+        let frames = 0;
+        setInterval(() => {
+          frames++;
+          const ff = String(frames % 24).padStart(2, '0');
+          const totalSec = Math.floor(frames / 24);
+          const ss = String(totalSec % 60).padStart(2, '0');
+          const mm = String(Math.floor(totalSec / 60) % 60).padStart(2, '0');
+          const hh = String(Math.floor(totalSec / 3600) % 24).padStart(2, '0');
+          if (tcEl) tcEl.textContent = `${hh}:${mm}:${ss}:${ff} · 24FPS`;
+        }, 42);
+
+        // Theme Switcher & Shuffle Controls
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.dataset.theme, true);
+            showToast(`Theme: ${THEME_LABELS[btn.dataset.theme] || btn.dataset.theme}`);
+          });
+        });
+        const shuffleBtn = document.getElementById('shuffleThemeBtn');
+        if (shuffleBtn) {
+          shuffleBtn.addEventListener('click', () => {
+            const others = THEMES.filter((t) => t !== activeTheme);
+            const next = others[Math.floor(Math.random() * others.length)];
+            applyTheme(next, true);
+            showToast(`Theme: ${THEME_LABELS[next] || next}`);
+          });
+        }
+
+        // Mobile Drawer Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        if (mobileToggle && mobileDrawer) {
+          mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+          mobileDrawer.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+          });
+        }
+
+        // Orbit Set Switcher (4 Sets × 7 Artworks = 28)
+        document.querySelectorAll('#orbitSetFilters .filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeOrbitSet = Number(btn.dataset.oset);
+            document.querySelectorAll('#orbitSetFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderOrbitCarousel();
+          });
+        });
+
+        // Reel Overlay Category Filters
+        document.querySelectorAll('#reelFilterBar .reel-filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeReelCat = btn.dataset.rcat;
+            document.querySelectorAll('#reelFilterBar .reel-filter-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderReelStream();
+          });
+        });
+
+        // Student Video Testimonials
+        document.querySelectorAll('[data-testi-vid]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openTheaterModal({ id: btn.dataset.testiVid, title: btn.dataset.testiName, client: 'Murphism Student Review', note: 'Video Testimonial' }, 'STUDENT VIDEO TESTIMONIAL');
+          });
+        });
+
+        // Silent Cinema Filters
+        document.querySelectorAll('#cinemaFilters .filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCinemaCat = btn.dataset.ccat;
+            document.querySelectorAll('#cinemaFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCinema();
+          });
+        });
+
+        // Skillset Filters
+        document.querySelectorAll('#skillFilters .filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeSkillCat = btn.dataset.scat;
+            document.querySelectorAll('#skillFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderSkillset();
+          });
+        });
+
+        // Reels, Modals, Asset Manager & Retro TV Easter Egg
+        document.getElementById('openReels').addEventListener('click', openReelOverlay);
+        document.getElementById('heroWatchReelsBtn').addEventListener('click', openReelOverlay);
+        document.getElementById('rankingWatchBtn').addEventListener('click', openReelOverlay);
+        document.getElementById('closeReels').addEventListener('click', closeReelOverlay);
+        document.getElementById('vzModalClose').addEventListener('click', closeVzModal);
+        document.getElementById('vzModal').addEventListener('click', (e) => { if (e.target.id === 'vzModal') closeVzModal(); });
+        document.getElementById('assetManagerBtn').addEventListener('click', openAssetManagerModal);
+        document.getElementById('retroTvBtn').addEventListener('click', () => {
+          const experimental = [
+            { id: '1pDsAJ7JirNNOslK7SAr8Cnmrq380Zdsx', title: 'GTA VI Style Creative Edit', client: 'Vzoned Lab', note: 'Experimental Cut' },
+            { id: '15ZXxkheuYjvuTqZ6a-QYb76Ig_X2vbGw', title: 'Billi AI Comedy Concept', client: 'Vzoned Lab', note: 'AI Experimental' },
+            { id: '10GcEe_WXRfSKA7jSeUn2frxLmxiWsS6J', title: 'Cinematic Hip-Hop Vlog', client: 'Vzoned Lab', note: 'Experimental Vlog' }
+          ];
+          const exp = experimental[Math.floor(Math.random() * experimental.length)];
+          openTheaterModal(exp, '📺 RETRO TV EASTER EGG • EXPERIMENTAL LAB', true);
+        });
+
+        // Contact & Brief Form
+        document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+        document.getElementById('briefForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('briefName').value.trim();
+          const type = document.getElementById('briefType').value.trim();
+          const msg = document.getElementById('briefMsg').value.trim();
+          const su = encodeURIComponent(`Project Inquiry: ${type} (${name})`);
+          const body = encodeURIComponent(`Hi Vaibhav,\n\nName/Brand: ${name}\nProject: ${type}\n\nDetails:\n${msg}`);
+          window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com&su=${su}&body=${body}`, '_blank', 'noopener');
+        });
+        document.getElementById('briefWhatsappBtn').addEventListener('click', () => {
+          const name = document.getElementById('briefName').value.trim() || 'Client';
+          const type = document.getElementById('briefType').value.trim() || 'Creative Project';
+          const msg = document.getElementById('briefMsg').value.trim() || 'Hi Vaibhav, I would like to discuss a project.';
+          window.open(`https://wa.me/919575091584?text=${encodeURIComponent(`Hi Vaibhav! I'm ${name}. Project: ${type}. ${msg}`)}`, '_blank', 'noopener');
+        });
+
+        // Escape Key
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { closeReelOverlay(); closeVzModal(); }
+        });
+
+        // Auto-Hide Navbar, Scroll Progress & Editorial 3D Z-Axis Parallax
+        let lastY = window.scrollY;
+        const navbar = document.getElementById('mainNavbar');
+        const bar = document.getElementById('scrollProgress');
+        const editorialSec = document.getElementById('editorial');
+        const collage = document.getElementById('collageWrapper3d');
+        const subject = document.getElementById('editorialSubject');
+
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          if (navbar) {
+            if (y > lastY && y > 100) navbar.classList.add('navbar-hidden');
+            else navbar.classList.remove('navbar-hidden');
+          }
+          lastY = y;
+
+          if (bar) {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+          }
+
+          // Scroll-driven Editorial Z-Axis zoom & opposing parallax
+          if (editorialSec && collage) {
+            const rect = editorialSec.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.35)));
+            const sc = 0.72 + prog * 0.28;
+            const rx = (1 - prog) * 14;
+            collage.style.transform = `scale(${sc.toFixed(3)}) rotateX(${rx.toFixed(1)}deg)`;
+            collage.style.opacity = String(Math.min(1, 0.25 + prog * 0.9));
+            if (subject) subject.style.transform = `translateY(${((prog - 0.5) * 28).toFixed(1)}px)`;
+          }
+        }, { passive: true });
+
+        // Mouse Ambient Glow on Heading
+        const glowEl = document.querySelector('.dynamic-glow');
+        window.addEventListener('mousemove', (e) => {
+          if (!glowEl) return;
+          const x = (e.clientX - window.innerWidth / 2) / 30;
+          const y = (e.clientY - window.innerHeight / 2) / 30;
+          const color = activeTheme === 'silver-screen' ? 'rgba(125, 63, 150, 0.3)' : 'rgba(255, 255, 255, 0.42)';
+          glowEl.style.textShadow = `${x}px ${y}px 45px ${color}`;
+        }, { passive: true });
+
+        // Magnetic Buttons
+        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.22}px, ${(e.clientY - r.top - r.height / 2) * 0.22}px)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0, 0)'; });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
