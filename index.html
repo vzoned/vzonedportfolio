@@ -1415,6 +1415,25 @@
     }
     .main-subject-3d img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
+    /* Global 3D Z-Axis Scroll Depth Stage */
+    main {
+      perspective: 1600px;
+      perspective-origin: 50% 45%;
+    }
+    main > section {
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .vz-3d-tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main > section { transform: none !important; opacity: 1 !important; }
+      .vz-3d-tilt { transition: none !important; transform: none !important; }
+    }
+
     /* =========================================================================
        13. CLIENT WORDS, CONTACT, FOOTER & MODALS
     ========================================================================= */
@@ -3265,16 +3284,138 @@
           }
         });
 
-        // Auto-Hide Navbar, Scroll Progress & Editorial 3D Z-Axis Parallax
+        // Auto-Hide Navbar, Scroll Progress & Global 3D Z-Axis Parallax Engine
         let lastY = window.scrollY;
         const navbar = document.getElementById('mainNavbar');
         const bar = document.getElementById('scrollProgress');
         const editorialSec = document.getElementById('editorial');
         const collage = document.getElementById('collageWrapper3d');
         const subject = document.getElementById('editorialSubject');
+        const fanCards = Array.from(document.querySelectorAll('#collageWrapper3d .fan-card'));
+        const heroSection = document.getElementById('hero');
+        const heroContent = document.querySelector('#hero .hero-content');
+        const heroWrap = document.querySelector('#hero .hero-image-wrapper');
+        const orbitWrap = document.getElementById('carouselWrapper');
+        const depthSections = Array.from(document.querySelectorAll('main > section:not(#hero)'));
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let ptrX = 0;
+        let ptrY = 0;
+        let smoothPtrX = 0;
+        let smoothPtrY = 0;
+        let smoothScrollY = window.scrollY;
+        let targetScrollY = window.scrollY;
+        let depthRafActive = false;
+
+        function update3DDepth() {
+          smoothScrollY += (targetScrollY - smoothScrollY) * 0.14;
+          smoothPtrX += (ptrX - smoothPtrX) * 0.1;
+          smoothPtrY += (ptrY - smoothPtrY) * 0.1;
+
+          const vh = Math.max(1, window.innerHeight);
+
+          // 1. Hero Z-axis camera push as user scrolls down
+          if (heroSection && heroContent && heroWrap) {
+            const heroProg = Math.max(0, Math.min(1, smoothScrollY / (vh * 0.9)));
+            const hz = -heroProg * 180;
+            const hRx = heroProg * 5;
+            const hOp = Math.max(0.15, 1 - heroProg * 0.85);
+            heroContent.style.transform = `translate3d(${(smoothPtrX * -10).toFixed(1)}px, ${(heroProg * -36).toFixed(1)}px, ${hz.toFixed(1)}px) rotateX(${hRx.toFixed(2)}deg)`;
+            heroContent.style.opacity = hOp.toFixed(3);
+            heroWrap.style.transform = `translate3d(${(smoothPtrX * 14).toFixed(1)}px, ${(heroProg * 28).toFixed(1)}px, ${(heroProg * -90).toFixed(1)}px)`;
+          }
+
+          // 2. Global Z-axis fly-in for every section ("getting inside from Z axis")
+          depthSections.forEach((sec) => {
+            const rect = sec.getBoundingClientRect();
+            // Progress: 0 = below viewport, 0.5 = centered, 1 = scrolled past top
+            const center = rect.top + rect.height * 0.5;
+            const norm = (vh * 0.5 - center) / vh; // -1 (entering from bottom) -> 0 (center) -> +1 (leaving top)
+            const clamped = Math.max(-1.2, Math.min(1.2, norm));
+
+            // Entering from deep Z (-240px) into Z=0, then gently pushing past (+70px)
+            let tz = 0;
+            let rx = 0;
+            let sc = 1;
+            let op = 1;
+
+            if (clamped < 0) {
+              const enter = Math.min(1, Math.abs(clamped));
+              tz = -enter * 240;
+              rx = enter * 6.5;
+              sc = 1 - enter * 0.1;
+              op = Math.max(0.18, 1 - enter * 0.72);
+            } else {
+              const exit = Math.min(1, clamped);
+              tz = exit * 75;
+              rx = -exit * 3.5;
+              sc = 1 + exit * 0.03;
+              op = Math.max(0.35, 1 - exit * 0.5);
+            }
+
+            // Keep very tall sections crisp when their top is in view
+            if (rect.top <= vh * 0.25 && rect.bottom >= vh * 0.45) {
+              tz = 0; rx = 0; sc = 1; op = 1;
+            }
+
+            sec.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) scale(${sc.toFixed(4)}) rotateX(${rx.toFixed(2)}deg)`;
+            sec.style.opacity = op.toFixed(3);
+          });
+
+          // 3. 3D Orbit subtle pointer + scroll tilt
+          if (orbitWrap) {
+            orbitWrap.style.transform = `rotateX(${(-smoothPtrY * 5).toFixed(2)}deg) rotateY(${(smoothPtrX * 7).toFixed(2)}deg)`;
+          }
+
+          // 4. Editorial Workflow multi-layer Z-axis spread & opposing parallax
+          if (editorialSec && collage) {
+            const rect = editorialSec.getBoundingClientRect();
+            const prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.35)));
+            const sc = 0.74 + prog * 0.28;
+            const rx = (1 - prog) * 16 - smoothPtrY * 6;
+            const ry = smoothPtrX * 8;
+            const tz = (prog - 0.5) * 140;
+            collage.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) scale(${sc.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+            collage.style.opacity = String(Math.min(1, 0.25 + prog * 0.9));
+
+            if (subject) {
+              subject.style.transform = `translate3d(${(smoothPtrX * 16).toFixed(1)}px, ${((prog - 0.5) * -32).toFixed(1)}px, ${(prog * 80).toFixed(1)}px)`;
+            }
+            const fanConfigs = [
+              { x: -1, y: -0.6, r: -16, z: -60 },
+              { x: -0.5, y: -1.0, r: -6, z: 25 },
+              { x: 0.5, y: -1.0, r: 6, z: 25 },
+              { x: 1, y: -0.6, r: 16, z: -60 }
+            ];
+            fanCards.forEach((card, i) => {
+              const cfg = fanConfigs[i] || { x: 0, y: 0, r: 0, z: 0 };
+              const spread = (prog - 0.3) * 44;
+              const tx = cfg.x * spread + smoothPtrX * (i < 2 ? -14 : 14);
+              const ty = cfg.y * spread * 0.45 + smoothPtrY * -10;
+              const fz = cfg.z + prog * 70;
+              const rot = cfg.r + cfg.x * (prog - 0.5) * 8;
+              card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${fz.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+            });
+          }
+
+          if (Math.abs(targetScrollY - smoothScrollY) > 0.35 || Math.abs(ptrX - smoothPtrX) > 0.002 || Math.abs(ptrY - smoothPtrY) > 0.002) {
+            requestAnimationFrame(update3DDepth);
+          } else {
+            depthRafActive = false;
+          }
+        }
+
+        function trigger3DDepthLoop() {
+          if (reducedMotion) return;
+          if (!depthRafActive) {
+            depthRafActive = true;
+            requestAnimationFrame(update3DDepth);
+          }
+        }
 
         window.addEventListener('scroll', () => {
           const y = window.scrollY;
+          targetScrollY = y;
           if (navbar) {
             if (y > lastY && y > 100) navbar.classList.add('navbar-hidden');
             else navbar.classList.remove('navbar-hidden');
@@ -3285,19 +3426,37 @@
             const max = document.documentElement.scrollHeight - window.innerHeight;
             bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
           }
-
-          // Scroll-driven Editorial Z-Axis zoom & opposing parallax
-          if (editorialSec && collage) {
-            const rect = editorialSec.getBoundingClientRect();
-            const vh = window.innerHeight;
-            const prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.35)));
-            const sc = 0.72 + prog * 0.28;
-            const rx = (1 - prog) * 14;
-            collage.style.transform = `scale(${sc.toFixed(3)}) rotateX(${rx.toFixed(1)}deg)`;
-            collage.style.opacity = String(Math.min(1, 0.25 + prog * 0.9));
-            if (subject) subject.style.transform = `translateY(${((prog - 0.5) * 28).toFixed(1)}px)`;
-          }
+          trigger3DDepthLoop();
         }, { passive: true });
+
+        window.addEventListener('mousemove', (e) => {
+          ptrX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+          ptrY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+          trigger3DDepthLoop();
+        }, { passive: true });
+
+        // Interactive 3D Card Tilt (Cinema, Ranking, Skillset, Testimonials)
+        if (!reducedMotion) {
+          document.addEventListener('mousemove', (e) => {
+            const card = e.target.closest('.cinema-card, .rank-card, .skill-card, .review-card');
+            if (!card) return;
+            card.classList.add('vz-3d-tilt');
+            const r = card.getBoundingClientRect();
+            const cx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+            const cy = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+            card.style.transform = `perspective(900px) translateZ(14px) rotateX(${(-cy * 9).toFixed(2)}deg) rotateY(${(cx * 11).toFixed(2)}deg)`;
+          }, { passive: true });
+
+          document.addEventListener('mouseout', (e) => {
+            const card = e.target.closest('.cinema-card, .rank-card, .skill-card, .review-card');
+            if (card && !card.contains(e.relatedTarget)) {
+              card.style.transform = '';
+            }
+          });
+        }
+
+        // Initial 3D depth pass
+        trigger3DDepthLoop();
 
         // Mouse Ambient Glow on Heading
         const glowEl = document.querySelector('.dynamic-glow');
