@@ -1358,8 +1358,9 @@
     ========================================================================= */
     .editorial-section {
       position: relative;
-      padding: 110px 0;
+      padding: 100px 0 140px;
       overflow: hidden;
+      z-index: 1;
     }
     .editorial-bg-fade {
       position: absolute;
@@ -1440,6 +1441,10 @@
     /* =========================================================================
        13. CLIENT WORDS, CONTACT, FOOTER & MODALS
     ========================================================================= */
+    #testimonials {
+      position: relative;
+      z-index: 3;
+    }
     .testimonials-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -2196,7 +2201,7 @@
       /* =======================================================================
          2. VERIFIED PORTFOLIO DATASETS
       ======================================================================= */
-      // 13 Verified Software Logos (Oldest Home Assets + Vzoned-2 Tools + Drive Fallback)
+      // 12 Verified Software Logos (Local-First: Vaibhav-Portfolio + Vzoned-2 Tools + Drive Fallback)
       const TOOLS = [
         { name: 'Premiere Pro', id: '1bMTNq0uj44BBasQB0M5AgkW4zclfY_Qr', localSrc: 'images/Logos/logo1.png' },
         { name: 'After Effects', id: '1ikGsWjHFhY6nYZ0h0DV83TdQ4LG216Kr', localSrc: 'assets/tools/tool-02.webp' },
@@ -2209,9 +2214,7 @@
         { name: 'Cinema 4D', id: '1_RIJOYils_S7gr2RTOE9ulsOa3nP-907', localSrc: 'assets/tools/tool-08.webp' },
         { name: 'Maya', id: '1_RIJOYils_S7gr2RTOE9ulsOa3nP-907', localSrc: 'assets/tools/tool-09.webp' },
         { name: 'CapCut', id: '1drmySc4KWEkBl_cENpqmqSN3bnHioVsG', localSrc: 'assets/tools/tool-10.webp' },
-        { name: 'Gemini', id: '1qFuXKNLmkbX9yBBqvsqpXhihgSTUJT2m', localSrc: 'assets/tools/tool-11.webp' },
-        { name: 'ChatGPT', id: '1toIgumB3c1ap09kdYHYANeo5v-vuSfdp' },
-        { name: 'AI Tool', id: '10t4E2d5rg7cl7Zz1zvV7rKIuhR83AkEe' }
+        { name: 'Gemini', id: '1qFuXKNLmkbX9yBBqvsqpXhihgSTUJT2m', localSrc: 'assets/tools/tool-11.webp' }
       ];
 
       // 5 Switchable 7-Card 3D Visual Portfolio Orbit Sets (Vzoned-2 WebP + Classic Archive + Drive Fallback)
@@ -2645,7 +2648,7 @@
           const src = t.localSrc || driveImg(t.id, 180);
           return `
             <div class="sw-chip" title="${t.name}">
-              <img src="${src}" alt="${t.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${t.id}', '${t.name}')" />
+              <img src="${src}" alt="${t.name}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${t.id}', '${t.name}')" />
             </div>
           `;
         }).join('');
@@ -3368,15 +3371,15 @@
           if (editorialSec && collage) {
             const rect = editorialSec.getBoundingClientRect();
             const prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.35)));
-            const sc = 0.74 + prog * 0.28;
-            const rx = (1 - prog) * 16 - smoothPtrY * 6;
-            const ry = smoothPtrX * 8;
-            const tz = (prog - 0.5) * 140;
+            const sc = 0.74 + prog * 0.22;
+            const rx = (1 - prog) * 14 - smoothPtrY * 5;
+            const ry = smoothPtrX * 7;
+            const tz = (prog - 0.5) * 70;
             collage.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) scale(${sc.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
             collage.style.opacity = String(Math.min(1, 0.25 + prog * 0.9));
 
             if (subject) {
-              subject.style.transform = `translate3d(${(smoothPtrX * 16).toFixed(1)}px, ${((prog - 0.5) * -32).toFixed(1)}px, ${(prog * 80).toFixed(1)}px)`;
+              subject.style.transform = `translate3d(${(smoothPtrX * 14).toFixed(1)}px, ${((prog - 0.5) * -18).toFixed(1)}px, ${(prog * 45).toFixed(1)}px)`;
             }
             const fanConfigs = [
               { x: -1, y: -0.6, r: -16, z: -60 },
