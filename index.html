@@ -151,15 +151,51 @@
       background-image: radial-gradient(rgba(255, 255, 255, 0.75) 0.5px, transparent 0.5px);
       background-size: 3px 3px;
     }
+    /* Webflow-Inspired Loading & Scroll Progress Bar Above Navbar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 9998;
+      pointer-events: none;
+    }
+    body.silver-screen .scroll-progress-track {
+      background: rgba(15, 23, 42, 0.12);
+    }
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--vz-purple), var(--accent-primary));
+      background: linear-gradient(90deg, #146ef5 0%, #1e9bff 52%, #38bdf8 80%, #bae6fd 100%);
+      box-shadow: 0 2px 16px rgba(20, 110, 245, 0.8), 0 0 8px rgba(124, 232, 255, 0.9);
       z-index: 9999;
       pointer-events: none;
+      transition: width 0.08s linear;
+    }
+    .scroll-progress::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: -3px;
+      width: 18px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.95) 0%, rgba(20, 110, 245, 0.6) 48%, transparent 75%);
+      filter: blur(1.5px);
+      pointer-events: none;
+    }
+    .scroll-progress.wf-booting {
+      animation: wfBootSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes wfBootSweep {
+      0% { width: 0%; opacity: 1; }
+      75% { width: 100%; opacity: 1; }
+      100% { width: var(--scroll-w, 0%); opacity: 1; }
     }
 
     .container {
@@ -1034,6 +1070,183 @@
     }
 
     /* =========================================================================
+       6B. WEBFLOW CURVED FISHEYE GALLERY (#curvedGallery) & DRAG CURSOR
+    ========================================================================= */
+    .wf-curved-section {
+      position: relative;
+      padding: 88px 0;
+      overflow: hidden;
+    }
+    .wf-slider-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      margin-top: 24px;
+    }
+    .wf-slider-wrap:active { cursor: grabbing; }
+    .wf-slider-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 4;
+      pointer-events: none;
+      line-height: 0;
+    }
+    .wf-slider-wave svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .wf-slider-wave path {
+      fill: var(--surface-bg);
+      transition: fill 0.4s ease;
+    }
+    .wf-slider-wave.is-top { top: -1px; }
+    .wf-slider-wave.is-bottom { bottom: -1px; transform: rotate(180deg); }
+    .wf-track {
+      display: flex;
+      gap: 16px;
+      padding: 12px 24px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .wf-track.is-dragging { transition: none; }
+    .wf-slide {
+      flex: 0 0 calc(33.3333% - 11px);
+      height: 460px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+    }
+    .wf-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.6s var(--ease-apple);
+    }
+    .wf-slide:hover img { transform: scale(1.04); }
+    .wf-slide-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 42px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(5, 7, 11, 0.68);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .wf-slide:hover .wf-slide-caption { opacity: 1; transform: translateY(0); }
+    .wf-slide-caption strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+    }
+    .wf-slide-caption span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: #c084fc;
+      text-transform: uppercase;
+    }
+    .wf-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .wf-control {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--text-primary);
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      transition: transform 0.2s ease, color 0.45s ease, border-color 0.45s ease;
+    }
+    .wf-control:hover { transform: scale(1.06); color: var(--surface-bg); }
+    .wf-control-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--text-primary);
+      transform: translate(-100%, -100%);
+      border-radius: 50%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .wf-control:hover .wf-control-fill { transform: translate(0, 0); }
+    .wf-control svg { width: 20px; height: 15px; position: relative; z-index: 1; }
+    .wf-control.is-next svg { transform: rotate(180deg); }
+
+    /* Custom Webflow DRAG Cursor */
+    .wf-cursor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9500;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .wf-cursor.active { opacity: 1; }
+    .wf-cursor-dot1, .wf-cursor-dot2 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .wf-cursor-dot1 {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-primary);
+    }
+    .wf-cursor-dot2 {
+      width: 74px;
+      height: 74px;
+      border: 1.5px solid var(--text-primary);
+      background: rgba(157, 80, 187, 0.16);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+    }
+    @media (max-width: 900px) {
+      .wf-slide { flex: 0 0 calc(50% - 8px); height: 360px; }
+      .wf-cursor { display: none !important; }
+    }
+    @media (max-width: 600px) {
+      .wf-slide { flex: 0 0 84%; height: 320px; }
+    }
+
+    /* =========================================================================
        7. SILENT CINEMA (#cinema) — HORIZONTAL LONG-FORM SHOWCASE
     ========================================================================= */
     .cinema-track {
@@ -1723,7 +1936,12 @@
   </style>
 </head>
 <body class="neon-city">
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scroll-progress-track" aria-hidden="true"></div>
+  <div class="scroll-progress wf-booting" id="scrollProgress"></div>
+  <div class="wf-cursor" id="wfCursor" aria-hidden="true">
+    <div class="wf-cursor-dot1" id="wfCursorDot1"></div>
+    <div class="wf-cursor-dot2" id="wfCursorDot2">DRAG</div>
+  </div>
   <div class="bg-placeholder" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
 
@@ -1902,6 +2120,50 @@
           <span class="trivia-hud-label" id="triviaLabel">PROJECT INTEL</span>
           <div class="trivia-hud-text" id="triviaText">HOVER OVER ANY ORBITING PROJECT TO DECRYPT DATA</div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= 3B. CURVED FISHEYE GALLERY (WEBFLOW INTEGRATION) ================= -->
+    <section id="curvedGallery" class="wf-curved-section">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-eyebrow">01B / CURVED EDITORIAL STRIP</span>
+            <h2 class="section-title">CURVED GALLERY</h2>
+            <p class="section-sub">Drag across the curved lens or use the controls to explore featured VZONED visuals.</p>
+          </div>
+          <div class="filter-row" id="wfDeckFilters">
+            <button type="button" class="filter-pill active" data-wfdeck="vzoned">VZONED Originals</button>
+            <button type="button" class="filter-pill" data-wfdeck="editorial">Editorial Series</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-slider-wrap" id="wfSliderWrap">
+        <div class="wf-slider-wave is-top" aria-hidden="true">
+          <svg viewBox="0 0 804 50.167" preserveAspectRatio="none">
+            <path d="M804,0v16.671c0,0-204.974,33.496-401.995,33.496C204.974,50.167,0,16.671,0,16.671V0H804z"/>
+          </svg>
+        </div>
+
+        <div class="wf-track" id="wfTrack"></div>
+
+        <div class="wf-slider-wave is-bottom" aria-hidden="true">
+          <svg viewBox="0 0 804 50.167" preserveAspectRatio="none">
+            <path d="M804,0v16.671c0,0-204.974,33.496-401.995,33.496C204.974,50.167,0,16.671,0,16.671V0H804z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="wf-controls">
+        <button type="button" class="wf-control is-prev" id="wfPrevBtn" aria-label="Previous slide">
+          <span class="wf-control-fill" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M9.7 17.7a1 1 0 0 1-1.4 0l-7-7a1 1 0 0 1 0-1.4l7-7a1 1 0 1 1 1.4 1.4L4.4 9H23a1 1 0 1 1 0 2H4.4l5.3 5.3a1 1 0 0 1 0 1.4Z"/></svg>
+        </button>
+        <button type="button" class="wf-control is-next" id="wfNextBtn" aria-label="Next slide">
+          <span class="wf-control-fill" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 18" fill="currentColor" aria-hidden="true"><path d="M9.7 17.7a1 1 0 0 1-1.4 0l-7-7a1 1 0 0 1 0-1.4l7-7a1 1 0 1 1 1.4 1.4L4.4 9H23a1 1 0 1 1 0 2H4.4l5.3 5.3a1 1 0 0 1 0 1.4Z"/></svg>
+        </button>
       </div>
     </section>
 
@@ -3284,6 +3546,137 @@
           }
         });
 
+        // Webflow Curved Gallery + Custom DRAG Cursor
+        const WF_DECKS = {
+          vzoned: [
+            { src: 'assets/artwork/samsung-galaxy-z-fold-7.webp', title: 'Galaxy Z Fold7', client: 'Samsung Experience Store', id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K' },
+            { src: 'assets/artwork/samxink-tattoos.webp', title: 'SamXInk Tattoos', client: 'SamXInk', id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv' },
+            { src: 'assets/artwork/retro-carnival-season-11.webp', title: 'Retro Carnival S11', client: 'Retro Events', id: '1PG_aEpOO_BDL4TtcflEEMqncTGsYLWpB' },
+            { src: 'assets/artwork/murphism-video-editing-promo.webp', title: 'Learn Video Editing', client: 'Murphism', id: '1MDEfsfL2OU7FGokyhOyFkx4NqqWvIp54' },
+            { src: 'assets/artwork/sahab-ji-champaran-offer.webp', title: 'Sahab Ji Champaran', client: 'Sahab Ji', id: '1Je7RLYKiQnm9hqRRONzgCBtk-p9A2UT1' },
+            { src: 'assets/artwork/t-serv-scorpio-before-after.webp', title: 'T-Serv Scorpio', client: 'City Motor Works', id: '1HL7nDlQ_kbGEoD5PpU__3kRLl1XgkVEq' },
+            { src: 'assets/artwork/samxink-canvas-campaign.webp', title: 'SamXInk Canvas', client: 'SamXInk', id: '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM' }
+          ],
+          editorial: [
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b45_photo1.jpg', title: 'Editorial Study 01', client: 'Webflow Gallery' },
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b46_photo2.jpg', title: 'Editorial Study 02', client: 'Webflow Gallery' },
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b47_photo3.jpg', title: 'Editorial Study 03', client: 'Webflow Gallery' },
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b48_photo4.jpg', title: 'Editorial Study 04', client: 'Webflow Gallery' },
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b49_photo5.jpg', title: 'Editorial Study 05', client: 'Webflow Gallery' },
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b4a_photo6.jpg', title: 'Editorial Study 06', client: 'Webflow Gallery' },
+            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b4b_photo7.jpg', title: 'Editorial Study 07', client: 'Webflow Gallery' }
+          ]
+        };
+
+        let activeWfDeck = 'vzoned';
+        let wfIndex = 0;
+        const wfWrap = document.getElementById('wfSliderWrap');
+        const wfTrack = document.getElementById('wfTrack');
+        const wfCursor = document.getElementById('wfCursor');
+        const wfDot1 = document.getElementById('wfCursorDot1');
+        const wfDot2 = document.getElementById('wfCursorDot2');
+
+        function getWfStepWidth() {
+          const slide = wfTrack && wfTrack.querySelector('.wf-slide');
+          return slide ? slide.getBoundingClientRect().width + 16 : 360;
+        }
+
+        function setWfPosition(idx, animate = true) {
+          if (!wfTrack) return;
+          const slides = wfTrack.querySelectorAll('.wf-slide');
+          const visible = window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
+          const maxIdx = Math.max(0, slides.length - visible);
+          wfIndex = Math.max(0, Math.min(maxIdx, idx));
+          if (!animate) wfTrack.classList.add('is-dragging');
+          else wfTrack.classList.remove('is-dragging');
+          wfTrack.style.transform = `translate3d(${-(wfIndex * getWfStepWidth())}px, 0, 0)`;
+        }
+
+        function renderWfDeck() {
+          if (!wfTrack) return;
+          const list = WF_DECKS[activeWfDeck] || WF_DECKS.vzoned;
+          wfTrack.innerHTML = list.map((item, i) => `
+            <article class="wf-slide" data-wfi="${i}">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" />
+              <div class="wf-slide-caption">
+                <span>${item.client}</span>
+                <strong>${item.title}</strong>
+              </div>
+            </article>
+          `).join('');
+          setWfPosition(0, false);
+        }
+        renderWfDeck();
+
+        document.querySelectorAll('#wfDeckFilters .filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeWfDeck = btn.dataset.wfdeck;
+            document.querySelectorAll('#wfDeckFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderWfDeck();
+          });
+        });
+        document.getElementById('wfPrevBtn')?.addEventListener('click', () => setWfPosition(wfIndex - 1));
+        document.getElementById('wfNextBtn')?.addEventListener('click', () => setWfPosition(wfIndex + 1));
+
+        if (wfWrap && wfTrack) {
+          let dragging = false;
+          let startX = 0;
+          let baseOffset = 0;
+          let deltaX = 0;
+
+          wfWrap.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            startX = e.clientX;
+            deltaX = 0;
+            baseOffset = -(wfIndex * getWfStepWidth());
+            wfTrack.classList.add('is-dragging');
+            wfWrap.setPointerCapture(e.pointerId);
+          });
+          wfWrap.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            deltaX = e.clientX - startX;
+            wfTrack.style.transform = `translate3d(${baseOffset + deltaX}px, 0, 0)`;
+          });
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            wfTrack.classList.remove('is-dragging');
+            const threshold = getWfStepWidth() * 0.22;
+            if (deltaX < -threshold) setWfPosition(wfIndex + 1);
+            else if (deltaX > threshold) setWfPosition(wfIndex - 1);
+            else setWfPosition(wfIndex);
+          };
+          wfWrap.addEventListener('pointerup', endDrag);
+          wfWrap.addEventListener('pointercancel', endDrag);
+          window.addEventListener('resize', () => setWfPosition(wfIndex, false));
+
+          // Custom Webflow DRAG cursor with smooth lag
+          if (wfCursor && wfDot1 && wfDot2) {
+            let cx = 0, cy = 0, lx = 0, ly = 0, cursorOn = false;
+            wfWrap.addEventListener('mouseenter', () => { cursorOn = true; wfCursor.classList.add('active'); });
+            wfWrap.addEventListener('mouseleave', () => { cursorOn = false; wfCursor.classList.remove('active'); });
+            wfWrap.addEventListener('mousemove', (e) => {
+              cx = e.clientX; cy = e.clientY;
+              wfDot1.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+            }, { passive: true });
+            (function tickCursor() {
+              if (cursorOn) {
+                lx += (cx - lx) * 0.18;
+                ly += (cy - ly) * 0.18;
+                wfDot2.style.transform = `translate3d(${lx}px, ${ly}px, 0) translate(-50%, -50%)`;
+              }
+              requestAnimationFrame(tickCursor);
+            })();
+          }
+        }
+
+        // Remove Webflow boot-sweep class once initial load animation completes
+        setTimeout(() => {
+          const b = document.getElementById('scrollProgress');
+          if (b) b.classList.remove('wf-booting');
+        }, 1200);
+
         // Auto-Hide Navbar, Scroll Progress & Global 3D Z-Axis Parallax Engine
         let lastY = window.scrollY;
         const navbar = document.getElementById('mainNavbar');
@@ -3424,7 +3817,9 @@
 
           if (bar) {
             const max = document.documentElement.scrollHeight - window.innerHeight;
-            bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+            const pct = `${max > 0 ? (y / max) * 100 : 0}%`;
+            bar.style.setProperty('--scroll-w', pct);
+            if (!bar.classList.contains('wf-booting')) bar.style.width = pct;
           }
           trigger3DDepthLoop();
         }, { passive: true });
