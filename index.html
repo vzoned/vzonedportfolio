@@ -1046,9 +1046,12 @@
       inset: 0;
       border-radius: 16px;
       border: 1px solid var(--glass-border);
-      background: rgba(12, 16, 26, 0.72);
+      background: rgba(8, 10, 18, 0.9);
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1059,9 +1062,9 @@
     .orbit-card img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      opacity: 0.88;
+      opacity: 0.92;
       transition: opacity 0.25s ease, transform 0.4s ease;
     }
     .orbit-card:hover img { opacity: 1; transform: scale(1.06); }
@@ -1154,17 +1157,21 @@
     .wf-track.is-dragging { transition: none; }
     .wf-slide {
       flex: 0 0 calc(33.3333% - 11px);
-      height: 460px;
+      aspect-ratio: 4 / 5;
+      height: auto;
       border-radius: 14px;
       overflow: hidden;
       position: relative;
-      background: var(--glass-bg);
+      background: rgba(8, 10, 18, 0.86);
       border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .wf-slide img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       pointer-events: none;
       transition: transform 0.6s var(--ease-apple);
@@ -1346,11 +1353,11 @@
       .hud-zdepth, .hud-clock { display: none; }
     }
     @media (max-width: 900px) {
-      .wf-slide { flex: 0 0 calc(50% - 8px); height: 360px; }
+      .wf-slide { flex: 0 0 calc(50% - 8px); }
       .wf-cursor { display: none !important; }
     }
     @media (max-width: 600px) {
-      .wf-slide { flex: 0 0 84%; height: 320px; }
+      .wf-slide { flex: 0 0 84%; }
     }
 
     /* =========================================================================
@@ -1455,12 +1462,102 @@
     .rank-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
     .rank-thumb {
       position: relative;
-      aspect-ratio: 9 / 12;
+      aspect-ratio: 9 / 16;
       background: #080b14;
       overflow: hidden;
       cursor: pointer;
     }
     .rank-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+
+    /* =========================================================================
+       7B. PODCASTS & LONG-FORM CONVERSATIONS (#podcasts) — STUDIO WAVEFORM DECK
+    ========================================================================= */
+    .podcast-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .podcast-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.32s var(--ease-apple), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .podcast-card:hover {
+      transform: translateY(-6px);
+      border-color: #f59e0b;
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.16);
+    }
+    .podcast-thumb {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #070910;
+      overflow: hidden;
+    }
+    .podcast-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s var(--ease-apple);
+    }
+    .podcast-card:hover .podcast-thumb img { transform: scale(1.05); }
+    .podcast-eq {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(5, 7, 11, 0.78);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      backdrop-filter: blur(8px);
+    }
+    .podcast-eq span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: #f59e0b;
+      height: 4px;
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+    .podcast-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .podcast-eq span:nth-child(3) { animation-delay: 0.36s; }
+    .podcast-eq span:nth-child(4) { animation-delay: 0.12s; }
+    @keyframes eqPulse {
+      0% { height: 4px; }
+      100% { height: 12px; }
+    }
+    .podcast-body { padding: 14px 16px 16px; }
+    .podcast-ep {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f59e0b;
+    }
+    .podcast-body h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.32rem;
+      letter-spacing: 0.04em;
+      margin: 4px 0 2px;
+      color: var(--text-primary);
+    }
+    .podcast-body p { font-size: 11.5px; color: var(--text-muted); }
+    @media (max-width: 1080px) {
+      .podcast-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .podcast-grid { grid-template-columns: 1fr; }
+    }
     .rank-card:hover .rank-thumb img { transform: scale(1.06); }
     .rank-badge {
       position: absolute;
@@ -2099,6 +2196,7 @@
         <li><a href="#work" data-scramble="true">3D Orbit</a></li>
         <li><a href="#curvedGallery" data-scramble="true">Gallery</a></li>
         <li><a href="#cinema" data-scramble="true">Cinema</a></li>
+        <li><a href="#podcasts" data-scramble="true">Podcasts</a></li>
         <li><a href="#ranking" data-scramble="true">Top Rated</a></li>
         <li><a href="#skillset" data-scramble="true">Skillset</a></li>
         <li><a href="#journey" data-scramble="true">Journey</a></li>
@@ -2301,6 +2399,22 @@
         </div>
 
         <div class="cinema-track" id="cinemaTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= 4B. PODCASTS & CONVERSATIONS (#podcasts) ================= -->
+    <section id="podcasts" class="section-pad">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-eyebrow">03 / STUDIO AUDIO &amp; CONVERSATIONS</span>
+            <h2 class="section-title">PODCASTS</h2>
+            <p class="section-sub">9:16 vertical podcast cuts, founder stories, and studio conversations — edited for maximum retention.</p>
+          </div>
+          <button type="button" class="btn-ghost-vz" id="podcastsWatchBtn">▶ WATCH ALL PODCASTS</button>
+        </div>
+
+        <div class="podcast-grid" id="podcastGrid"></div>
       </div>
     </section>
 
@@ -3198,6 +3312,35 @@
         });
       }
 
+      function renderPodcasts() {
+        const grid = document.getElementById('podcastGrid');
+        if (!grid) return;
+        const pods = REELS.filter((r) => r.cat === 'podcasts');
+        grid.innerHTML = pods.map((p, idx) => `
+          <article class="podcast-card" data-pod-id="${p.id}" tabindex="0" role="button" aria-label="Watch ${p.title}">
+            <div class="podcast-thumb">
+              <img src="${driveVideoThumb(p.id)}" alt="${p.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="vzImgFallback(this, '${p.id}', '${p.client}')" />
+              <div class="podcast-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="podcast-body">
+              <span class="podcast-ep">EP 0${idx + 1} · ${p.client}</span>
+              <h3>${p.title}</h3>
+              <p>9:16 Portrait Cut · Studio Mix</p>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.podcast-card').forEach((card) => {
+          const item = pods.find((x) => x.id === card.dataset.podId);
+          if (!item) return;
+          const open = () => openTheaterModal(item, '🎙 PODCAST STUDIO CUT');
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+        });
+      }
+
       function renderRankingGrid() {
         const grid = document.getElementById('rankingGrid');
         if (!grid) return;
@@ -3654,6 +3797,7 @@
         renderHeroSoftwareMarquee();
         renderOrbitCarousel();
         renderCinema();
+        renderPodcasts();
         renderRankingGrid();
         renderSkillset();
         renderJourneySection();
@@ -3768,6 +3912,13 @@
         document.getElementById('openReels')?.addEventListener('click', openReelOverlay);
         document.getElementById('heroWatchReelsBtn')?.addEventListener('click', openReelOverlay);
         document.getElementById('rankingWatchBtn')?.addEventListener('click', openReelOverlay);
+        document.getElementById('podcastsWatchBtn')?.addEventListener('click', () => {
+          activeReelCat = 'podcasts';
+          document.querySelectorAll('#reelFilterBar .reel-filter-pill').forEach((b) => {
+            b.classList.toggle('active', b.dataset.rcat === 'podcasts');
+          });
+          openReelOverlay();
+        });
         document.getElementById('closeReels').addEventListener('click', closeReelOverlay);
         document.getElementById('vzModalClose').addEventListener('click', closeVzModal);
         document.getElementById('vzModal').addEventListener('click', (e) => { if (e.target.id === 'vzModal') closeVzModal(); });
@@ -3946,7 +4097,7 @@
             let round = false;
             if (target.closest('#wfSliderWrap')) { label = 'DRAG'; round = true; }
             else if (target.closest('.orbit-card')) { label = 'INSPECT'; }
-            else if (target.closest('.cinema-card, .rank-thumb, .rank-play-btn, [data-testi-vid]')) { label = '▶ PLAY'; }
+            else if (target.closest('.cinema-card, .podcast-card, .rank-thumb, .rank-play-btn, [data-testi-vid]')) { label = '▶ PLAY'; }
             else if (target.closest('.client-logo-bare')) { label = 'BRAND'; }
 
             wfDot2.textContent = label;
@@ -3998,7 +4149,8 @@
           { id: 'work', code: 'CH 01', title: '3D ORBIT', rgb: '139, 92, 246' },
           { id: 'curvedGallery', code: 'CH 02', title: 'CURVED STRIP', rgb: '236, 72, 153' },
           { id: 'cinema', code: 'CH 03', title: 'SILENT CINEMA', rgb: '245, 158, 11' },
-          { id: 'ranking', code: 'CH 04', title: 'TOP RATED', rgb: '34, 197, 94' },
+          { id: 'podcasts', code: 'CH 04', title: 'PODCASTS', rgb: '251, 191, 36' },
+          { id: 'ranking', code: 'CH 05', title: 'TOP RATED', rgb: '34, 197, 94' },
           { id: 'skillset', code: 'CH 05', title: 'SKILLSET', rgb: '99, 102, 241' },
           { id: 'journey', code: 'CH 06', title: 'JOURNEY', rgb: '168, 85, 247' },
           { id: 'clients', code: 'CH 07', title: 'CLIENTS', rgb: '192, 132, 252' },
@@ -4278,7 +4430,7 @@
         // Interactive 3D Card Tilt (Cinema, Ranking, Skillset, Testimonials)
         if (!reducedMotion) {
           document.addEventListener('mousemove', (e) => {
-            const card = e.target.closest('.cinema-card, .rank-card, .skill-card, .review-card');
+            const card = e.target.closest('.cinema-card, .podcast-card, .rank-card, .skill-card, .review-card');
             if (!card) return;
             card.classList.add('vz-3d-tilt');
             const r = card.getBoundingClientRect();
@@ -4288,7 +4440,7 @@
           }, { passive: true });
 
           document.addEventListener('mouseout', (e) => {
-            const card = e.target.closest('.cinema-card, .rank-card, .skill-card, .review-card');
+            const card = e.target.closest('.cinema-card, .podcast-card, .rank-card, .skill-card, .review-card');
             if (card && !card.contains(e.relatedTarget)) {
               card.style.transform = '';
             }
