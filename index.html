@@ -2256,6 +2256,7 @@
   <main>
     <!-- ================= 2. HERO & IDENTITY SECTION (#hero) ================= -->
     <section id="hero" class="hero-section">
+      <canvas id="liquidCanvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hero-content">
           <div class="hero-meta-row">
@@ -3060,7 +3061,11 @@
           safeSet(THEME_TIME_KEY, now);
           return cookieTheme;
         }
-        return 'neon-city';
+        const randomTheme = THEMES[Math.floor(Math.random() * THEMES.length)];
+        safeSet(THEME_KEY, randomTheme);
+        safeSet(THEME_TIME_KEY, now);
+        setThemeCookie(randomTheme);
+        return randomTheme;
       }
 
       function stopLiquidCanvas() {
