@@ -660,6 +660,27 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
     .reel-close:hover { background: var(--vz-purple); transform: rotate(90deg); }
+    .reel-heart-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.3);
+      font-size: 76px;
+      color: #ef4444;
+      filter: drop-shadow(0 8px 26px rgba(239, 68, 68, 0.7));
+      opacity: 0;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .reel-heart-burst.pop {
+      animation: reelHeartPop 0.72s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes reelHeartPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      28% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+      65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -62%) scale(1.25); }
+    }
 
     .reel-container {
       height: 100dvh;
@@ -2521,7 +2542,9 @@
       const THEME_TIME_KEY = 'vaibhavThemeTime';
       const THEME_TTL_MS = 15 * 60 * 1000;
       const LIKES_KEY = 'vzonedReelLikesV2';
+      const PREFS_KEY = 'vzonedReelPrefsV1';
       const CUSTOM_PORTRAIT_KEY = 'vzonedCustomPortraitId';
+      const REEL_SERVER_BASE = window.VZ_REEL_SERVER_URL || '';
 
       function driveImg(id, w = 800) {
         return `https://lh3.googleusercontent.com/d/${id}=w${w}`;
@@ -2529,8 +2552,9 @@
       function driveVideoThumb(id) {
         return `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
       }
-      function driveVideoEmbed(id) {
-        return `https://drive.google.com/file/d/${id}/preview`;
+      function driveVideoEmbed(id, autoplay = false, muted = true) {
+        if (!autoplay) return `https://drive.google.com/file/d/${id}/preview`;
+        return `https://drive.google.com/file/d/${id}/preview?autoplay=1&mute=${muted ? 1 : 0}`;
       }
       function extractDriveId(input) {
         if (!input) return '';
@@ -2798,12 +2822,100 @@
       }
       const reelLikes = loadReelLikes();
 
+      function loadReelPrefs() {
+        const base = { ai: 0, tattoo: 0, ads: 0, podcasts: 0, visits: 0 };
+        try {
+          const saved = JSON.parse(safeGet(PREFS_KEY) || '{}');
+          return { ...base, ...saved };
+        } catch (_) { return base; }
+      }
+      const reelPrefs = loadReelPrefs();
+      let reelsMuted = true;
+
+      function bumpReelPref(cat, delta) {
+        if (!cat || !Object.prototype.hasOwnProperty.call(reelPrefs, cat)) return;
+        reelPrefs[cat] = Math.max(0, (reelPrefs[cat] || 0) + delta);
+        safeSet(PREFS_KEY, JSON.stringify(reelPrefs));
+      }
+
+      // First-time visitor context signals (referrer, UTM params, & in-session section dwell)
+      function getSessionContextBoosts() {
+        const boosts = { ai: 0, tattoo: 0, ads: 0, podcasts: 0 };
+        const ref = (document.referrer || '').toLowerCase();
+        const qs = (window.location.search || '').toLowerCase();
+        if (ref.includes('instagram') || ref.includes('youtube') || qs.includes('tattoo')) {
+          boosts.tattoo += 2.5;
+          boosts.ai += 1.5;
+        } else if (ref.includes('linkedin') || qs.includes('brand') || qs.includes('ads')) {
+          boosts.ads += 2.5;
+          boosts.podcasts += 1.5;
+        }
+        if (qs.includes('cat=ai')) boosts.ai += 4;
+        if (qs.includes('cat=podcasts')) boosts.podcasts += 4;
+        // In-session chapter signals
+        if (typeof activeGradeRgb === 'string') {
+          if (activeGradeRgb === '245, 158, 11') boosts.ads += 1.5;
+          if (activeGradeRgb === '139, 92, 246') boosts.ai += 1.5;
+        }
+        return boosts;
+      }
+
+      function getRecommendedReels(pool) {
+        const ctxBoosts = getSessionContextBoosts();
+        return [...pool]
+          .map((r) => {
+            const prefScore = (reelPrefs[r.cat] || 0) * 14 + (ctxBoosts[r.cat] || 0) * 12;
+            const popularityScore = Math.min(20, (r.likes - 400) * 0.08);
+            const randomJitter = Math.random() * 48;
+            return { item: r, score: prefScore + popularityScore + randomJitter };
+          })
+          .sort((a, b) => b.score - a.score)
+          .map((x) => x.item);
+      }
+
+      function syncLikeToServer(id, state, cat) {
+        if (window.location.protocol === 'file:') return;
+        const endpoint = `${REEL_SERVER_BASE}/api/reels/like`;
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, count: state.count, liked: state.liked, cat })
+        }).catch(() => {});
+      }
+
+      function hydrateLikesFromServer() {
+        if (window.location.protocol === 'file:') return;
+        const endpoint = `${REEL_SERVER_BASE}/api/reels/likes`;
+        fetch(endpoint)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data || typeof data !== 'object') return;
+            let changed = false;
+            Object.keys(data).forEach((id) => {
+              if (reelLikes[id] && typeof data[id].count === 'number') {
+                reelLikes[id] = { count: data[id].count, liked: Boolean(data[id].liked) };
+                changed = true;
+              }
+            });
+            if (changed) {
+              safeSet(LIKES_KEY, JSON.stringify(reelLikes));
+              renderRankingGrid();
+            }
+          })
+          .catch(() => {});
+      }
+
       function toggleReelLike(id) {
         const cur = reelLikes[id] || { count: 400, liked: false };
         cur.liked = !cur.liked;
         cur.count += cur.liked ? 1 : -1;
         reelLikes[id] = cur;
         safeSet(LIKES_KEY, JSON.stringify(reelLikes));
+        const item = REELS.find((x) => x.id === id);
+        if (item) {
+          bumpReelPref(item.cat, cur.liked ? 3 : -2);
+          syncLikeToServer(id, cur, item.cat);
+        }
         renderRankingGrid();
         return cur;
       }
@@ -3354,19 +3466,26 @@
         const container = document.getElementById('reelContainer');
         if (!container) return;
 
+        reelPrefs.visits = (reelPrefs.visits || 0) + 1;
+        safeSet(PREFS_KEY, JSON.stringify(reelPrefs));
+
         const pool = activeReelCat === 'all' ? REELS : REELS.filter((r) => r.cat === activeReelCat);
-        const shuffled = [...pool].sort(() => Math.random() - 0.5);
-        container.innerHTML = shuffled.map((r) => {
+        const ordered = getRecommendedReels(pool);
+        container.innerHTML = ordered.map((r) => {
           const st = reelLikes[r.id] || { count: r.likes, liked: false };
           const viewUrl = `https://drive.google.com/file/d/${r.id}/view`;
           return `
-            <div class="reel" data-reel-id="${r.id}" data-preview="${driveVideoEmbed(r.id)}" data-title="${r.title}">
+            <div class="reel" data-reel-id="${r.id}" data-reel-cat="${r.cat}" data-title="${r.title}">
               <div class="reel-frame-shell">
                 <img class="reel-poster-bg" src="${driveVideoThumb(r.id)}" alt="" referrerpolicy="no-referrer" />
                 <div class="reel-iframe-slot"></div>
+                <div class="reel-heart-burst" aria-hidden="true">❤</div>
                 <div class="reel-top-bar">
                   <span class="reel-tag-pill">${r.note}</span>
-                  <a href="${viewUrl}" target="_blank" rel="noopener" class="reel-drive-link">Open in Drive ↗</a>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <button type="button" class="reel-drive-link reel-mute-btn" title="Toggle Audio">${reelsMuted ? '🔇 Muted' : '🔊 Sound'}</button>
+                    <a href="${viewUrl}" target="_blank" rel="noopener" class="reel-drive-link">Drive ↗</a>
+                  </div>
                 </div>
                 <div class="reel-ui">
                   <div class="reel-info">
@@ -3377,7 +3496,7 @@
                     <button type="button" class="reel-action-btn reel-like-btn ${st.liked ? 'active' : ''}" data-like-id="${r.id}">
                       ❤ <span class="cnt">${st.count}</span>
                     </button>
-                    <button type="button" class="reel-action-btn reel-create-btn" data-view-url="${viewUrl}">
+                    <button type="button" class="reel-action-btn reel-create-btn" data-reel-cat="${r.cat}" data-view-url="${viewUrl}">
                       ⚡ CREATE THIS
                     </button>
                   </div>
@@ -3387,15 +3506,20 @@
           `;
         }).join('');
 
+        let dwellTimer = null;
         if (reelObserver) reelObserver.disconnect();
         reelObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             const slot = entry.target.querySelector('.reel-iframe-slot');
-            if (!slot) return;
+            const id = entry.target.dataset.reelId;
+            const cat = entry.target.dataset.reelCat;
+            if (!slot || !id) return;
             if (entry.isIntersecting) {
               if (!slot.querySelector('iframe')) {
-                slot.innerHTML = `<iframe src="${entry.target.dataset.preview}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${entry.target.dataset.title}"></iframe>`;
+                slot.innerHTML = `<iframe src="${driveVideoEmbed(id, true, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${entry.target.dataset.title}"></iframe>`;
               }
+              if (dwellTimer) clearTimeout(dwellTimer);
+              dwellTimer = setTimeout(() => bumpReelPref(cat, 1), 2500);
             } else {
               slot.innerHTML = '';
             }
@@ -3404,17 +3528,61 @@
 
         container.querySelectorAll('.reel').forEach((el) => reelObserver.observe(el));
 
+        // Double-tap to like (Instagram Reels style)
+        container.querySelectorAll('.reel-frame-shell').forEach((shell) => {
+          let lastTap = 0;
+          shell.addEventListener('pointerup', (e) => {
+            if (e.target.closest('button, a')) return;
+            const now = Date.now();
+            if (now - lastTap < 300) {
+              const reelEl = shell.closest('.reel');
+              const id = reelEl && reelEl.dataset.reelId;
+              const likeBtn = shell.querySelector('.reel-like-btn');
+              const burst = shell.querySelector('.reel-heart-burst');
+              if (id && likeBtn) {
+                const cur = reelLikes[id] || { liked: false };
+                if (!cur.liked) {
+                  const st = toggleReelLike(id);
+                  likeBtn.classList.toggle('active', st.liked);
+                  likeBtn.querySelector('.cnt').textContent = st.count;
+                }
+                if (burst) {
+                  burst.classList.remove('pop');
+                  void burst.offsetWidth;
+                  burst.classList.add('pop');
+                }
+              }
+            }
+            lastTap = now;
+          });
+        });
+
+        container.querySelectorAll('.reel-mute-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            reelsMuted = !reelsMuted;
+            container.querySelectorAll('.reel-mute-btn').forEach((b) => {
+              b.textContent = reelsMuted ? '🔇 Muted' : '🔊 Sound';
+            });
+            const reelEl = btn.closest('.reel');
+            const slot = reelEl && reelEl.querySelector('.reel-iframe-slot');
+            if (reelEl && slot) {
+              slot.innerHTML = `<iframe src="${driveVideoEmbed(reelEl.dataset.reelId, true, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${reelEl.dataset.title}"></iframe>`;
+            }
+          });
+        });
+
         container.querySelectorAll('.reel-like-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const st = toggleReelLike(btn.dataset.likeId);
             btn.classList.toggle('active', st.liked);
             btn.querySelector('.cnt').textContent = st.count;
-            showToast(st.liked ? '❤ Liked reel!' : 'Like removed');
+            showToast(st.liked ? '❤ Liked & saved to your feed!' : 'Like removed');
           });
         });
 
         container.querySelectorAll('.reel-create-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
+            bumpReelPref(btn.dataset.reelCat, 4);
             const su = encodeURIComponent('want to create this');
             const body = encodeURIComponent('Video reference:\n' + btn.dataset.viewUrl);
             window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com&su=${su}&body=${body}`, '_blank', 'noopener');
@@ -3482,6 +3650,7 @@
         }
 
         applyTheme(resolveInitialTheme(), false);
+        hydrateLikesFromServer();
         renderHeroSoftwareMarquee();
         renderOrbitCarousel();
         renderCinema();
@@ -3631,9 +3800,15 @@
           window.open(`https://wa.me/919575091584?text=${encodeURIComponent(`Hi Vaibhav! I'm ${name}. Project: ${type}. ${msg}`)}`, '_blank', 'noopener');
         });
 
-        // Escape & Lightbox Arrow Navigation
+        // Escape, Reels ArrowUp/ArrowDown, & Lightbox Arrow Navigation
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') { activeLightboxIdx = -1; closeReelOverlay(); closeVzModal(); }
+          const reelsOpen = document.getElementById('reels')?.classList.contains('active');
+          if (reelsOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+            e.preventDefault();
+            const rc = document.getElementById('reelContainer');
+            if (rc) rc.scrollBy({ top: e.key === 'ArrowDown' ? window.innerHeight * 0.85 : -window.innerHeight * 0.85, behavior: 'smooth' });
+          }
           if (activeLightboxIdx >= 0 && document.getElementById('vzModal').classList.contains('open')) {
             const items = ORBIT_SETS[activeOrbitSet] || ORBIT_SETS[0];
             if (e.key === 'ArrowRight') { e.preventDefault(); openLightboxModal(items[(activeLightboxIdx + 1) % items.length]); }
