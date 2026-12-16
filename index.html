@@ -831,12 +831,12 @@
 
     .sub-services {
       display: block;
-      font-size: 10.5px;
-      letter-spacing: 0.36em;
-      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.4em;
       color: var(--vz-purple);
       font-weight: 600;
-      margin-bottom: 22px;
+      margin-bottom: 25px;
     }
     .tall-heading {
       font-family: 'Bebas Neue', sans-serif;
@@ -2040,8 +2040,6 @@
   <main>
     <!-- ================= 2. HERO & IDENTITY SECTION (#hero) ================= -->
     <section id="hero" class="hero-section">
-      <canvas id="liquidCanvas" aria-hidden="true"></canvas>
-
       <div class="container">
         <div class="hero-content">
           <div class="hero-meta-row">
@@ -3707,15 +3705,20 @@
 
           const vh = Math.max(1, window.innerHeight);
 
-          // 1. Hero Z-axis camera push as user scrolls down
+          // 1. Keep Hero true to Vaibhav-Portfolio (subtle Z push only when scrolled down)
           if (heroSection && heroContent && heroWrap) {
             const heroProg = Math.max(0, Math.min(1, smoothScrollY / (vh * 0.9)));
-            const hz = -heroProg * 180;
-            const hRx = heroProg * 5;
-            const hOp = Math.max(0.15, 1 - heroProg * 0.85);
-            heroContent.style.transform = `translate3d(${(smoothPtrX * -10).toFixed(1)}px, ${(heroProg * -36).toFixed(1)}px, ${hz.toFixed(1)}px) rotateX(${hRx.toFixed(2)}deg)`;
-            heroContent.style.opacity = hOp.toFixed(3);
-            heroWrap.style.transform = `translate3d(${(smoothPtrX * 14).toFixed(1)}px, ${(heroProg * 28).toFixed(1)}px, ${(heroProg * -90).toFixed(1)}px)`;
+            if (heroProg > 0.01) {
+              const hz = -heroProg * 140;
+              const hOp = Math.max(0.2, 1 - heroProg * 0.8);
+              heroContent.style.transform = `translate3d(0, ${(heroProg * -24).toFixed(1)}px, ${hz.toFixed(1)}px)`;
+              heroContent.style.opacity = hOp.toFixed(3);
+              heroWrap.style.transform = `translate3d(0, ${(heroProg * 18).toFixed(1)}px, ${(heroProg * -70).toFixed(1)}px)`;
+            } else {
+              heroContent.style.transform = '';
+              heroContent.style.opacity = '';
+              heroWrap.style.transform = '';
+            }
           }
 
           // 2. Global Z-axis fly-in for every section ("getting inside from Z axis")
