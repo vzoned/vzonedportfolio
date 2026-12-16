@@ -808,8 +808,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.45;
-      filter: blur(4px);
+      opacity: 0.95;
     }
     .reel-iframe-slot {
       position: absolute;
@@ -1217,7 +1216,6 @@
       cursor: grab;
       user-select: none;
       margin-top: 24px;
-      perspective: 1200px;
     }
     .wf-lens-overlay {
       position: absolute;
@@ -1254,8 +1252,7 @@
       align-items: center;
       gap: 18px;
       padding: 22px 24px;
-      transform-style: preserve-3d;
-      transition: transform 0.72s var(--ease-fast-slow);
+      transition: transform 0.65s var(--ease-fast-slow);
       will-change: transform;
     }
     .wf-track.is-dragging { transition: none; }
@@ -1271,24 +1268,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.65s var(--ease-fast-slow), filter 0.65s var(--ease-fast-slow), opacity 0.55s ease, box-shadow 0.55s ease;
+      transition: transform 0.6s var(--ease-fast-slow), filter 0.6s var(--ease-fast-slow), opacity 0.5s ease, box-shadow 0.5s ease;
     }
     .wf-slide.is-center {
       z-index: 4;
-      transform: perspective(1100px) translateZ(48px) scale(1);
+      transform: perspective(1000px) scale(1.02);
       filter: none;
       opacity: 1;
       border-color: var(--accent-primary);
       box-shadow: 0 26px 56px rgba(0, 0, 0, 0.6), 0 0 32px rgba(var(--grade-rgb, 157, 80, 187), 0.38);
     }
     .wf-slide.is-left {
-      transform: perspective(900px) rotateY(34deg) scaleX(1.22) scaleY(0.84) skewY(3deg) translateZ(-64px);
-      filter: blur(2.8px) saturate(1.28) drop-shadow(-6px 0 0 rgba(255, 0, 96, 0.58)) drop-shadow(6px 0 0 rgba(0, 235, 255, 0.58));
+      transform: perspective(900px) rotateY(30deg) scaleX(1.18) scaleY(0.84) skewY(2.5deg);
+      filter: blur(2.6px) saturate(1.25) drop-shadow(-6px 0 0 rgba(255, 0, 96, 0.55)) drop-shadow(6px 0 0 rgba(0, 235, 255, 0.55));
       opacity: 0.72;
     }
     .wf-slide.is-right {
-      transform: perspective(900px) rotateY(-34deg) scaleX(1.22) scaleY(0.84) skewY(-3deg) translateZ(-64px);
-      filter: blur(2.8px) saturate(1.28) drop-shadow(-6px 0 0 rgba(255, 0, 96, 0.58)) drop-shadow(6px 0 0 rgba(0, 235, 255, 0.58));
+      transform: perspective(900px) rotateY(-30deg) scaleX(1.18) scaleY(0.84) skewY(-2.5deg);
+      filter: blur(2.6px) saturate(1.25) drop-shadow(-6px 0 0 rgba(255, 0, 96, 0.55)) drop-shadow(6px 0 0 rgba(0, 235, 255, 0.55));
       opacity: 0.72;
     }
     .wf-slide img {
@@ -1697,6 +1694,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
+      align-items: start;
     }
     .ai-video-card {
       position: relative;
@@ -3056,7 +3054,7 @@
         return `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
       }
       function driveVideoDirect(id) {
-        return `https://drive.google.com/uc?export=download&id=${id}`;
+        return `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
       }
       function driveVideoEmbed(id, autoplay = false, muted = true) {
         if (!autoplay) return `https://drive.google.com/file/d/${id}/preview`;
@@ -3065,11 +3063,13 @@
       window.vzReelVideoFallback = function (vid, id, title) {
         if (!vid || !vid.parentElement) return;
         const muted = vid.muted !== false;
+        const code = vid.error ? vid.error.code : 0;
+        vid.parentElement.dataset.videoErrorCode = String(code);
         vid.parentElement.innerHTML = `<iframe src="${driveVideoEmbed(id, true, muted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${String(title || 'Reel').replace(/"/g, '')}"></iframe>`;
       };
       function buildReelMediaHtml(id, title, isActive, muted) {
         const safeTitle = String(title || 'VZONED Reel').replace(/"/g, '&quot;');
-        return `<video src="${driveVideoDirect(id)}" poster="${driveVideoThumb(id)}" ${isActive ? 'autoplay' : ''} ${muted ? 'muted' : ''} loop playsinline preload="${isActive ? 'auto' : 'metadata'}" onerror="vzReelVideoFallback(this, '${id}', '${safeTitle.replace(/'/g, '')}')" title="${safeTitle}"></video>`;
+        return `<video src="${driveVideoDirect(id)}" poster="${driveVideoThumb(id)}" referrerpolicy="no-referrer" ${isActive ? 'autoplay' : ''} ${muted ? 'muted' : ''} loop playsinline preload="${isActive ? 'auto' : 'metadata'}" onerror="vzReelVideoFallback(this, '${id}', '${safeTitle.replace(/'/g, '')}')" title="${safeTitle}"></video>`;
       }
       function extractDriveId(input) {
         if (!input) return '';
@@ -4711,8 +4711,9 @@
 
         function getWfDims() {
           const slide = wfTrack && wfTrack.querySelector('.wf-slide');
-          const wrapW = wfWrap ? wfWrap.getBoundingClientRect().width : window.innerWidth;
-          const slideW = slide ? slide.getBoundingClientRect().width : 360;
+          const wrapW = wfWrap ? wfWrap.clientWidth : window.innerWidth;
+          // Use offsetWidth (untransformed layout width) so 3D rotation never distorts centering math
+          const slideW = slide ? slide.offsetWidth : 360;
           const gap = 18;
           return { wrapW, slideW, gap, step: slideW + gap };
         }
