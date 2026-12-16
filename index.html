@@ -51,6 +51,9 @@
       --vz-purple-light: #c084fc;
       --vz-emerald: #22c55e;
       --ease-apple: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-fast-slow: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-slow-fast: cubic-bezier(0.7, 0, 0.84, 0);
+      --ease-squash: cubic-bezier(0.34, 1.56, 0.64, 1);
 
       /* Default Theme: Neon City (Dark Grey / Deep Blue + Apple Tinted Glass) */
       --surface-bg: #05070b;
@@ -172,8 +175,60 @@
       inset: 0;
       z-index: -997;
       pointer-events: none;
-      background: radial-gradient(620px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--grade-rgb, 157, 80, 187), 0.14), transparent 65%);
-      transition: background 0.35s ease;
+      background: radial-gradient(760px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--grade-rgb, 157, 80, 187), 0.22) 0%, rgba(var(--grade-rgb, 157, 80, 187), 0.07) 42%, transparent 72%);
+      transition: background 0.35s var(--ease-fast-slow);
+    }
+    /* Optical Cursor Focus Field (Cursor is sharp focal point; periphery softly blurs) */
+    .vz-focus-blur {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      pointer-events: none;
+      backdrop-filter: blur(3px) saturate(106%);
+      -webkit-backdrop-filter: blur(3px) saturate(106%);
+      mask-image: radial-gradient(circle 380px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 48%, rgba(0, 0, 0, 0.5) 78%, rgba(0, 0, 0, 0.94) 100%);
+      -webkit-mask-image: radial-gradient(circle 380px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 48%, rgba(0, 0, 0, 0.5) 78%, rgba(0, 0, 0, 0.94) 100%);
+      transition: opacity 0.35s var(--ease-fast-slow);
+    }
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .vz-focus-blur { display: none; }
+    }
+    /* Important landmarks & active elements stay sharp in focus */
+    .tall-heading, .hero-image-wrapper, .navbar, .director-hud, .reel-trigger-container, .vz-modal-backdrop, .reel-overlay, .section-title, .cinema-card:hover, .podcast-card:hover, .rank-card:hover, .skill-card:hover, .review-card:hover, .client-logo-bare:hover {
+      position: relative;
+      z-index: 48;
+    }
+    .navbar { z-index: 2000; }
+    .director-hud { z-index: 1500; }
+    .reel-trigger-container { z-index: 1600; }
+    .vz-modal-backdrop { z-index: 9700; }
+    .reel-overlay { z-index: 9600; }
+
+    /* Chromatic Aberration + Squash & Stretch Animations */
+    @keyframes vzSquashIn {
+      0% { transform: scale(0.88, 1.12); opacity: 0; }
+      55% { transform: scale(1.04, 0.96); opacity: 1; }
+      100% { transform: scale(1, 1); opacity: 1; }
+    }
+    .vz-chromatic-pulse {
+      text-shadow: -2.2px 0 rgba(255, 0, 96, 0.55), 2.2px 0 rgba(0, 235, 255, 0.55);
+      transition: text-shadow 0.25s var(--ease-fast-slow);
+    }
+    .vz-cursor-ripple {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9450;
+      transform: translate(-50%, -50%) scale(0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: -3px 0 10px rgba(255, 0, 96, 0.55), 3px 0 10px rgba(0, 235, 255, 0.55), 0 0 18px rgba(var(--grade-rgb, 157, 80, 187), 0.5);
+      animation: vzRippleExpand 0.72s var(--ease-fast-slow) forwards;
+    }
+    @keyframes vzRippleExpand {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
     }
     .grain-overlay {
       position: fixed;
@@ -356,22 +411,40 @@
     .navbar {
       position: fixed;
       top: 0;
-      inset-x: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
       z-index: 2000;
       background: var(--nav-bg);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid var(--glass-border);
-      transition: transform 0.4s var(--ease-apple);
+      transition: transform 0.4s var(--ease-fast-slow);
     }
     .navbar-hidden { transform: translateY(-100%); }
-    .nav-inner {
+    .navbar .nav-inner {
+      width: 100%;
+      max-width: 100%;
+      padding: 0 32px;
       height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
     }
+    .nav-link-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.22s ease, transform 0.25s var(--ease-squash);
+    }
+    .nav-link-btn:hover { color: var(--text-primary); transform: scale(1.06, 0.95); }
     .nav-brand {
       display: inline-flex;
       align-items: center;
@@ -1141,6 +1214,16 @@
       cursor: grab;
       user-select: none;
       margin-top: 24px;
+      perspective: 1200px;
+    }
+    .wf-lens-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 82% at 50% 50%, transparent 48%, rgba(5, 7, 12, 0.36) 82%, rgba(5, 7, 12, 0.65) 100%);
+      box-shadow: inset 18px 0 42px rgba(255, 0, 96, 0.08), inset -18px 0 42px rgba(0, 235, 255, 0.08);
     }
     .wf-slider-wrap:active { cursor: grabbing; }
     .wf-slider-wave {
@@ -1165,24 +1248,45 @@
     .wf-slider-wave.is-bottom { bottom: -1px; transform: rotate(180deg); }
     .wf-track {
       display: flex;
-      gap: 16px;
-      padding: 12px 24px;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      align-items: center;
+      gap: 18px;
+      padding: 22px 24px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s var(--ease-fast-slow);
       will-change: transform;
     }
     .wf-track.is-dragging { transition: none; }
     .wf-slide {
-      flex: 0 0 calc(33.3333% - 11px);
+      flex: 0 0 calc(33.3333% - 12px);
       aspect-ratio: 4 / 5;
       height: auto;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       position: relative;
-      background: rgba(8, 10, 18, 0.86);
+      background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.65s var(--ease-fast-slow), filter 0.65s var(--ease-fast-slow), opacity 0.55s ease, box-shadow 0.55s ease;
+    }
+    .wf-slide.is-center {
+      z-index: 3;
+      transform: perspective(1000px) translateZ(36px) scale(1.03);
+      filter: none;
+      opacity: 1;
+      border-color: var(--accent-primary);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55), 0 0 28px rgba(var(--grade-rgb, 157, 80, 187), 0.35);
+    }
+    .wf-slide.is-left {
+      transform: perspective(900px) rotateY(22deg) scale(0.86) translateZ(-56px) skewY(1.2deg);
+      filter: blur(2.6px) saturate(1.25) drop-shadow(-5px 0 0 rgba(255, 0, 96, 0.55)) drop-shadow(5px 0 0 rgba(0, 235, 255, 0.55));
+      opacity: 0.72;
+    }
+    .wf-slide.is-right {
+      transform: perspective(900px) rotateY(-22deg) scale(0.86) translateZ(-56px) skewY(-1.2deg);
+      filter: blur(2.6px) saturate(1.25) drop-shadow(-5px 0 0 rgba(255, 0, 96, 0.55)) drop-shadow(5px 0 0 rgba(0, 235, 255, 0.55));
+      opacity: 0.72;
     }
     .wf-slide img {
       width: 100%;
@@ -1190,9 +1294,9 @@
       object-fit: contain;
       display: block;
       pointer-events: none;
-      transition: transform 0.6s var(--ease-apple);
+      transition: transform 0.6s var(--ease-squash);
     }
-    .wf-slide:hover img { transform: scale(1.04); }
+    .wf-slide.is-center:hover img { transform: scale(1.04, 0.98); }
     .wf-slide-caption {
       position: absolute;
       left: 14px;
@@ -1632,7 +1736,7 @@
     .rank-play-btn:hover { text-decoration: underline; }
 
     /* =========================================================================
-       9. SKILLSET (#skillset) — CLEAN PROFICIENCY SUITE
+       9. SKILLSET (#skillset) — CIRCULAR GAUGES + ANIMATION SPEED GRAPH
     ========================================================================= */
     .skillset-grid {
       display: grid;
@@ -1643,50 +1747,69 @@
     .skill-card {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 36px rgba(0, 0, 0, 0.35);
+      border-radius: 22px;
       padding: 24px 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: transform 0.28s var(--ease-apple), border-color 0.28s ease;
+      gap: 14px;
+      transition: transform 0.38s var(--ease-squash), border-color 0.28s ease, box-shadow 0.35s ease;
     }
-    .skill-card:hover { transform: translateY(-4px); border-color: var(--accent-primary); }
-    .skill-top {
+    .skill-card:hover {
+      transform: translateY(-6px) scale(1.02, 0.99);
+      border-color: var(--accent-primary);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 22px 46px rgba(157, 80, 187, 0.28);
+    }
+    .skill-ring-row {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 16px;
     }
-    .skill-top h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.45rem;
-      letter-spacing: 0.05em;
-      color: var(--text-primary);
+    .skill-ring-box {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
     }
-    .skill-pct {
+    .skill-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .skill-ring-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.2);
+      stroke-width: 5.5;
+    }
+    .skill-ring-fill {
+      fill: none;
+      stroke: url(#vzSkillGrad);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 175.93;
+      stroke-dashoffset: 175.93;
+      transition: stroke-dashoffset 1.35s var(--ease-fast-slow);
+    }
+    .skill-ring-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       font-weight: 700;
       color: var(--accent-primary);
     }
-    .skill-bar-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-    }
-    .skill-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--vz-purple), var(--accent-primary));
-      transition: width 1s var(--ease-apple);
+    .skill-top h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      color: var(--text-primary);
     }
     .skill-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; flex: 1; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .skill-tag {
       padding: 4px 9px;
       border-radius: 999px;
@@ -1694,18 +1817,80 @@
       font-size: 9.5px;
       color: var(--text-muted);
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .anim-graph-panel {
+      margin-top: 26px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .anim-graph-svg {
+      width: 220px;
+      height: 76px;
+      border-radius: 12px;
+      background: rgba(5, 7, 12, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px;
+    }
+    .anim-graph-path {
+      fill: none;
+      stroke: var(--accent-primary);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px var(--accent-primary));
+      transition: d 0.45s var(--ease-fast-slow);
+    }
+    .anim-graph-dot {
+      fill: #22c55e;
+      filter: drop-shadow(0 0 8px #22c55e);
     }
 
     /* =========================================================================
-       10. CAREER JOURNEY — SIMPLIFIED MINIMAL TIMELINE (#journey)
+       10. CAREER JOURNEY — BHOPAL → INDORE ROUTE + LIQUID GLASS TIMELINE (#journey)
     ========================================================================= */
+    .route-panel {
+      max-width: 860px;
+      margin: 0 auto 26px;
+      padding: 20px 24px 16px;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .route-svg { width: 100%; height: 120px; display: block; }
+    .route-track { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 3; stroke-dasharray: 6 6; }
+    .route-track-fill { fill: none; stroke: var(--accent-primary); stroke-width: 3; filter: drop-shadow(0 0 8px var(--accent-primary)); }
+    .route-point { fill: #ffffff; stroke: var(--vz-purple); stroke-width: 3; }
+    .route-point.current { fill: #22c55e; stroke: #ffffff; }
+    .route-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
     .journey-list {
       max-width: 860px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--glass-border);
+      border-radius: 22px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 6px 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .journey-row {
       display: grid;
@@ -1776,15 +1961,41 @@
       background: transparent;
       border: none;
       box-shadow: none;
+      cursor: pointer;
       filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.38));
       opacity: 0;
       transform: translateX(38px);
-      transition: opacity 0.85s var(--ease-apple), transform 0.85s var(--ease-apple), filter 0.3s ease;
-      will-change: opacity, transform;
+      transition: opacity 0.85s var(--ease-fast-slow), transform 0.45s var(--ease-squash), filter 0.35s ease;
+      will-change: opacity, transform, filter;
     }
     .client-logo-bare.pan-left { transform: translateX(-38px); }
     .client-logo-bare.in-view { opacity: 0.96; transform: translateX(0); }
-    .client-logo-bare.in-view:hover { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 10px 24px rgba(157, 80, 187, 0.4)); }
+    .client-logo-bare.in-view:hover {
+      opacity: 1;
+      transform: scale(1.24, 1.18) translateY(-4px);
+      filter:
+        drop-shadow(0 0 22px rgba(var(--grade-rgb, 157, 80, 187), 0.82))
+        drop-shadow(0 8px 24px rgba(192, 132, 252, 0.55));
+    }
+    .brand-works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .brand-work-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-squash), border-color 0.25s ease;
+    }
+    .brand-work-item:hover { transform: translateY(-4px) scale(1.02); border-color: var(--accent-primary); }
+    .brand-work-item img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #070910; display: block; }
+    .brand-work-meta { padding: 10px 12px; }
+    .brand-work-meta strong { display: block; font-size: 13px; color: #fff; }
+    .brand-work-meta span { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #c084fc; }
 
     /* =========================================================================
        12. EDITORIAL WORKFLOW 3D PARALLAX (#editorial)
@@ -2156,9 +2367,14 @@
   </style>
 </head>
 <body class="neon-city">
-  <!-- SVG Optical Liquid Glass Refraction Filter (Snell's Law + Specular Rim) -->
+  <!-- SVG Optical Liquid Glass Refraction Filter + Skill Gradient -->
   <svg color-interpolation-filters="sRGB" style="position:fixed;width:0;height:0;pointer-events:none;opacity:0;" aria-hidden="true">
     <defs>
+      <linearGradient id="vzSkillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9d50bb" />
+        <stop offset="60%" stop-color="#c084fc" />
+        <stop offset="100%" stop-color="#38bdf8" />
+      </linearGradient>
       <filter id="vzLiquidGlassFilter" x="-5%" y="-5%" width="110%" height="110%">
         <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" result="blurred_source" />
         <feImage id="vzGlassDispImg" x="0" y="0" width="320" height="160" preserveAspectRatio="none" result="displacement_map" />
@@ -2183,6 +2399,7 @@
   <div class="bg-placeholder" aria-hidden="true"></div>
   <canvas id="cinemaAtmosphere" aria-hidden="true"></canvas>
   <div class="vz-spotlight" aria-hidden="true"></div>
+  <div class="vz-focus-blur" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- ================= PERSISTENT DIRECTOR'S ORBITAL HUD ================= -->
@@ -2227,15 +2444,11 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#work" data-scramble="true">3D Orbit</a></li>
-        <li><a href="#curvedGallery" data-scramble="true">Gallery</a></li>
-        <li><a href="#cinema" data-scramble="true">Cinema</a></li>
-        <li><a href="#podcasts" data-scramble="true">Podcasts</a></li>
-        <li><a href="#ranking" data-scramble="true">Top Rated</a></li>
-        <li><a href="#skillset" data-scramble="true">Skillset</a></li>
-        <li><a href="#journey" data-scramble="true">Journey</a></li>
-        <li><a href="#clients" data-scramble="true">Clients</a></li>
-        <li><a href="#editorial" data-scramble="true">Workflow</a></li>
+        <li><a href="#cinema" data-scramble="true">Video</a></li>
+        <li><a href="#work" data-scramble="true">Graphics</a></li>
+        <li><a href="#journey" data-scramble="true">About</a></li>
+        <li><button type="button" class="nav-link-btn" id="promptToolNavBtn" data-scramble="true">Prompt Tool</button></li>
+        <li><a href="https://murphism.com" target="_blank" rel="noopener" data-scramble="true">Learn From Me ↗</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -2269,13 +2482,11 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-links">
-        <a href="#work">3D Orbit</a>
-        <a href="#cinema">Cinema</a>
-        <a href="#ranking">Top Rated</a>
-        <a href="#skillset">Skillset</a>
-        <a href="#journey">Journey</a>
-        <a href="#clients">Clients</a>
-        <a href="#editorial">Workflow</a>
+        <a href="#cinema">Video</a>
+        <a href="#work">Graphics</a>
+        <a href="#journey">About</a>
+        <a href="#prompt-tool" id="promptToolMobileBtn">Prompt Tool</a>
+        <a href="https://murphism.com" target="_blank" rel="noopener">Learn From Me ↗</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="filter-row" style="justify-content:flex-start;">
@@ -2389,6 +2600,7 @@
       </div>
 
       <div class="wf-slider-wrap" id="wfSliderWrap">
+        <div class="wf-lens-overlay" aria-hidden="true"></div>
         <div class="wf-slider-wave is-top" aria-hidden="true">
           <svg viewBox="0 0 804 50.167" preserveAspectRatio="none">
             <path d="M804,0v16.671c0,0-204.974,33.496-401.995,33.496C204.974,50.167,0,16.671,0,16.671V0H804z"/>
@@ -2485,15 +2697,47 @@
         </div>
 
         <div class="skillset-grid" id="skillsetGrid"></div>
+
+        <div class="anim-graph-panel" id="animGraphPanel">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:4px;">MOTION PHYSICS · EASING GRAPH</span>
+            <p style="font-size:12px;color:var(--text-secondary);">Compare the speed-ramp curves driving transitions across the portfolio.</p>
+          </div>
+          <div class="filter-row" id="graphCurveBtns">
+            <button type="button" class="filter-pill active" data-curve="fast-slow">Fast → Slow</button>
+            <button type="button" class="filter-pill" data-curve="slow-fast">Slow → Fast</button>
+            <button type="button" class="filter-pill" data-curve="squash">Squash &amp; Stretch</button>
+          </div>
+          <svg class="anim-graph-svg" viewBox="0 0 220 76" aria-label="Animation Speed Graph">
+            <line x1="12" y1="64" x2="208" y2="64" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+            <line x1="12" y1="12" x2="12" y2="64" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+            <path id="animGraphPath" class="anim-graph-path" d="M 14 62 C 26 16, 86 14, 206 14" />
+            <circle class="anim-graph-dot" cx="206" cy="14" r="4" />
+          </svg>
+        </div>
       </div>
     </section>
 
-    <!-- ================= 7. CAREER JOURNEY — SIMPLIFIED TIMELINE (#journey) ================= -->
+    <!-- ================= 7. CAREER JOURNEY — BHOPAL → INDORE + TIMELINE (#journey) ================= -->
     <section id="journey" class="section-pad">
       <div class="container">
         <div class="section-head-center">
-          <span class="section-eyebrow">05 / EXPERIENCE &amp; EDUCATION</span>
+          <span class="section-eyebrow">05 / EXPERIENCE &amp; EDUCATION · BHOPAL → INDORE</span>
           <h2 class="section-title">CAREER JOURNEY</h2>
+        </div>
+
+        <div class="route-panel">
+          <svg class="route-svg" viewBox="0 0 1000 130" role="img" aria-label="Bhopal to Indore creative route">
+            <path d="M80 95 C260 15, 410 120, 560 65 S800 22, 920 55" class="route-track" />
+            <path d="M80 95 C260 15, 410 120, 560 65 S800 22, 920 55" class="route-track-fill" />
+            <circle cx="80" cy="95" r="7" class="route-point" />
+            <circle cx="920" cy="55" r="7" class="route-point current" />
+          </svg>
+          <div class="route-meta-row">
+            <span><strong>BHOPAL</strong> · THE START</span>
+            <span>22°43′ N / 75°51′ E · MP INDIA</span>
+            <span><strong>INDORE</strong> · CREATIVE BASE</span>
+          </div>
         </div>
 
         <div class="journey-list" id="journeyList"></div>
@@ -2731,20 +2975,19 @@
       /* =======================================================================
          2. VERIFIED PORTFOLIO DATASETS
       ======================================================================= */
-      // 12 Verified Software Logos (Local-First: Vaibhav-Portfolio + Vzoned-2 Tools + Drive Fallback)
+      // 11 Unique Software Logos (Exact Visual Mapping from images/Logos/logo1..11 — Zero Duplicates)
       const TOOLS = [
-        { name: 'Premiere Pro', id: '1bMTNq0uj44BBasQB0M5AgkW4zclfY_Qr', localSrc: 'images/Logos/logo1.png' },
-        { name: 'After Effects', id: '1ikGsWjHFhY6nYZ0h0DV83TdQ4LG216Kr', localSrc: 'assets/tools/tool-02.webp' },
-        { name: 'DaVinci Resolve', id: '1werlWQJYq-Zz9ig0KOUnh18Z-ojDM_ja', localSrc: 'assets/tools/tool-03.webp' },
-        { name: 'Photoshop', id: '1sJAcAHv6SbunVui6mvVAqGFCL8flBMle', localSrc: 'assets/tools/tool-04.webp' },
-        { name: 'Illustrator', id: '1qia4NOblYkWzyrtBnvQBRzlGKpG00Qd5', localSrc: 'assets/tools/tool-05.webp' },
-        { name: 'CorelDRAW', id: '1lf8YYsN4LQ9rGKsNRuZhRvwMRRi_kuUi', localSrc: 'assets/tools/tool-06.webp' },
-        { name: 'Canva', id: '1H7WYlYPpm9sbkt1rMVRHtk7inihVfhPr', localSrc: 'images/Logos/logo7.png' },
-        { name: 'Blender', id: '1sVG8PaKq5PvcapFH_RMSNz_P_IG9_hEP', localSrc: 'assets/tools/tool-07.webp' },
-        { name: 'Cinema 4D', id: '1_RIJOYils_S7gr2RTOE9ulsOa3nP-907', localSrc: 'assets/tools/tool-08.webp' },
-        { name: 'Maya', id: '1_RIJOYils_S7gr2RTOE9ulsOa3nP-907', localSrc: 'assets/tools/tool-09.webp' },
-        { name: 'CapCut', id: '1drmySc4KWEkBl_cENpqmqSN3bnHioVsG', localSrc: 'assets/tools/tool-10.webp' },
-        { name: 'Gemini', id: '1qFuXKNLmkbX9yBBqvsqpXhihgSTUJT2m', localSrc: 'assets/tools/tool-11.webp' }
+        { name: 'After Effects', id: '1ikGsWjHFhY6nYZ0h0DV83TdQ4LG216Kr', localSrc: 'images/Logos/logo1.png' },
+        { name: 'Premiere Pro', id: '1bMTNq0uj44BBasQB0M5AgkW4zclfY_Qr', localSrc: 'images/Logos/logo2.png' },
+        { name: 'Photoshop', id: '1sJAcAHv6SbunVui6mvVAqGFCL8flBMle', localSrc: 'images/Logos/logo3.png' },
+        { name: 'Illustrator', id: '1qia4NOblYkWzyrtBnvQBRzlGKpG00Qd5', localSrc: 'images/Logos/logo4.png' },
+        { name: 'CorelDRAW', id: '1lf8YYsN4LQ9rGKsNRuZhRvwMRRi_kuUi', localSrc: 'images/Logos/logo5.png' },
+        { name: 'Canva', id: '1H7WYlYPpm9sbkt1rMVRHtk7inihVfhPr', localSrc: 'images/Logos/logo6.png' },
+        { name: 'ChatGPT', id: '1toIgumB3c1ap09kdYHYANeo5v-vuSfdp', localSrc: 'images/Logos/logo7.png' },
+        { name: 'Gemini', id: '1qFuXKNLmkbX9yBBqvsqpXhihgSTUJT2m', localSrc: 'images/Logos/logo8.png' },
+        { name: 'CapCut', id: '1drmySc4KWEkBl_cENpqmqSN3bnHioVsG', localSrc: 'images/Logos/logo9.png' },
+        { name: 'Blender', id: '1sVG8PaKq5PvcapFH_RMSNz_P_IG9_hEP', localSrc: 'images/Logos/logo10.png' },
+        { name: 'Maya', id: '1_RIJOYils_S7gr2RTOE9ulsOa3nP-907', localSrc: 'images/Logos/logo11.png' }
       ];
 
       // 5 Switchable 7-Card 3D Visual Portfolio Orbit Sets (Vzoned-2 WebP + Classic Archive + Drive Fallback)
@@ -2864,7 +3107,7 @@
         { name: 'Motion Graphics & VFX', pct: 92, cat: 'video', desc: 'Kinetic typography, speed ramps, UI motion studies, and seamless compositing.', tools: ['After Effects', 'Premiere Pro'] },
         { name: 'Color Grading & Look Design', pct: 90, cat: 'video', desc: 'Cinematic LUT pipelines, skin-tone balancing, halation, and cohesive film emulation.', tools: ['DaVinci Resolve', 'Premiere Pro'] },
         { name: 'Brand & Print Design', pct: 94, cat: 'design', desc: 'Event branding, social campaigns, key art, and large-format print collateral.', tools: ['Photoshop', 'Illustrator', 'CorelDRAW'] },
-        { name: '3D & CGI Production', pct: 85, cat: 'design', desc: 'Photoreal product commercials, studio lighting, procedural shaders, and character modeling.', tools: ['Blender', 'Maya'] },
+        { name: '3D & CGI Production', pct: 38, cat: 'design', desc: 'Foundational 3D product renders, studio lighting, procedural shaders, and product motion studies.', tools: ['Blender', 'Maya'] },
         { name: 'AI Content & Creative Direction', pct: 95, cat: 'ai', desc: 'Prompt-to-cinema workflows, hybrid AI ads, shoot direction, and team mentorship.', tools: ['Gemini', 'Google Flow', 'ChatGPT'] }
       ];
 
@@ -3491,14 +3734,20 @@
           ? SKILLS
           : SKILLS.filter((s) => s.cat === activeSkillCat);
 
+        const circ = 175.93;
         grid.innerHTML = list.map((s) => `
           <article class="skill-card">
-            <div class="skill-top">
-              <h3>${s.name}</h3>
-              <span class="skill-pct">${s.pct}%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-pct="${s.pct}"></div>
+            <div class="skill-ring-row">
+              <div class="skill-ring-box">
+                <svg class="skill-ring-svg" viewBox="0 0 68 68" aria-hidden="true">
+                  <circle class="skill-ring-bg" cx="34" cy="34" r="28" />
+                  <circle class="skill-ring-fill" cx="34" cy="34" r="28" data-pct="${s.pct}" />
+                </svg>
+                <span class="skill-ring-val">${s.pct}%</span>
+              </div>
+              <div class="skill-top">
+                <h3>${s.name}</h3>
+              </div>
             </div>
             <p class="skill-desc">${s.desc}</p>
             <div class="skill-tags">
@@ -3507,11 +3756,12 @@
           </article>
         `).join('');
 
-        const fills = grid.querySelectorAll('.skill-bar-fill');
+        const fills = grid.querySelectorAll('.skill-ring-fill');
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => {
             if (e.isIntersecting) {
-              e.target.style.width = e.target.dataset.pct + '%';
+              const pct = Number(e.target.dataset.pct || 0);
+              e.target.style.strokeDashoffset = String(circ * (1 - pct / 100));
               io.unobserve(e.target);
             }
           });
@@ -3551,9 +3801,13 @@
             <img
               class="client-logo-bare ${rowAlt}"
               style="transition-delay:${delay}ms"
+              data-brand-idx="${idx}"
+              tabindex="0"
+              role="button"
+              aria-label="View work for ${c.name}"
               src="${c.localSrc || driveImg(c.id, 360)}"
               alt="${c.name}"
-              title="${c.name}"
+              title="Click to view ${c.name} work"
               loading="lazy"
               decoding="async"
               referrerpolicy="no-referrer"
@@ -3571,7 +3825,142 @@
             }
           });
         }, { threshold: 0.15 });
-        logos.forEach((img) => io.observe(img));
+        logos.forEach((img) => {
+          io.observe(img);
+          const open = () => openBrandShowcaseModal(CLIENTS[Number(img.dataset.brandIdx)]);
+          img.addEventListener('click', open);
+          img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+        });
+      }
+
+      function openBrandShowcaseModal(client) {
+        if (!client) return;
+        const modal = document.getElementById('vzModal');
+        const key = client.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const token = client.name.toLowerCase().split(/\s+/)[0];
+        const allArt = ORBIT_SETS.flat();
+
+        const matchedArt = allArt.filter((a) => {
+          const s = `${a.client} ${a.title} ${a.trivia}`.toLowerCase();
+          return s.includes(token) || s.replace(/[^a-z0-9]/g, '').includes(key);
+        });
+        const matchedFilms = CINEMA_FILMS.filter((f) => `${f.title} ${f.desc}`.toLowerCase().includes(token));
+        const matchedReels = REELS.filter((r) => `${r.client} ${r.title}`.toLowerCase().includes(token));
+
+        document.getElementById('vzModalTag').textContent = 'BRAND PORTFOLIO ARCHIVE';
+        document.getElementById('vzModalTitle').textContent = client.name.toUpperCase();
+
+        const cardsHtml = [
+          ...matchedArt.map((a, i) => `
+            <div class="brand-work-item" data-bw-type="art" data-bw-idx="${i}">
+              <img src="${a.localSrc || driveImg(a.id, 600)}" alt="${a.title}" />
+              <div class="brand-work-meta">
+                <span>VISUAL CAMPAIGN</span>
+                <strong>${a.title}</strong>
+              </div>
+            </div>
+          `),
+          ...matchedFilms.map((f, i) => `
+            <div class="brand-work-item" data-bw-type="film" data-bw-idx="${i}">
+              <img src="${driveVideoThumb(f.id)}" alt="${f.title}" style="aspect-ratio:16/9;object-fit:cover;" />
+              <div class="brand-work-meta">
+                <span>16:9 COMMERCIAL</span>
+                <strong>${f.title}</strong>
+              </div>
+            </div>
+          `),
+          ...matchedReels.map((r, i) => `
+            <div class="brand-work-item" data-bw-type="reel" data-bw-idx="${i}">
+              <img src="${driveVideoThumb(r.id)}" alt="${r.title}" style="aspect-ratio:9/16;object-fit:cover;" />
+              <div class="brand-work-meta">
+                <span>9:16 REEL</span>
+                <strong>${r.title}</strong>
+              </div>
+            </div>
+          `)
+        ].join('');
+
+        const totalCount = matchedArt.length + matchedFilms.length + matchedReels.length;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com&su=${encodeURIComponent('Brand Project Inquiry: ' + client.name)}`;
+
+        document.getElementById('vzModalBody').innerHTML = `
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);margin-bottom:14px;">
+            <img src="${client.localSrc || driveImg(client.id, 360)}" alt="${client.name}" style="height:64px;width:auto;max-width:140px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(192,132,252,0.45));" />
+            <div style="flex:1;min-width:200px;">
+              <p style="font-size:13px;color:rgba(255,255,255,0.85);">
+                ${totalCount > 0 ? `Showing <strong>${totalCount}</strong> archived deliverable${totalCount > 1 ? 's' : ''} produced for <strong>${client.name}</strong>.` : `Delivered creative direction, brand identity, social campaigns, and visual assets for <strong>${client.name}</strong>.`}
+              </p>
+            </div>
+            <a href="${gmailUrl}" target="_blank" rel="noopener" class="btn-primary-vz" style="padding:8px 16px;">⚡ REQUEST SIMILAR</a>
+          </div>
+          ${totalCount > 0 ? `<div class="brand-works-grid">${cardsHtml}</div>` : `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;">
+              <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">✓ Brand Visual Identity &amp; Social Creatives</div>
+              <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">✓ High-Retention Reels &amp; Motion Cuts</div>
+              <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">✓ Print, Event &amp; Campaign Collateral</div>
+            </div>
+          `}
+        `;
+
+        document.querySelectorAll('#vzModalBody .brand-work-item').forEach((el) => {
+          el.addEventListener('click', () => {
+            const type = el.dataset.bwType;
+            const idx = Number(el.dataset.bwIdx);
+            if (type === 'art' && matchedArt[idx]) openLightboxModal(matchedArt[idx]);
+            if (type === 'film' && matchedFilms[idx]) openTheaterModal(matchedFilms[idx], `${client.name.toUpperCase()} • FILM`);
+            if (type === 'reel' && matchedReels[idx]) openTheaterModal(matchedReels[idx], `${client.name.toUpperCase()} • REEL`);
+          });
+        });
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function openPromptToolModal() {
+        const modal = document.getElementById('vzModal');
+        document.getElementById('vzModalTag').textContent = 'VZONED AI PRODUCTION LAB';
+        document.getElementById('vzModalTitle').textContent = 'PROMPT TOOL';
+        document.getElementById('vzModalBody').innerHTML = `
+          <p style="font-size:13px;color:rgba(255,255,255,0.78);margin-bottom:14px;">
+            Build director-ready prompts for AI cinema, CGI product commercials, and high-retention reels.
+          </p>
+          <div style="display:grid;gap:12px;">
+            <select id="ptStyle" class="vz-input" style="background:rgba(8,11,18,0.85);color:#fff;">
+              <option value="Cinematic CGI Product Commercial">Cinematic CGI Product Commercial</option>
+              <option value="High-Retention Instagram Reel">High-Retention Instagram Reel</option>
+              <option value="Moody Editorial Brand Film">Moody Editorial Brand Film</option>
+              <option value="AI Hybrid Story / Google Flow">AI Hybrid Story / Google Flow</option>
+            </select>
+            <input id="ptSubject" type="text" class="vz-input" style="background:rgba(8,11,18,0.85);color:#fff;" placeholder="Product / Brand / Subject (e.g., Luxury Watch, Tattoo Studio, Café Launch)..." value="Luxury Smartwatch Launch" />
+            <textarea id="ptOutput" class="vz-input" rows="5" readonly style="background:rgba(5,7,12,0.9);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:11.5px;"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="ptGenerateBtn" class="btn-primary-vz">✦ Generate Director Prompt</button>
+              <button type="button" id="ptCopyBtn" class="btn-ghost-vz" style="color:#fff;">Copy Prompt</button>
+              <a href="https://murphism.com" target="_blank" rel="noopener" class="btn-ghost-vz" style="color:#c084fc;">Learn Workflows @ Murphism ↗</a>
+            </div>
+          </div>
+        `;
+        const buildPrompt = () => {
+          const style = document.getElementById('ptStyle').value;
+          const subj = document.getElementById('ptSubject').value.trim() || 'Brand Product';
+          document.getElementById('ptOutput').value =
+            `[${style.toUpperCase()}]\n` +
+            `Subject: ${subj}\n` +
+            `Camera & Lens: Anamorphic 35mm, shallow DOF, subtle chromatic aberration edges, dynamic push-in.\n` +
+            `Lighting & Grade: Volumetric rim light, obsidian shadows, molten gold & violet highlights, 24fps film grain.\n` +
+            `Motion & Pacing: Fast-to-slow speed ramp at 0.8s hook, squash-and-stretch kinetic typography, rhythmic bass-drop J-cut.`;
+        };
+        buildPrompt();
+        document.getElementById('ptGenerateBtn').addEventListener('click', buildPrompt);
+        document.getElementById('ptStyle').addEventListener('change', buildPrompt);
+        document.getElementById('ptCopyBtn').addEventListener('click', () => {
+          navigator.clipboard?.writeText(document.getElementById('ptOutput').value).catch(() => {});
+          showToast('✓ Director prompt copied!');
+        });
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
       }
 
       /* =======================================================================
@@ -3712,14 +4101,17 @@
 
         const pool = activeReelCat === 'all' ? REELS : REELS.filter((r) => r.cat === activeReelCat);
         const ordered = getRecommendedReels(pool);
-        container.innerHTML = ordered.map((r) => {
+        container.innerHTML = ordered.map((r, idx) => {
           const st = reelLikes[r.id] || { count: r.likes, liked: false };
           const viewUrl = `https://drive.google.com/file/d/${r.id}/view`;
+          const prewarmed = idx < 3
+            ? `<iframe src="${driveVideoEmbed(r.id, idx === 0, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${r.title}"></iframe>`
+            : '';
           return `
-            <div class="reel" data-reel-id="${r.id}" data-reel-cat="${r.cat}" data-title="${r.title}">
+            <div class="reel" data-reel-idx="${idx}" data-reel-id="${r.id}" data-reel-cat="${r.cat}" data-title="${r.title}">
               <div class="reel-frame-shell">
                 <img class="reel-poster-bg" src="${driveVideoThumb(r.id)}" alt="" referrerpolicy="no-referrer" />
-                <div class="reel-iframe-slot"></div>
+                <div class="reel-iframe-slot">${prewarmed}</div>
                 <div class="reel-heart-burst" aria-hidden="true">❤</div>
                 <div class="reel-top-bar">
                   <span class="reel-tag-pill">${r.note}</span>
@@ -3749,25 +4141,33 @@
 
         let dwellTimer = null;
         if (reelObserver) reelObserver.disconnect();
+        const reelNodes = Array.from(container.querySelectorAll('.reel'));
         reelObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            const slot = entry.target.querySelector('.reel-iframe-slot');
-            const id = entry.target.dataset.reelId;
+            if (!entry.isIntersecting) return;
+            const activeIdx = Number(entry.target.dataset.reelIdx || 0);
             const cat = entry.target.dataset.reelCat;
-            if (!slot || !id) return;
-            if (entry.isIntersecting) {
-              if (!slot.querySelector('iframe')) {
-                slot.innerHTML = `<iframe src="${driveVideoEmbed(id, true, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${entry.target.dataset.title}"></iframe>`;
+
+            // Maintain sliding window [activeIdx - 1 .. activeIdx + 2] pre-warmed for instant swiping
+            reelNodes.forEach((node, nIdx) => {
+              const slot = node.querySelector('.reel-iframe-slot');
+              if (!slot) return;
+              const inWindow = nIdx >= activeIdx - 1 && nIdx <= activeIdx + 2;
+              if (inWindow) {
+                if (!slot.querySelector('iframe')) {
+                  slot.innerHTML = `<iframe src="${driveVideoEmbed(node.dataset.reelId, nIdx === activeIdx, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${node.dataset.title}"></iframe>`;
+                }
+              } else if (slot.innerHTML) {
+                slot.innerHTML = '';
               }
-              if (dwellTimer) clearTimeout(dwellTimer);
-              dwellTimer = setTimeout(() => bumpReelPref(cat, 1), 2500);
-            } else {
-              slot.innerHTML = '';
-            }
+            });
+
+            if (dwellTimer) clearTimeout(dwellTimer);
+            dwellTimer = setTimeout(() => bumpReelPref(cat, 1), 2500);
           });
         }, { root: container, threshold: 0.65 });
 
-        container.querySelectorAll('.reel').forEach((el) => reelObserver.observe(el));
+        reelNodes.forEach((el) => reelObserver.observe(el));
 
         // Double-tap to like (Instagram Reels style)
         container.querySelectorAll('.reel-frame-shell').forEach((shell) => {
@@ -4022,6 +4422,29 @@
         document.getElementById('vzModalClose').addEventListener('click', closeVzModal);
         document.getElementById('vzModal').addEventListener('click', (e) => { if (e.target.id === 'vzModal') closeVzModal(); });
         document.getElementById('assetManagerBtn').addEventListener('click', openAssetManagerModal);
+        document.getElementById('promptToolNavBtn')?.addEventListener('click', openPromptToolModal);
+        document.getElementById('promptToolMobileBtn')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          mobileDrawer?.classList.remove('open');
+          openPromptToolModal();
+        });
+
+        // Animation Speed Graph Switcher
+        const GRAPH_CURVES = {
+          'fast-slow': 'M 14 62 C 26 16, 86 14, 206 14',
+          'slow-fast': 'M 14 62 C 134 62, 186 58, 206 14',
+          'squash': 'M 14 62 C 56 4, 140 28, 206 14'
+        };
+        document.querySelectorAll('#graphCurveBtns .filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#graphCurveBtns .filter-pill').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const p = document.getElementById('animGraphPath');
+            if (p && GRAPH_CURVES[btn.dataset.curve]) {
+              p.setAttribute('d', GRAPH_CURVES[btn.dataset.curve]);
+            }
+          });
+        });
         document.getElementById('retroTvBtn').addEventListener('click', () => {
           const experimental = [
             { id: '1pDsAJ7JirNNOslK7SAr8Cnmrq380Zdsx', title: 'GTA VI Style Creative Edit', client: 'Vzoned Lab', note: 'Experimental Cut' },
@@ -4103,13 +4526,20 @@
 
         function setWfPosition(idx, animate = true) {
           if (!wfTrack) return;
-          const slides = wfTrack.querySelectorAll('.wf-slide');
+          const slides = Array.from(wfTrack.querySelectorAll('.wf-slide'));
           const visible = window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
           const maxIdx = Math.max(0, slides.length - visible);
           wfIndex = Math.max(0, Math.min(maxIdx, idx));
           if (!animate) wfTrack.classList.add('is-dragging');
           else wfTrack.classList.remove('is-dragging');
           wfTrack.style.transform = `translate3d(${-(wfIndex * getWfStepWidth())}px, 0, 0)`;
+
+          const centerIdx = visible === 3 ? wfIndex + 1 : wfIndex;
+          slides.forEach((sl, sIdx) => {
+            sl.classList.toggle('is-center', sIdx === centerIdx);
+            sl.classList.toggle('is-left', sIdx < centerIdx);
+            sl.classList.toggle('is-right', sIdx > centerIdx);
+          });
         }
 
         function renderWfDeck() {
@@ -4208,6 +4638,16 @@
             cursorVisible = false;
             wfCursor.classList.remove('active');
           });
+
+          // Cinematic Chromatic Ripple Cursor on click
+          document.addEventListener('pointerdown', (e) => {
+            const r = document.createElement('span');
+            r.className = 'vz-cursor-ripple';
+            r.style.left = `${e.clientX}px`;
+            r.style.top = `${e.clientY}px`;
+            document.body.appendChild(r);
+            setTimeout(() => r.remove(), 750);
+          }, { passive: true });
 
           (function tickCinemaCursor() {
             if (cursorVisible) {
@@ -4502,14 +4942,26 @@
           }
         }
 
+        let chromaTimer = null;
         window.addEventListener('scroll', () => {
           const y = window.scrollY;
+          const vel = Math.abs(y - lastY);
           targetScrollY = y;
           if (navbar) {
             if (y > lastY && y > 100) navbar.classList.add('navbar-hidden');
             else navbar.classList.remove('navbar-hidden');
           }
           lastY = y;
+
+          if (vel > 18 && !reducedMotion) {
+            document.body.classList.add('vz-scroll-chroma');
+            document.querySelectorAll('.section-title').forEach((t) => t.classList.add('vz-chromatic-pulse'));
+            if (chromaTimer) clearTimeout(chromaTimer);
+            chromaTimer = setTimeout(() => {
+              document.body.classList.remove('vz-scroll-chroma');
+              document.querySelectorAll('.section-title').forEach((t) => t.classList.remove('vz-chromatic-pulse'));
+            }, 180);
+          }
 
           if (bar) {
             const max = document.documentElement.scrollHeight - window.innerHeight;
