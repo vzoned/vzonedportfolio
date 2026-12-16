@@ -816,11 +816,13 @@
       inset: 0;
       z-index: 2;
     }
-    .reel-iframe-slot iframe {
+    .reel-iframe-slot iframe,
+    .reel-iframe-slot video {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+      object-fit: cover;
     }
     .reel-top-bar {
       position: absolute;
@@ -1272,21 +1274,21 @@
       transition: transform 0.65s var(--ease-fast-slow), filter 0.65s var(--ease-fast-slow), opacity 0.55s ease, box-shadow 0.55s ease;
     }
     .wf-slide.is-center {
-      z-index: 3;
-      transform: perspective(1000px) translateZ(36px) scale(1.03);
+      z-index: 4;
+      transform: perspective(1100px) translateZ(48px) scale(1);
       filter: none;
       opacity: 1;
       border-color: var(--accent-primary);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55), 0 0 28px rgba(var(--grade-rgb, 157, 80, 187), 0.35);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.6), 0 0 32px rgba(var(--grade-rgb, 157, 80, 187), 0.38);
     }
     .wf-slide.is-left {
-      transform: perspective(900px) rotateY(22deg) scale(0.86) translateZ(-56px) skewY(1.2deg);
-      filter: blur(2.6px) saturate(1.25) drop-shadow(-5px 0 0 rgba(255, 0, 96, 0.55)) drop-shadow(5px 0 0 rgba(0, 235, 255, 0.55));
+      transform: perspective(900px) rotateY(34deg) scaleX(1.22) scaleY(0.84) skewY(3deg) translateZ(-64px);
+      filter: blur(2.8px) saturate(1.28) drop-shadow(-6px 0 0 rgba(255, 0, 96, 0.58)) drop-shadow(6px 0 0 rgba(0, 235, 255, 0.58));
       opacity: 0.72;
     }
     .wf-slide.is-right {
-      transform: perspective(900px) rotateY(-22deg) scale(0.86) translateZ(-56px) skewY(-1.2deg);
-      filter: blur(2.6px) saturate(1.25) drop-shadow(-5px 0 0 rgba(255, 0, 96, 0.55)) drop-shadow(5px 0 0 rgba(0, 235, 255, 0.55));
+      transform: perspective(900px) rotateY(-34deg) scaleX(1.22) scaleY(0.84) skewY(-3deg) translateZ(-64px);
+      filter: blur(2.8px) saturate(1.28) drop-shadow(-6px 0 0 rgba(255, 0, 96, 0.58)) drop-shadow(6px 0 0 rgba(0, 235, 255, 0.58));
       opacity: 0.72;
     }
     .wf-slide img {
@@ -2677,16 +2679,10 @@
     <!-- ================= 3B. CURVED FISHEYE GALLERY (WEBFLOW INTEGRATION) ================= -->
     <section id="curvedGallery" class="wf-curved-section">
       <div class="container">
-        <div class="section-head-row">
-          <div>
-            <span class="section-eyebrow">01B / CURVED EDITORIAL STRIP</span>
-            <h2 class="section-title">CURVED GALLERY</h2>
-            <p class="section-sub">Drag across the curved lens or use the controls to explore featured VZONED visuals.</p>
-          </div>
-          <div class="filter-row" id="wfDeckFilters">
-            <button type="button" class="filter-pill active" data-wfdeck="vzoned">VZONED Originals</button>
-            <button type="button" class="filter-pill" data-wfdeck="editorial">Editorial Series</button>
-          </div>
+        <div class="section-head-center" style="margin-bottom:26px;">
+          <span class="section-eyebrow">01B / CYLINDRICAL LENS STRIP</span>
+          <h2 class="section-title">CURVED GALLERY</h2>
+          <p class="section-sub">Drag across the curved cylinder — the center 4:5 poster stays razor sharp while flanking frames stretch in optical perspective.</p>
         </div>
       </div>
 
@@ -3059,9 +3055,21 @@
       function driveVideoThumb(id) {
         return `https://drive.google.com/thumbnail?id=${id}&sz=w800`;
       }
+      function driveVideoDirect(id) {
+        return `https://drive.google.com/uc?export=download&id=${id}`;
+      }
       function driveVideoEmbed(id, autoplay = false, muted = true) {
         if (!autoplay) return `https://drive.google.com/file/d/${id}/preview`;
         return `https://drive.google.com/file/d/${id}/preview?autoplay=1&mute=${muted ? 1 : 0}`;
+      }
+      window.vzReelVideoFallback = function (vid, id, title) {
+        if (!vid || !vid.parentElement) return;
+        const muted = vid.muted !== false;
+        vid.parentElement.innerHTML = `<iframe src="${driveVideoEmbed(id, true, muted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${String(title || 'Reel').replace(/"/g, '')}"></iframe>`;
+      };
+      function buildReelMediaHtml(id, title, isActive, muted) {
+        const safeTitle = String(title || 'VZONED Reel').replace(/"/g, '&quot;');
+        return `<video src="${driveVideoDirect(id)}" poster="${driveVideoThumb(id)}" ${isActive ? 'autoplay' : ''} ${muted ? 'muted' : ''} loop playsinline preload="${isActive ? 'auto' : 'metadata'}" onerror="vzReelVideoFallback(this, '${id}', '${safeTitle.replace(/'/g, '')}')" title="${safeTitle}"></video>`;
       }
       function extractDriveId(input) {
         if (!input) return '';
@@ -4259,7 +4267,7 @@
           const st = reelLikes[r.id] || { count: r.likes, liked: false };
           const viewUrl = `https://drive.google.com/file/d/${r.id}/view`;
           const prewarmed = idx < 3
-            ? `<iframe src="${driveVideoEmbed(r.id, idx === 0, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${r.title}"></iframe>`
+            ? buildReelMediaHtml(r.id, r.title, idx === 0, reelsMuted)
             : '';
           return `
             <div class="reel" data-reel-idx="${idx}" data-reel-id="${r.id}" data-reel-cat="${r.cat}" data-title="${r.title}">
@@ -4302,16 +4310,24 @@
             const activeIdx = Number(entry.target.dataset.reelIdx || 0);
             const cat = entry.target.dataset.reelCat;
 
-            // Maintain sliding window [activeIdx - 1 .. activeIdx + 2] pre-warmed for instant swiping
+            // Maintain sliding window [activeIdx - 1 .. activeIdx + 2] & autoplay active video
             reelNodes.forEach((node, nIdx) => {
               const slot = node.querySelector('.reel-iframe-slot');
               if (!slot) return;
               const inWindow = nIdx >= activeIdx - 1 && nIdx <= activeIdx + 2;
               if (inWindow) {
-                if (!slot.querySelector('iframe')) {
-                  slot.innerHTML = `<iframe src="${driveVideoEmbed(node.dataset.reelId, nIdx === activeIdx, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${node.dataset.title}"></iframe>`;
+                if (!slot.firstElementChild) {
+                  slot.innerHTML = buildReelMediaHtml(node.dataset.reelId, node.dataset.title, nIdx === activeIdx, reelsMuted);
+                }
+                const vid = slot.querySelector('video');
+                if (vid) {
+                  vid.muted = reelsMuted;
+                  if (nIdx === activeIdx) vid.play().catch(() => {});
+                  else vid.pause();
                 }
               } else if (slot.innerHTML) {
+                const oldVid = slot.querySelector('video');
+                if (oldVid) oldVid.pause();
                 slot.innerHTML = '';
               }
             });
@@ -4323,13 +4339,15 @@
 
         reelNodes.forEach((el) => reelObserver.observe(el));
 
-        // Double-tap to like (Instagram Reels style)
+        // Double-tap to like + Single-tap to pause/play native video
         container.querySelectorAll('.reel-frame-shell').forEach((shell) => {
           let lastTap = 0;
+          let singleTapTimer = null;
           shell.addEventListener('pointerup', (e) => {
             if (e.target.closest('button, a')) return;
             const now = Date.now();
             if (now - lastTap < 300) {
+              if (singleTapTimer) clearTimeout(singleTapTimer);
               const reelEl = shell.closest('.reel');
               const id = reelEl && reelEl.dataset.reelId;
               const likeBtn = shell.querySelector('.reel-like-btn');
@@ -4347,6 +4365,14 @@
                   burst.classList.add('pop');
                 }
               }
+            } else {
+              singleTapTimer = setTimeout(() => {
+                const vid = shell.querySelector('video');
+                if (vid) {
+                  if (vid.paused) vid.play().catch(() => {});
+                  else vid.pause();
+                }
+              }, 310);
             }
             lastTap = now;
           });
@@ -4358,9 +4384,12 @@
             container.querySelectorAll('.reel-mute-btn').forEach((b) => {
               b.textContent = reelsMuted ? '🔇 Muted' : '🔊 Sound';
             });
+            container.querySelectorAll('.reel-iframe-slot video').forEach((v) => {
+              v.muted = reelsMuted;
+            });
             const reelEl = btn.closest('.reel');
             const slot = reelEl && reelEl.querySelector('.reel-iframe-slot');
-            if (reelEl && slot) {
+            if (reelEl && slot && slot.querySelector('iframe')) {
               slot.innerHTML = `<iframe src="${driveVideoEmbed(reelEl.dataset.reelId, true, reelsMuted)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="${reelEl.dataset.title}"></iframe>`;
             }
           });
@@ -4661,83 +4690,74 @@
           }
         });
 
-        // Webflow Curved Gallery + Custom DRAG Cursor
-        const WF_DECKS = {
-          vzoned: [
-            { src: 'assets/artwork/samsung-galaxy-z-fold-7.webp', title: 'Galaxy Z Fold7', client: 'Samsung Experience Store', id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K' },
-            { src: 'assets/artwork/samxink-tattoos.webp', title: 'SamXInk Tattoos', client: 'SamXInk', id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv' },
-            { src: 'assets/artwork/retro-carnival-season-11.webp', title: 'Retro Carnival S11', client: 'Retro Events', id: '1PG_aEpOO_BDL4TtcflEEMqncTGsYLWpB' },
-            { src: 'assets/artwork/murphism-video-editing-promo.webp', title: 'Learn Video Editing', client: 'Murphism', id: '1MDEfsfL2OU7FGokyhOyFkx4NqqWvIp54' },
-            { src: 'assets/artwork/sahab-ji-champaran-offer.webp', title: 'Sahab Ji Champaran', client: 'Sahab Ji', id: '1Je7RLYKiQnm9hqRRONzgCBtk-p9A2UT1' },
-            { src: 'assets/artwork/t-serv-scorpio-before-after.webp', title: 'T-Serv Scorpio', client: 'City Motor Works', id: '1HL7nDlQ_kbGEoD5PpU__3kRLl1XgkVEq' },
-            { src: 'assets/artwork/samxink-canvas-campaign.webp', title: 'SamXInk Canvas', client: 'SamXInk', id: '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM' }
-          ],
-          editorial: [
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b45_photo1.jpg', title: 'Editorial Study 01', client: 'Webflow Gallery' },
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b46_photo2.jpg', title: 'Editorial Study 02', client: 'Webflow Gallery' },
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b47_photo3.jpg', title: 'Editorial Study 03', client: 'Webflow Gallery' },
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b48_photo4.jpg', title: 'Editorial Study 04', client: 'Webflow Gallery' },
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b49_photo5.jpg', title: 'Editorial Study 05', client: 'Webflow Gallery' },
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b4a_photo6.jpg', title: 'Editorial Study 06', client: 'Webflow Gallery' },
-            { src: 'https://cdn.prod.website-files.com/6b2268f43bd5c16ecc170b43/6b2268f43bd5c16ecc170b4b_photo7.jpg', title: 'Editorial Study 07', client: 'Webflow Gallery' }
-          ]
-        };
+        // Webflow Cylindrical Curved Gallery (VZONED Originals only, center always 4:5 sharp)
+        const WF_ORIGINALS = [
+          { src: 'assets/artwork/samxink-tattoos.webp', title: 'SamXInk Tattoos', client: 'SamXInk', id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv' },
+          { src: 'assets/artwork/samsung-galaxy-z-fold-7.webp', title: 'Galaxy Z Fold7', client: 'Samsung Experience Store', id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K' },
+          { src: 'assets/artwork/retro-carnival-season-11.webp', title: 'Retro Carnival S11', client: 'Retro Events', id: '1PG_aEpOO_BDL4TtcflEEMqncTGsYLWpB' },
+          { src: 'assets/artwork/murphism-video-editing-promo.webp', title: 'Learn Video Editing', client: 'Murphism', id: '1MDEfsfL2OU7FGokyhOyFkx4NqqWvIp54' },
+          { src: 'assets/artwork/sahab-ji-champaran-offer.webp', title: 'Sahab Ji Champaran', client: 'Sahab Ji', id: '1Je7RLYKiQnm9hqRRONzgCBtk-p9A2UT1' },
+          { src: 'assets/artwork/t-serv-scorpio-before-after.webp', title: 'T-Serv Scorpio', client: 'City Motor Works', id: '1HL7nDlQ_kbGEoD5PpU__3kRLl1XgkVEq' },
+          { src: 'assets/artwork/samxink-canvas-campaign.webp', title: 'SamXInk Canvas', client: 'SamXInk', id: '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM' }
+        ];
 
-        let activeWfDeck = 'vzoned';
-        let wfIndex = 0;
+        const wfCount = WF_ORIGINALS.length;
+        let wfIndex = wfCount; // Start in middle copy so both left & right cylinder flanks are always populated
         const wfWrap = document.getElementById('wfSliderWrap');
         const wfTrack = document.getElementById('wfTrack');
         const wfCursor = document.getElementById('wfCursor');
         const wfDot1 = document.getElementById('wfCursorDot1');
         const wfDot2 = document.getElementById('wfCursorDot2');
 
-        function getWfStepWidth() {
+        function getWfDims() {
           const slide = wfTrack && wfTrack.querySelector('.wf-slide');
-          return slide ? slide.getBoundingClientRect().width + 16 : 360;
+          const wrapW = wfWrap ? wfWrap.getBoundingClientRect().width : window.innerWidth;
+          const slideW = slide ? slide.getBoundingClientRect().width : 360;
+          const gap = 18;
+          return { wrapW, slideW, gap, step: slideW + gap };
         }
 
         function setWfPosition(idx, animate = true) {
           if (!wfTrack) return;
           const slides = Array.from(wfTrack.querySelectorAll('.wf-slide'));
-          const visible = window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
-          const maxIdx = Math.max(0, slides.length - visible);
-          wfIndex = Math.max(0, Math.min(maxIdx, idx));
+          wfIndex = Math.max(1, Math.min(slides.length - 2, idx));
           if (!animate) wfTrack.classList.add('is-dragging');
           else wfTrack.classList.remove('is-dragging');
-          wfTrack.style.transform = `translate3d(${-(wfIndex * getWfStepWidth())}px, 0, 0)`;
 
-          const centerIdx = visible === 3 ? wfIndex + 1 : wfIndex;
+          const { wrapW, slideW, step } = getWfDims();
+          // Pad-left offset = 24px on #wfTrack; center the active wfIndex slide dead-center in wfWrap
+          const centerX = (wrapW - slideW) * 0.5 - 24 - wfIndex * step;
+          wfTrack.style.transform = `translate3d(${centerX.toFixed(1)}px, 0, 0)`;
+
           slides.forEach((sl, sIdx) => {
-            sl.classList.toggle('is-center', sIdx === centerIdx);
-            sl.classList.toggle('is-left', sIdx < centerIdx);
-            sl.classList.toggle('is-right', sIdx > centerIdx);
+            sl.classList.toggle('is-center', sIdx === wfIndex);
+            sl.classList.toggle('is-left', sIdx < wfIndex);
+            sl.classList.toggle('is-right', sIdx > wfIndex);
           });
+
+          // Seamless infinite cylinder wrap back into middle copy
+          if (animate && (wfIndex < wfCount || wfIndex >= wfCount * 2)) {
+            const wrapped = wfCount + ((wfIndex % wfCount) + wfCount) % wfCount;
+            setTimeout(() => setWfPosition(wrapped, false), 660);
+          }
         }
 
         function renderWfDeck() {
           if (!wfTrack) return;
-          const list = WF_DECKS[activeWfDeck] || WF_DECKS.vzoned;
-          wfTrack.innerHTML = list.map((item, i) => `
-            <article class="wf-slide" data-wfi="${i}">
-              <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" />
+          const tripled = [...WF_ORIGINALS, ...WF_ORIGINALS, ...WF_ORIGINALS];
+          wfTrack.innerHTML = tripled.map((item, i) => `
+            <article class="wf-slide" data-wfi="${i}" data-orig-idx="${i % wfCount}">
+              <img src="${item.src}" alt="${item.title}" loading="eager" decoding="async" />
               <div class="wf-slide-caption">
                 <span>${item.client}</span>
                 <strong>${item.title}</strong>
               </div>
             </article>
           `).join('');
-          setWfPosition(0, false);
+          setWfPosition(wfCount, false);
         }
         renderWfDeck();
 
-        document.querySelectorAll('#wfDeckFilters .filter-pill').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeWfDeck = btn.dataset.wfdeck;
-            document.querySelectorAll('#wfDeckFilters .filter-pill').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderWfDeck();
-          });
-        });
         document.getElementById('wfPrevBtn')?.addEventListener('click', () => setWfPosition(wfIndex - 1));
         document.getElementById('wfNextBtn')?.addEventListener('click', () => setWfPosition(wfIndex + 1));
 
@@ -4751,23 +4771,31 @@
             dragging = true;
             startX = e.clientX;
             deltaX = 0;
-            baseOffset = -(wfIndex * getWfStepWidth());
+            const { wrapW, slideW, step } = getWfDims();
+            baseOffset = (wrapW - slideW) * 0.5 - 24 - wfIndex * step;
             wfTrack.classList.add('is-dragging');
             wfWrap.setPointerCapture(e.pointerId);
           });
           wfWrap.addEventListener('pointermove', (e) => {
             if (!dragging) return;
             deltaX = e.clientX - startX;
-            wfTrack.style.transform = `translate3d(${baseOffset + deltaX}px, 0, 0)`;
+            wfTrack.style.transform = `translate3d(${(baseOffset + deltaX).toFixed(1)}px, 0, 0)`;
           });
           const endDrag = () => {
             if (!dragging) return;
             dragging = false;
             wfTrack.classList.remove('is-dragging');
-            const threshold = getWfStepWidth() * 0.22;
+            const { step } = getWfDims();
+            const threshold = step * 0.2;
             if (deltaX < -threshold) setWfPosition(wfIndex + 1);
             else if (deltaX > threshold) setWfPosition(wfIndex - 1);
-            else setWfPosition(wfIndex);
+            else {
+              if (Math.abs(deltaX) < 8) {
+                const centerItem = WF_ORIGINALS[((wfIndex % wfCount) + wfCount) % wfCount];
+                if (centerItem) openLightboxModal({ ...centerItem, localSrc: centerItem.src, trivia: `${centerItem.client} • 4:5 Poster` });
+              }
+              setWfPosition(wfIndex);
+            }
           };
           wfWrap.addEventListener('pointerup', endDrag);
           wfWrap.addEventListener('pointercancel', endDrag);
