@@ -4,8 +4,11 @@
  * Usage: node server.js (defaults to http://localhost:3001)
  */
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
+
+const DRIVE_ID_RE = /^[a-zA-Z0-9_-]{15,60}$/;
 
 const PORT = Number(process.env.PORT || 3001);
 const ROOT = __dirname;
@@ -56,6 +59,47 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && urlPath === '/api/reels/likes') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(readLikes()));
+    return;
+  }
+
+  // API: GET Range-proxied MP4 stream for autoplayable Reels (avoids cross-origin ORB)
+  if (req.method === 'GET' && urlPath === '/api/reel-video') {
+    const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
+    const fileId = (parsedUrl.searchParams.get('id') || '').trim();
+    if (!DRIVE_ID_RE.test(fileId)) {
+      res.writeHead(400);
+      res.end('Invalid id');
+      return;
+    }
+    const headers = { 'User-Agent': 'Mozilla/5.0' };
+    if (req.headers.range) headers.Range = req.headers.range;
+    const pipeDrive = (targetUrl, depth = 0) => {
+      if (depth > 4) { res.writeHead(502); res.end(); return; }
+      https.get(targetUrl, { headers }, (up) => {
+        if (up.statusCode >= 300 && up.statusCode < 400 && up.headers.location) {
+          up.resume();
+          pipeDrive(up.headers.location, depth + 1);
+          return;
+        }
+        const ctype = up.headers['content-type'] || 'video/mp4';
+        if (ctype.includes('text/html') && depth === 0) {
+          up.resume();
+          pipeDrive(`https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`, 1);
+          return;
+        }
+        const outHeaders = {
+          'Content-Type': ctype,
+          'Accept-Ranges': up.headers['accept-ranges'] || 'bytes'
+        };
+        if (up.headers['content-length']) outHeaders['Content-Length'] = up.headers['content-length'];
+        if (up.headers['content-range']) outHeaders['Content-Range'] = up.headers['content-range'];
+        res.writeHead(up.statusCode || 200, outHeaders);
+        up.pipe(res);
+      }).on('error', () => {
+        if (!res.headersSent) { res.writeHead(502); res.end(); }
+      });
+    };
+    pipeDrive(`https://drive.google.com/uc?export=download&id=${fileId}`);
     return;
   }
 
