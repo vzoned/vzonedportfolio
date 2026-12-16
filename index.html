@@ -1366,14 +1366,21 @@
     .wf-control svg { width: 20px; height: 15px; position: relative; z-index: 1; }
     .wf-control.is-next svg { transform: rotate(180deg); }
 
+    /* Hide OS default cursor on desktop fine-pointer devices in favor of Cinema Cursor */
+    @media (hover: hover) and (pointer: fine) {
+      html, body, body * {
+        cursor: none !important;
+      }
+    }
+
     /* Global Context-Aware Cinema Cursor (katiasmet / josesentis / viki-studio / ramayana) */
     .wf-cursor {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 9500;
+      z-index: 9950;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
     }
     .wf-cursor.active { opacity: 1; }
     .wf-cursor-dot1, .wf-cursor-dot2 {
@@ -1385,10 +1392,11 @@
       pointer-events: none;
     }
     .wf-cursor-dot1 {
-      width: 7px;
-      height: 7px;
-      background: var(--accent-primary);
-      box-shadow: 0 0 12px var(--accent-primary);
+      width: 9px;
+      height: 9px;
+      background: #ffffff;
+      border: 1.5px solid var(--accent-primary);
+      box-shadow: 0 0 14px var(--accent-primary), 0 0 6px rgba(255, 255, 255, 0.9);
       transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
     }
     .wf-cursor-dot2 {
