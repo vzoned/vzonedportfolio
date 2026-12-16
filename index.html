@@ -140,7 +140,24 @@
       background: var(--ambient-grad);
       z-index: -999;
       pointer-events: none;
-      transition: background 0.5s ease;
+      transition: background 0.7s ease;
+    }
+    #cinemaAtmosphere {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -998;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .vz-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -997;
+      pointer-events: none;
+      background: radial-gradient(620px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--grade-rgb, 157, 80, 187), 0.14), transparent 65%);
+      transition: background 0.35s ease;
     }
     .grain-overlay {
       position: fixed;
@@ -1200,14 +1217,14 @@
     .wf-control svg { width: 20px; height: 15px; position: relative; z-index: 1; }
     .wf-control.is-next svg { transform: rotate(180deg); }
 
-    /* Custom Webflow DRAG Cursor */
+    /* Global Context-Aware Cinema Cursor (katiasmet / josesentis / viki-studio / ramayana) */
     .wf-cursor {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 9500;
       opacity: 0;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.25s ease;
     }
     .wf-cursor.active { opacity: 1; }
     .wf-cursor-dot1, .wf-cursor-dot2 {
@@ -1219,24 +1236,93 @@
       pointer-events: none;
     }
     .wf-cursor-dot1 {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       background: var(--accent-primary);
+      box-shadow: 0 0 12px var(--accent-primary);
+      transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
     }
     .wf-cursor-dot2 {
-      width: 74px;
-      height: 74px;
-      border: 1.5px solid var(--text-primary);
-      background: rgba(157, 80, 187, 0.16);
-      backdrop-filter: blur(8px);
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      background: rgba(12, 16, 26, 0.22);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       color: var(--text-primary);
+      transition: width 0.28s var(--ease-apple), height 0.28s var(--ease-apple), border-color 0.25s ease, background 0.25s ease, border-radius 0.25s ease;
+    }
+    .wf-cursor.has-label .wf-cursor-dot2 {
+      width: 84px;
+      height: 30px;
+      border-radius: 999px;
+      border-color: var(--accent-primary);
+      background: rgba(10, 12, 20, 0.86);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .wf-cursor.is-round .wf-cursor-dot2 {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border-color: var(--text-primary);
+      background: rgba(157, 80, 187, 0.18);
+    }
+
+    /* Director's Orbital HUD (ramayana floorOrbit + josesentis minimap) */
+    .director-hud {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(8, 11, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    body.silver-screen .director-hud {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+    .hud-chapter { color: var(--accent-primary); font-weight: 700; }
+    .hud-zdepth { opacity: 0.7; }
+    .hud-dots { display: inline-flex; align-items: center; gap: 5px; }
+    .hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    body.silver-screen .hud-dot { background: rgba(15, 23, 42, 0.25); }
+    .hud-dot.active {
+      background: var(--accent-primary);
+      transform: scale(1.45);
+      box-shadow: 0 0 8px var(--accent-primary);
+    }
+    @media (max-width: 900px) {
+      .director-hud { left: 12px; bottom: 14px; padding: 6px 10px; font-size: 8.5px; gap: 8px; }
+      .hud-zdepth, .hud-clock { display: none; }
     }
     @media (max-width: 900px) {
       .wf-slide { flex: 0 0 calc(50% - 8px); height: 360px; }
@@ -1940,10 +2026,20 @@
   <div class="scroll-progress wf-booting" id="scrollProgress"></div>
   <div class="wf-cursor" id="wfCursor" aria-hidden="true">
     <div class="wf-cursor-dot1" id="wfCursorDot1"></div>
-    <div class="wf-cursor-dot2" id="wfCursorDot2">DRAG</div>
+    <div class="wf-cursor-dot2" id="wfCursorDot2"></div>
   </div>
   <div class="bg-placeholder" aria-hidden="true"></div>
+  <canvas id="cinemaAtmosphere" aria-hidden="true"></canvas>
+  <div class="vz-spotlight" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ================= PERSISTENT DIRECTOR'S ORBITAL HUD ================= -->
+  <aside class="director-hud" id="directorHud" aria-label="Chapter Navigation HUD">
+    <span class="hud-chapter" id="hudChapter">CH 00 · PROLOGUE</span>
+    <span class="hud-zdepth" id="hudZDepth">Z: 0000px</span>
+    <span class="hud-clock" id="hudClock">[IDR] --:--</span>
+    <div class="hud-dots" id="hudDots"></div>
+  </aside>
 
   <!-- ================= PERSISTENT WATCH REELS TRIGGER ================= -->
   <div class="reel-trigger-container">
@@ -1979,13 +2075,14 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#work">3D Orbit</a></li>
-        <li><a href="#cinema">Cinema</a></li>
-        <li><a href="#ranking">Top Rated</a></li>
-        <li><a href="#skillset">Skillset</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#clients">Clients</a></li>
-        <li><a href="#editorial">Workflow</a></li>
+        <li><a href="#work" data-scramble="true">3D Orbit</a></li>
+        <li><a href="#curvedGallery" data-scramble="true">Gallery</a></li>
+        <li><a href="#cinema" data-scramble="true">Cinema</a></li>
+        <li><a href="#ranking" data-scramble="true">Top Rated</a></li>
+        <li><a href="#skillset" data-scramble="true">Skillset</a></li>
+        <li><a href="#journey" data-scramble="true">Journey</a></li>
+        <li><a href="#clients" data-scramble="true">Clients</a></li>
+        <li><a href="#editorial" data-scramble="true">Workflow</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -3648,25 +3745,195 @@
           wfWrap.addEventListener('pointerup', endDrag);
           wfWrap.addEventListener('pointercancel', endDrag);
           window.addEventListener('resize', () => setWfPosition(wfIndex, false));
+        }
 
-          // Custom Webflow DRAG cursor with smooth lag
-          if (wfCursor && wfDot1 && wfDot2) {
-            let cx = 0, cy = 0, lx = 0, ly = 0, cursorOn = false;
-            wfWrap.addEventListener('mouseenter', () => { cursorOn = true; wfCursor.classList.add('active'); });
-            wfWrap.addEventListener('mouseleave', () => { cursorOn = false; wfCursor.classList.remove('active'); });
-            wfWrap.addEventListener('mousemove', (e) => {
-              cx = e.clientX; cy = e.clientY;
-              wfDot1.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-            }, { passive: true });
-            (function tickCursor() {
-              if (cursorOn) {
-                lx += (cx - lx) * 0.18;
-                ly += (cy - ly) * 0.18;
-                wfDot2.style.transform = `translate3d(${lx}px, ${ly}px, 0) translate(-50%, -50%)`;
+        // Global Context-Aware Cinema Cursor (katiasmet / josesentis / viki-studio / ramayana)
+        if (wfCursor && wfDot1 && wfDot2 && window.matchMedia('(pointer: fine)').matches) {
+          let cx = window.innerWidth * 0.5;
+          let cy = window.innerHeight * 0.5;
+          let lx = cx;
+          let ly = cy;
+          let cursorVisible = false;
+
+          document.addEventListener('mousemove', (e) => {
+            cx = e.clientX;
+            cy = e.clientY;
+            if (!cursorVisible) {
+              cursorVisible = true;
+              wfCursor.classList.add('active');
+            }
+            wfDot1.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+            document.documentElement.style.setProperty('--mx', `${cx}px`);
+            document.documentElement.style.setProperty('--my', `${cy}px`);
+
+            const target = e.target;
+            let label = '';
+            let round = false;
+            if (target.closest('#wfSliderWrap')) { label = 'DRAG'; round = true; }
+            else if (target.closest('.orbit-card')) { label = 'INSPECT'; }
+            else if (target.closest('.cinema-card, .rank-thumb, .rank-play-btn, [data-testi-vid]')) { label = '▶ PLAY'; }
+            else if (target.closest('.client-logo-bare')) { label = 'BRAND'; }
+
+            wfDot2.textContent = label;
+            wfCursor.classList.toggle('has-label', Boolean(label) && !round);
+            wfCursor.classList.toggle('is-round', round);
+          }, { passive: true });
+
+          document.addEventListener('mouseleave', () => {
+            cursorVisible = false;
+            wfCursor.classList.remove('active');
+          });
+
+          (function tickCinemaCursor() {
+            if (cursorVisible) {
+              lx += (cx - lx) * 0.18;
+              ly += (cy - ly) * 0.18;
+              wfDot2.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) translate(-50%, -50%)`;
+            }
+            requestAnimationFrame(tickCinemaCursor);
+          })();
+        }
+
+        // Monospace Glyph-Scramble on Hover (viki-studio)
+        const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$';
+        document.querySelectorAll('[data-scramble="true"]').forEach((el) => {
+          const orig = el.textContent;
+          let timer = null;
+          el.addEventListener('mouseenter', () => {
+            if (timer) clearInterval(timer);
+            let iter = 0;
+            timer = setInterval(() => {
+              el.textContent = orig.split('').map((ch, idx) => {
+                if (ch === ' ') return ' ';
+                if (idx < iter) return orig[idx];
+                return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+              }).join('');
+              iter += 0.55;
+              if (iter >= orig.length) {
+                el.textContent = orig;
+                clearInterval(timer);
               }
-              requestAnimationFrame(tickCursor);
-            })();
+            }, 26);
+          });
+        });
+
+        // Chapter Color-Grading & Director's Orbital HUD (katiasmet + ramayana + josesentis)
+        const CHAPTERS = [
+          { id: 'hero', code: 'CH 00', title: 'PROLOGUE', rgb: '157, 80, 187' },
+          { id: 'work', code: 'CH 01', title: '3D ORBIT', rgb: '139, 92, 246' },
+          { id: 'curvedGallery', code: 'CH 02', title: 'CURVED STRIP', rgb: '236, 72, 153' },
+          { id: 'cinema', code: 'CH 03', title: 'SILENT CINEMA', rgb: '245, 158, 11' },
+          { id: 'ranking', code: 'CH 04', title: 'TOP RATED', rgb: '34, 197, 94' },
+          { id: 'skillset', code: 'CH 05', title: 'SKILLSET', rgb: '99, 102, 241' },
+          { id: 'journey', code: 'CH 06', title: 'JOURNEY', rgb: '168, 85, 247' },
+          { id: 'clients', code: 'CH 07', title: 'CLIENTS', rgb: '192, 132, 252' },
+          { id: 'editorial', code: 'CH 08', title: 'WORKFLOW', rgb: '157, 80, 187' },
+          { id: 'testimonials', code: 'CH 09', title: 'WORDS', rgb: '245, 158, 11' },
+          { id: 'contact', code: 'CH 10', title: 'CONTACT', rgb: '56, 189, 248' }
+        ];
+        const hudChapter = document.getElementById('hudChapter');
+        const hudZDepth = document.getElementById('hudZDepth');
+        const hudClock = document.getElementById('hudClock');
+        const hudDots = document.getElementById('hudDots');
+        let activeGradeRgb = '157, 80, 187';
+
+        if (hudDots) {
+          hudDots.innerHTML = CHAPTERS.map((ch, i) =>
+            `<button type="button" class="hud-dot ${i === 0 ? 'active' : ''}" data-ch-target="${ch.id}" title="${ch.code} · ${ch.title}" aria-label="Jump to ${ch.title}"></button>`
+          ).join('');
+          hudDots.querySelectorAll('.hud-dot').forEach((dot) => {
+            dot.addEventListener('click', () => {
+              const target = document.getElementById(dot.dataset.chTarget);
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
+        }
+
+        function updateIdrClock() {
+          if (!hudClock) return;
+          try {
+            const nowStr = new Intl.DateTimeFormat('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            }).format(new Date());
+            hudClock.textContent = `[IDR] ${nowStr}`;
+          } catch (_) {
+            hudClock.textContent = '[IDR] LIVE';
           }
+        }
+        updateIdrClock();
+        setInterval(updateIdrClock, 15000);
+
+        function updateActiveChapter() {
+          const mid = window.innerHeight * 0.45;
+          let activeIdx = 0;
+          CHAPTERS.forEach((ch, idx) => {
+            const el = document.getElementById(ch.id);
+            if (!el) return;
+            const r = el.getBoundingClientRect();
+            if (r.top <= mid && r.bottom >= mid * 0.5) activeIdx = idx;
+          });
+          const ch = CHAPTERS[activeIdx] || CHAPTERS[0];
+          activeGradeRgb = ch.rgb;
+          document.documentElement.style.setProperty('--grade-rgb', ch.rgb);
+          if (hudChapter) hudChapter.textContent = `${ch.code} · ${ch.title}`;
+          if (hudZDepth) hudZDepth.textContent = `Z: -${String(Math.round(window.scrollY * 0.35)).padStart(4, '0')}px`;
+          if (hudDots) {
+            hudDots.querySelectorAll('.hud-dot').forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+          }
+        }
+        window.addEventListener('scroll', updateActiveChapter, { passive: true });
+        updateActiveChapter();
+
+        // Atmospheric Ember & Film-Dust Canvas (Reacts to Cursor + Chapter Color Grade)
+        const atmoCanvas = document.getElementById('cinemaAtmosphere');
+        if (atmoCanvas && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          const actx = atmoCanvas.getContext('2d');
+          let aw = 0, ah = 0;
+          let amx = 0.5, amy = 0.5;
+          const particles = Array.from({ length: 42 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.9 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 0.00035,
+            vy: -0.0002 - Math.random() * 0.00045,
+            a: 0.18 + Math.random() * 0.42
+          }));
+
+          function resizeAtmo() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            aw = window.innerWidth;
+            ah = window.innerHeight;
+            atmoCanvas.width = Math.floor(aw * dpr);
+            atmoCanvas.height = Math.floor(ah * dpr);
+            actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resizeAtmo();
+          window.addEventListener('resize', resizeAtmo);
+          window.addEventListener('mousemove', (e) => {
+            amx = e.clientX / Math.max(1, aw);
+            amy = e.clientY / Math.max(1, ah);
+          }, { passive: true });
+
+          (function tickAtmo() {
+            if (!document.hidden && actx) {
+              actx.clearRect(0, 0, aw, ah);
+              particles.forEach((p) => {
+                p.x += p.vx + (amx - 0.5) * 0.00025;
+                p.y += p.vy + (amy - 0.5) * 0.00018;
+                if (p.y < -0.02) p.y = 1.02;
+                if (p.x < -0.02) p.x = 1.02;
+                if (p.x > 1.02) p.x = -0.02;
+                actx.fillStyle = `rgba(${activeGradeRgb}, ${p.a})`;
+                actx.beginPath();
+                actx.arc(p.x * aw, p.y * ah, p.r, 0, Math.PI * 2);
+                actx.fill();
+              });
+            }
+            requestAnimationFrame(tickAtmo);
+          })();
         }
 
         // Remove Webflow boot-sweep class once initial load animation completes
