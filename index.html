@@ -438,6 +438,38 @@
       line-height: 0.98;
       color: var(--text-primary);
     }
+    /* @react-bits/ScrollFloat-JS-CSS */
+    .scroll-float {
+      overflow: hidden;
+      padding-block: 0.14em;
+      margin-block: -0.14em;
+    }
+    .scroll-float--open {
+      overflow: visible;
+      overflow-x: clip;
+    }
+    .scroll-float-text {
+      display: inline-block;
+    }
+    .scroll-float-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .scroll-float-char {
+      display: inline-block;
+      will-change: opacity, transform;
+    }
+    .scroll-float-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .section-sub {
       max-width: 560px;
       margin: 10px auto 0;
@@ -6271,6 +6303,213 @@ void main() {
         return { rasterize, wake };
       }
 
+      // Scroll-Scrubbed Character Float Engine (@react-bits/ScrollFloat-JS-CSS)
+      function initScrollFloatAll(selector = 'main > section .section-title', opts = {}) {
+        const headings = Array.from(document.querySelectorAll(selector));
+        if (!headings.length) return [];
+
+        const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+        const smoothstep = (from, to, value) => {
+          const k = clamp01((value - from) / (to - from));
+          return k * k * (3 - 2 * k);
+        };
+        const randomSeed = (index, salt) => {
+          const val = Math.sin((index + 1) * 12.9898 + salt * 78.233) * 43758.5453;
+          return val - Math.floor(val);
+        };
+        const parseOffsetToken = (token, vh) => {
+          const clean = String(token || '').trim();
+          const pctOnly = /^(\d+(?:\.\d+)?)%$/.exec(clean);
+          if (pctOnly) return (parseFloat(pctOnly[1]) / 100) * vh;
+          const m = /^(top|center|bottom)(?:\s*([+-])=?\s*(\d+(?:\.\d+)?)%)?$/i.exec(clean);
+          if (!m) return vh;
+          const base = m[1].toLowerCase() === 'top' ? 0 : m[1].toLowerCase() === 'center' ? vh * 0.5 : vh;
+          if (!m[2]) return base;
+          const delta = (parseFloat(m[3]) / 100) * vh;
+          return m[2] === '+' ? base + delta : base - delta;
+        };
+        const parseElPoint = (token, top, height) => {
+          const t = String(token || '').toLowerCase();
+          if (t === 'top') return top;
+          if (t === 'bottom') return top + height;
+          return top + height * 0.5;
+        };
+        const backInOut = (p, overshoot = 2) => {
+          const s = overshoot * 1.525;
+          const t = clamp01(p) * 2;
+          if (t < 1) return 0.5 * (t * t * ((s + 1) * t - s));
+          const u = t - 2;
+          return 0.5 * (u * u * ((s + 1) * u + s) + 2);
+        };
+        const getLayoutTop = (el) => {
+          let top = 0;
+          let cur = el;
+          while (cur) {
+            top += cur.offsetTop || 0;
+            cur = cur.offsetParent;
+          }
+          return top;
+        };
+        const getDelays = (count, order, stagger) => {
+          const middle = (count - 1) / 2;
+          const ranks = Array.from({ length: count }, (_, index) => {
+            if (order === 'end') return count - 1 - index;
+            if (order === 'center') return Math.abs(index - middle);
+            if (order === 'edges') return middle - Math.abs(index - middle);
+            return index;
+          });
+          if (order === 'random') {
+            const shuffled = ranks.map((_, index) => index).sort((a, b) => randomSeed(a, 9) - randomSeed(b, 9));
+            shuffled.forEach((target, rank) => { ranks[target] = rank; });
+          }
+          const first = Math.min(...ranks);
+          return ranks.map((rank) => (rank - first) * Math.max(0, stagger));
+        };
+
+        const cfg = {
+          effect: opts.effect ?? 'float',
+          splitBy: opts.splitBy ?? 'chars',
+          direction: opts.direction ?? 'up',
+          order: opts.order ?? 'start',
+          fromColor: opts.fromColor ?? 'currentColor',
+          animationDuration: opts.animationDuration ?? 1,
+          stagger: opts.stagger ?? 0.03,
+          distance: opts.distance ?? 120,
+          stretch: opts.stretch ?? 2.3,
+          overshoot: opts.overshoot ?? 2,
+          scrollStart: opts.scrollStart ?? 'center bottom+=50%',
+          scrollEnd: opts.scrollEnd ?? 'bottom bottom-=40%'
+        };
+
+        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const sign = cfg.direction === 'down' ? -1 : 1;
+        const reach = Math.max(0, Number(cfg.distance) || 0) / 120;
+        const squeeze = cfg.stretch > 0 ? Math.pow(cfg.stretch, -0.43) : 1;
+        const shiftColor = cfg.fromColor && cfg.fromColor !== 'currentColor' ? cfg.fromColor : null;
+        const [startElTok = 'center', startViewTok = 'bottom+=50%'] = cfg.scrollStart.trim().split(/\s+/);
+        const cleanEnd = cfg.scrollEnd.replace(/^clamp\((.*)\)$/i, '$1');
+        const [endElTok = 'bottom', endViewTok = 'bottom-=40%'] = cleanEnd.trim().split(/\s+/);
+
+        const instances = headings.map((el) => {
+          if (el.dataset.scrollFloatDone === '1') return null;
+          el.dataset.scrollFloatDone = '1';
+          const rawText = el.textContent.replace(/\s+/g, ' ').trim();
+          if (!rawText) return null;
+
+          el.classList.add('scroll-float');
+          if (cfg.effect !== 'float') el.classList.add('scroll-float--open');
+          el.innerHTML = '';
+
+          const srSpan = document.createElement('span');
+          srSpan.className = 'scroll-float-sr';
+          srSpan.textContent = rawText;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'scroll-float-text';
+          textSpan.setAttribute('aria-hidden', 'true');
+
+          rawText.split(/(\s+)/).forEach((part) => {
+            if (part.trim() === '') {
+              textSpan.appendChild(document.createTextNode(part));
+            } else {
+              const wordEl = document.createElement('span');
+              wordEl.className = 'scroll-float-word';
+              Array.from(part).forEach((ch) => {
+                const charEl = document.createElement('span');
+                charEl.className = 'scroll-float-char';
+                charEl.textContent = ch;
+                if (shiftColor) {
+                  charEl.style.color = `color-mix(in oklab, ${shiftColor} calc(var(--scroll-float-mix, 0) * 100%), currentColor)`;
+                }
+                wordEl.appendChild(charEl);
+              });
+              textSpan.appendChild(wordEl);
+            }
+          });
+
+          el.appendChild(srSpan);
+          el.appendChild(textSpan);
+
+          const targets = Array.from(el.querySelectorAll(cfg.splitBy === 'words' ? '.scroll-float-word' : '.scroll-float-char'));
+          const delays = getDelays(targets.length, cfg.order, cfg.stagger);
+          const maxDelay = delays.length ? Math.max(...delays) : 0;
+          const totalDur = Math.max(0.01, cfg.animationDuration + maxDelay);
+          const origin = sign > 0 ? '50% 0%' : '50% 100%';
+          targets.forEach((t) => { t.style.transformOrigin = origin; });
+
+          return { el, targets, delays, totalDur, lastP: -1 };
+        }).filter(Boolean);
+
+        const updateAll = () => {
+          if (reduced) {
+            instances.forEach((inst) => {
+              inst.targets.forEach((t) => {
+                t.style.opacity = '1';
+                t.style.transform = 'none';
+              });
+            });
+            return;
+          }
+          const y = window.scrollY;
+          const vh = Math.max(1, window.innerHeight);
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+          const startViewY = parseOffsetToken(startViewTok, vh);
+          const endViewY = parseOffsetToken(endViewTok, vh);
+
+          instances.forEach((inst) => {
+            const top = getLayoutTop(inst.el);
+            const h = inst.el.offsetHeight || 40;
+            const startScroll = parseElPoint(startElTok, top, h) - startViewY;
+            const rawEnd = parseElPoint(endElTok, top, h) - endViewY;
+            const endScroll = Math.max(startScroll + 1, Math.min(maxScroll, rawEnd));
+            const rawP = clamp01((y - startScroll) / (endScroll - startScroll));
+            if (Math.abs(rawP - inst.lastP) < 0.001) return;
+            inst.lastP = rawP;
+
+            if (rawP >= 0.999) {
+              inst.targets.forEach((t) => {
+                t.style.opacity = '1';
+                t.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+                if (shiftColor) t.style.setProperty('--scroll-float-mix', '0');
+              });
+              return;
+            }
+
+            const time = rawP * inst.totalDur;
+            inst.targets.forEach((t, i) => {
+              const localP = clamp01((time - (inst.delays[i] || 0)) / cfg.animationDuration);
+              const e = backInOut(localP, cfg.overshoot);
+              const yPct = (1 - e) * 120 * reach * sign;
+              const scY = cfg.stretch + (1 - cfg.stretch) * e;
+              const scX = squeeze + (1 - squeeze) * e;
+              const op = rawP <= 0 ? 0 : clamp01(e);
+              t.style.opacity = op.toFixed(3);
+              t.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) scale(${scX.toFixed(3)}, ${scY.toFixed(3)})`;
+              if (shiftColor) {
+                t.style.setProperty('--scroll-float-mix', String(1 - smoothstep(0.5, 1, clamp01(e))));
+              }
+            });
+          });
+        };
+
+        let sfRaf = 0;
+        const scheduleUpdate = () => {
+          if (sfRaf) return;
+          sfRaf = requestAnimationFrame(() => {
+            sfRaf = 0;
+            updateAll();
+          });
+        };
+
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', () => {
+          instances.forEach((inst) => { inst.lastP = -1; });
+          scheduleUpdate();
+        });
+        updateAll();
+        return instances;
+      }
+
       function applyTheme(name, persist) {
         if (!THEMES.includes(name)) name = 'neon-city';
         activeTheme = name;
@@ -7199,6 +7438,22 @@ void main() {
         renderSkillset();
         renderJourneySection();
         renderClientsClean();
+        try {
+          initScrollFloatAll('main > section .section-title', {
+            effect: 'float',
+            splitBy: 'chars',
+            direction: 'up',
+            order: 'start',
+            fromColor: 'currentColor',
+            animationDuration: 1,
+            stagger: 0.03,
+            distance: 120,
+            stretch: 2.3,
+            overshoot: 2,
+            scrollStart: 'center bottom+=50%',
+            scrollEnd: 'bottom bottom-=40%'
+          });
+        } catch (_) {}
 
         // 1.2s Hero Portrait Pan-In + Color Reveal
         if (portrait) requestAnimationFrame(() => portrait.classList.add('revealed'));
