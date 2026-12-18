@@ -2817,6 +2817,145 @@
       .reel-trigger-container { bottom: 16px; right: 16px; }
       .contact-shell { padding: 22px; }
       .cinema-card { flex: 0 0 290px; }
+      .vz-circular-carousel-wrap { height: 420px; }
+    }
+
+    /* @react-bits/CircularCarousel-JS-CSS */
+    .vz-circular-carousel-wrap {
+      width: 100%;
+      height: 560px;
+      position: relative;
+      z-index: 12;
+    }
+    .circular-carousel {
+      --cc-fade: #000000;
+      --cc-radius: 12px;
+      --cc-inner: 0.4;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      outline: none;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .circular-carousel[data-axis='x'] { touch-action: pan-x; }
+    .circular-carousel[data-draggable] { cursor: grab; }
+    .circular-carousel[data-dragging] { cursor: grabbing; }
+    .circular-carousel:focus-visible {
+      box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55);
+    }
+    .circular-carousel__view { position: absolute; inset: 0; }
+    .circular-carousel[data-shape='wheel'] .circular-carousel__view {
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000000 18%, #000000 82%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000000 18%, #000000 82%, transparent);
+    }
+    .circular-carousel[data-shape='panorama'] .circular-carousel__view {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000000 12%, #000000 88%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000000 12%, #000000 88%, transparent);
+    }
+    .circular-carousel__stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .circular-carousel[data-ready] .circular-carousel__stage { opacity: 1; }
+    .circular-carousel__camera,
+    .circular-carousel__ring,
+    .circular-carousel__card {
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    .circular-carousel__camera { position: relative; }
+    .circular-carousel__ring,
+    .circular-carousel__card {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .circular-carousel__tile {
+      position: absolute;
+      outline: 1px solid transparent;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .circular-carousel__frame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .circular-carousel__photo {
+      position: absolute;
+      display: block;
+      max-width: none;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .circular-carousel__shade,
+    .circular-carousel__inner {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .circular-carousel__shade {
+      background: var(--cc-fade);
+      opacity: var(--cc-depth, 0);
+    }
+    .circular-carousel__inner {
+      background: #000000;
+      opacity: var(--cc-inner);
+    }
+    .circular-carousel__caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      color: inherit;
+      text-align: center;
+      pointer-events: none;
+    }
+    .circular-carousel__title {
+      display: flex;
+      max-width: 100%;
+      flex-direction: column;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .circular-carousel__subtitle { font-weight: 400; opacity: 0.6; }
+    .circular-carousel__count {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      opacity: 0.5;
+    }
+    .circular-carousel__live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -3242,6 +3381,18 @@
 
         <div class="clients-logo-grid" id="clientsLogoGrid"></div>
       </div>
+    </section>
+
+    <!-- ================= 8B. 3D CYLINDRICAL SHOWROOM (#circularShowcase) ================= -->
+    <section id="circularShowcase" class="section-pad">
+      <div class="container">
+        <div class="section-head-center" style="margin-bottom:26px;">
+          <span class="section-eyebrow">06B / 3D CYLINDRICAL SHOWROOM</span>
+          <h2 class="section-title">CURATED ARTWORK RING</h2>
+          <p class="section-sub">Drag horizontally, flick with momentum, or click any curved tile to spin it front-and-center and inspect in high resolution.</p>
+        </div>
+      </div>
+      <div class="vz-circular-carousel-wrap" id="vzCircularCarousel" aria-label="3D Cylindrical Artwork Carousel"></div>
     </section>
 
     <!-- ================= 9. EDITORIAL WORKFLOW 3D PARALLAX (#editorial) ================= -->
@@ -6510,6 +6661,601 @@ void main() {
         return instances;
       }
 
+      // 3D Cylindrical Carousel Engine (@react-bits/CircularCarousel-JS-CSS)
+      let circularCarouselCtrl = null;
+      function initCircularCarousel(container, opts = {}) {
+        if (!container) return null;
+        const PRESETS = {
+          cylinder: { axis: 'y', tilt: -5, perspective: 2500, curve: 1, spread: 1, inward: false, billboard: false, backfaces: true, window: 0 },
+          orbit: { axis: 'y', tilt: -16, perspective: 1500, curve: 0, spread: 1.45, inward: false, billboard: true, backfaces: false, window: 0 },
+          wheel: { axis: 'x', tilt: 0, perspective: 1800, curve: 0, spread: 1, inward: false, billboard: false, backfaces: true, window: 1.7 },
+          panorama: { axis: 'y', tilt: 0, perspective: 0, curve: 1, spread: 1, inward: true, billboard: false, backfaces: false, window: 0 }
+        };
+        const INTRO_LENGTH = { assemble: 1500, rise: 1400, spin: 1800, none: 0 };
+        const TILES = 8;
+        const OVERLAP = 2.5;
+        const DRAG_THRESHOLD = 5;
+        const SPRING = 118;
+        const SETTLE_SPEED = 9;
+        const CAPTION_SPACE = 76;
+        const TO_RAD = Math.PI / 180;
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const wrapDeg = (degrees) => ((((degrees + 180) % 360) + 360) % 360) - 180;
+        const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+        const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
+        const rotX = (p, deg) => {
+          const r = deg * TO_RAD, c = Math.cos(r), s = Math.sin(r);
+          return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+        };
+        const rotY = (p, deg) => {
+          const r = deg * TO_RAD, c = Math.cos(r), s = Math.sin(r);
+          return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+        };
+
+        const list = opts.items && opts.items.length ? opts.items : [];
+        if (!list.length) return null;
+        const count = list.length;
+        const shape = PRESETS[opts.preset] ? opts.preset : 'cylinder';
+        const layout = PRESETS[shape];
+        const axis = layout.axis;
+        const tiltValue = opts.tilt ?? layout.tilt;
+        const curveValue = layout.billboard ? 0 : clamp(opts.curve ?? layout.curve, 0, 1);
+        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        const cardW = Math.max(40, opts.cardWidth ?? 220);
+        const cardH = cardW / clamp(opts.aspectRatio ?? 1, 0.2, 5);
+        const along = axis === 'x' ? cardH : cardW;
+        const step = 360 / count;
+        const gap = opts.gap ?? 25;
+
+        const radius = (() => {
+          const n = Math.max(count, 3);
+          const pitch = (along + gap) * layout.spread;
+          const chord = pitch / (2 * Math.sin(Math.PI / n));
+          const arc = (n * pitch) / (2 * Math.PI);
+          return Math.max(chord + (arc - chord) * curveValue, along * 0.6);
+        })();
+
+        const tiles = (() => {
+          const total = curveValue > 0.001 ? TILES : 1;
+          const length = along / total;
+          const bend = curveValue > 0.001 ? radius / curveValue : 0;
+          return Array.from({ length: total }, (_, index) => {
+            const start = index * length - (index > 0 ? OVERLAP / 2 : 0);
+            const end = (index + 1) * length + (index < total - 1 ? OVERLAP / 2 : 0);
+            const center = (start + end) / 2 - along / 2;
+            const alpha = bend ? center / bend : 0;
+            const shift = bend ? bend * Math.sin(alpha) : center;
+            const sink = bend ? bend * (1 - Math.cos(alpha)) : 0;
+            const depth = layout.inward ? sink : -sink;
+            const turn = ((layout.inward ? -alpha : alpha) * 180) / Math.PI;
+            const move = axis === 'x'
+              ? `translate3d(0px, ${shift}px, ${depth}px) rotateX(${-turn}deg)`
+              : `translate3d(${shift}px, 0px, ${depth}px) rotateY(${turn}deg)`;
+            return { index, total, start, end, size: end - start, move };
+          });
+        })();
+
+        const dragSign = layout.inward ? -1 : 1;
+        const s = {
+          count,
+          step,
+          radius,
+          layout,
+          axis,
+          tilt: tiltValue,
+          perspective: layout.inward ? radius : (opts.perspective ?? layout.perspective),
+          cardW,
+          cardH,
+          intro: reduced ? 'none' : ((opts.intro in INTRO_LENGTH) ? opts.intro : 'rise'),
+          autoplay: reduced ? 'off' : (opts.autoplay ?? 'drift'),
+          speed: opts.speed ?? 14,
+          interval: Math.max(0.5, opts.interval ?? 3),
+          draggable: opts.draggable !== undefined ? Boolean(opts.draggable) : true,
+          momentum: clamp(opts.momentum ?? 0.6, 0, 1),
+          snap: opts.snap !== undefined ? Boolean(opts.snap) : true,
+          pauseOnHover: opts.pauseOnHover !== undefined ? Boolean(opts.pauseOnHover) : true,
+          focusOnClick: opts.focusOnClick !== undefined ? Boolean(opts.focusOnClick) : true,
+          parallax: reduced ? 0 : clamp(opts.parallax ?? 0.3, 0, 1),
+          stretch: reduced ? 0 : clamp(opts.stretch ?? 0.5, 0, 1),
+          depthFade: clamp(opts.depthFade ?? 0.55, 0, 1),
+          captions: Boolean(opts.captions),
+          fadeColor: opts.fadeColor ?? '#000000',
+          innerShade: opts.innerShade ?? 0.6,
+          cornerRadius: opts.cornerRadius ?? 12
+        };
+
+        const root = document.createElement('div');
+        root.className = 'circular-carousel';
+        root.style.setProperty('--cc-fade', s.fadeColor);
+        root.style.setProperty('--cc-radius', `${Math.max(0, s.cornerRadius)}px`);
+        root.style.setProperty('--cc-inner', (1 - clamp(s.innerShade, 0, 1)).toFixed(3));
+        root.setAttribute('role', 'region');
+        root.setAttribute('aria-roledescription', 'carousel');
+        root.setAttribute('aria-label', 'Curated 3D Artwork Cylinder');
+        root.setAttribute('tabindex', '0');
+        root.setAttribute('data-axis', axis);
+        root.setAttribute('data-shape', shape);
+        if (s.draggable) root.setAttribute('data-draggable', '');
+
+        const view = document.createElement('div');
+        view.className = 'circular-carousel__view';
+        const stage = document.createElement('div');
+        stage.className = 'circular-carousel__stage';
+        const camera = document.createElement('div');
+        camera.className = 'circular-carousel__camera';
+        const ring = document.createElement('div');
+        ring.className = 'circular-carousel__ring';
+
+        const cardEls = list.map((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'circular-carousel__card';
+          card.setAttribute('data-cc-index', String(index));
+          card.setAttribute('role', 'group');
+          card.setAttribute('aria-roledescription', 'slide');
+          card.setAttribute('aria-label', `${item.title || item.alt || `Artwork ${index + 1}`}, ${index + 1} of ${count}`);
+
+          const appendFace = (back) => {
+            tiles.forEach((tile) => {
+              const strip = back ? tile.total - 1 - tile.index : tile.index;
+              const first = strip === 0;
+              const last = strip === tile.total - 1;
+              const rVar = 'var(--cc-radius)';
+              const frameRadius = axis === 'x'
+                ? `${first ? rVar : 0} ${first ? rVar : 0} ${last ? rVar : 0} ${last ? rVar : 0}`
+                : `${first ? rVar : 0} ${last ? rVar : 0} ${last ? rVar : 0} ${first ? rVar : 0}`;
+              const offset = back ? along - tile.end : tile.start;
+              const size = tile.size;
+              const tileEl = document.createElement('div');
+              tileEl.className = 'circular-carousel__tile';
+              tileEl.setAttribute('aria-hidden', 'true');
+              if (axis === 'x') {
+                tileEl.style.left = `${-cardW / 2}px`;
+                tileEl.style.top = `${-size / 2}px`;
+                tileEl.style.width = `${cardW}px`;
+                tileEl.style.height = `${size}px`;
+              } else {
+                tileEl.style.left = `${-size / 2}px`;
+                tileEl.style.top = `${-cardH / 2}px`;
+                tileEl.style.width = `${size}px`;
+                tileEl.style.height = `${cardH}px`;
+              }
+              tileEl.style.transform = tile.move + (back ? (axis === 'x' ? ' rotateX(180deg)' : ' rotateY(180deg)') : '');
+
+              const frameEl = document.createElement('div');
+              frameEl.className = 'circular-carousel__frame';
+              frameEl.style.height = `${axis === 'x' ? size : cardH}px`;
+              frameEl.style.borderRadius = frameRadius;
+
+              const imgEl = document.createElement('img');
+              imgEl.className = 'circular-carousel__photo';
+              imgEl.src = item.src;
+              imgEl.alt = '';
+              imgEl.draggable = false;
+              imgEl.decoding = 'async';
+              imgEl.style.width = `${cardW}px`;
+              imgEl.style.height = `${cardH}px`;
+              if (axis === 'x') {
+                imgEl.style.left = '0px';
+                imgEl.style.top = `${-offset}px`;
+              } else {
+                imgEl.style.left = `${-offset}px`;
+                imgEl.style.top = '0px';
+              }
+              frameEl.appendChild(imgEl);
+
+              if (back) {
+                const innerEl = document.createElement('div');
+                innerEl.className = 'circular-carousel__inner';
+                frameEl.appendChild(innerEl);
+              }
+              const shadeEl = document.createElement('div');
+              shadeEl.className = 'circular-carousel__shade';
+              frameEl.appendChild(shadeEl);
+
+              tileEl.appendChild(frameEl);
+              card.appendChild(tileEl);
+            });
+          };
+          appendFace(false);
+          if (layout.backfaces) appendFace(true);
+          ring.appendChild(card);
+          return card;
+        });
+
+        camera.appendChild(ring);
+        stage.appendChild(camera);
+        view.appendChild(stage);
+        root.appendChild(view);
+
+        const liveEl = document.createElement('div');
+        liveEl.className = 'circular-carousel__live';
+        liveEl.setAttribute('aria-live', 'polite');
+        liveEl.setAttribute('aria-atomic', 'true');
+        root.appendChild(liveEl);
+
+        container.innerHTML = '';
+        container.appendChild(root);
+
+        const directionSign = ((opts.direction === 'right') ? 1 : -1) * dragSign;
+        const state = {
+          angle: 0, velocity: 0, target: null, dir: directionSign,
+          press: null, drag: false, hover: false, pointer: { inside: false, x: 0, y: 0 },
+          yaw: 0, pitch: 0, intro: null, introDone: false, holdUntil: 0, stepAt: 0,
+          suppressClick: false, wheelTimer: 0, fit: 1, shift: 0, drop: 0, last: 0,
+          ready: false, active: 0, hasEnteredView: false
+        };
+
+        let raf = 0;
+        let visible = false;
+        const nearest = (angle) => Math.round(angle / s.step) * s.step;
+
+        const measure = () => {
+          const rect = root.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const room = s.captions ? CAPTION_SPACE : 0;
+          const width = rect.width * 0.94;
+          const height = (rect.height - room) * 0.92;
+          const P = s.perspective;
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          if (s.layout.inward) {
+            minX = -width / 2; maxX = width / 2; minY = -s.cardH / 2; maxY = s.cardH / 2;
+          } else {
+            const corners = [[-s.cardW / 2, -s.cardH / 2], [s.cardW / 2, -s.cardH / 2], [-s.cardW / 2, s.cardH / 2], [s.cardW / 2, s.cardH / 2]];
+            const limit = s.layout.window ? s.layout.window * s.step : 180;
+            for (let a = -limit; a <= limit; a += limit / 24) {
+              for (const [cx, cy] of corners) {
+                let p;
+                if (s.axis === 'x') p = rotY(rotX([cx, cy, s.radius], -a), s.tilt);
+                else if (s.layout.billboard) { const c = rotY([0, 0, s.radius], a); p = rotX([c[0] + cx, cy, c[2]], s.tilt); }
+                else p = rotX(rotY([cx, cy, s.radius], a), s.tilt);
+                p = [p[0], p[1], p[2] - s.radius];
+                if (p[2] >= P * 0.95) continue;
+                const k = P / (P - p[2]);
+                minX = Math.min(minX, p[0] * k); maxX = Math.max(maxX, p[0] * k);
+                minY = Math.min(minY, p[1] * k); maxY = Math.max(maxY, p[1] * k);
+              }
+            }
+          }
+          const spanX = Math.max(maxX - minX, 1);
+          const spanY = Math.max(maxY - minY, 1);
+          const fit = Math.min(1, width / spanX, height / spanY);
+          state.fit = fit;
+          state.shift = -((minY + maxY) / 2) * fit - room / 2;
+          state.drop = s.axis === 'x' ? (rect.width / fit) * 0.55 + s.cardW : (rect.height / fit) * 0.55 + s.cardH;
+          stage.style.perspective = `${P}px`;
+          stage.style.transform = `translate3d(0, ${state.shift}px, 0) scale(${fit})`;
+        };
+
+        const introCard = (elapsed, landing) => {
+          if (!state.intro) return { radius: 1, lift: 0 };
+          const type = state.intro.type;
+          const reach = Math.abs(wrapDeg(landing + state.angle));
+          if (type === 'assemble') {
+            const p = easeOut(clamp((elapsed - (reach / 180) * 420) / 1080, 0, 1));
+            return { radius: 1 + 0.6 * (1 - p), lift: 0 };
+          }
+          if (type === 'rise') {
+            const p = easeOutQuint(clamp((elapsed - (reach / 180) * 480) / 900, 0, 1));
+            return { radius: 1, lift: (1 - p) * state.drop };
+          }
+          if (type === 'spin') {
+            const p = easeOut(clamp(elapsed / INTRO_LENGTH.spin, 0, 1));
+            return { radius: 1 + 0.28 * (1 - p), lift: 0 };
+          }
+          return { radius: 1, lift: 0 };
+        };
+
+        const advance = (dt, now) => {
+          if (!state.introDone && state.ready && state.hasEnteredView) {
+            if (!state.intro) {
+              if (s.intro === 'none') state.introDone = true;
+              else state.intro = { type: s.intro, start: now };
+            }
+            if (state.intro && now - state.intro.start >= INTRO_LENGTH[state.intro.type]) {
+              state.intro = null;
+              state.introDone = true;
+            }
+          }
+          const paused = (s.pauseOnHover && state.hover) || state.drag || now < state.holdUntil;
+          const cruise = s.autoplay === 'drift' && !paused && !state.intro ? s.speed * state.dir : 0;
+          let busy = Boolean(state.intro) || state.drag;
+
+          if (state.drag || state.intro) {
+            state.velocity = state.drag ? state.velocity : 0;
+          } else if (state.target !== null) {
+            let remaining = dt;
+            const damping = 2 * Math.sqrt(SPRING);
+            while (remaining > 0) {
+              const h = Math.min(remaining, 1 / 240);
+              const accel = SPRING * (state.target - state.angle) - damping * state.velocity;
+              state.velocity += accel * h;
+              state.angle += state.velocity * h;
+              remaining -= h;
+            }
+            if (Math.abs(state.target - state.angle) < 0.004 && Math.abs(state.velocity) < 0.03) {
+              state.angle = state.target;
+              state.velocity = 0;
+              state.target = null;
+            }
+            busy = true;
+          } else {
+            const tau = 0.18 + s.momentum * 1.5;
+            state.velocity += (cruise - state.velocity) * (1 - Math.exp(-dt / tau));
+            state.angle += state.velocity * dt;
+            if (cruise === 0 && s.snap && Math.abs(state.velocity) < SETTLE_SPEED) {
+              state.target = nearest(state.angle);
+            }
+            busy = busy || cruise !== 0 || Math.abs(state.velocity) > 0.01 || state.target !== null;
+          }
+
+          if (s.autoplay === 'step' && !paused && !state.intro && state.introDone) {
+            if (!state.stepAt) state.stepAt = now + s.interval * 1000;
+            if (now >= state.stepAt) {
+              state.target = (state.target ?? nearest(state.angle)) + s.step * state.dir;
+              state.stepAt = now + s.interval * 1000;
+            }
+            busy = true;
+          } else {
+            state.stepAt = 0;
+          }
+          if (now < state.holdUntil) busy = true;
+
+          const ease = 1 - Math.exp(-dt / 0.35);
+          const aimYaw = state.pointer.inside ? state.pointer.x * s.parallax * 9 : 0;
+          const aimPitch = state.pointer.inside ? -state.pointer.y * s.parallax * 6 : 0;
+          state.yaw += (aimYaw - state.yaw) * ease;
+          state.pitch += (aimPitch - state.pitch) * ease;
+          if (Math.abs(aimYaw - state.yaw) > 0.01 || Math.abs(aimPitch - state.pitch) > 0.01) busy = true;
+          return busy;
+        };
+
+        const render = (now) => {
+          const elapsed = state.intro ? now - state.intro.start : 0;
+          const swell = 1 + s.stretch * 0.12 * Math.min(1, Math.abs(state.velocity) / 420);
+          let spinOffset = 0;
+          if (state.intro?.type === 'spin') {
+            spinOffset = -300 * state.dir * (1 - easeOut(clamp(elapsed / INTRO_LENGTH.spin, 0, 1)));
+          } else if (state.intro?.type === 'assemble') {
+            spinOffset = -32 * state.dir * (1 - easeOut(clamp(elapsed / INTRO_LENGTH.assemble, 0, 1)));
+          }
+          const angle = state.angle + spinOffset;
+          const R = s.radius * swell;
+
+          if (s.axis === 'x') {
+            camera.style.transform = `translate3d(0, 0, ${-R}px) rotateY(${s.tilt + state.yaw}deg) rotateX(${state.pitch}deg)`;
+            ring.style.transform = `rotateX(${-angle}deg)`;
+          } else if (s.layout.inward) {
+            camera.style.transform = `translate3d(0, 0, ${s.perspective - 1}px) rotateX(${s.tilt + state.pitch}deg) rotateY(${state.yaw}deg)`;
+            ring.style.transform = `rotateY(${angle}deg)`;
+          } else {
+            camera.style.transform = `translate3d(0, 0, ${-R}px) rotateX(${s.tilt + state.pitch}deg) rotateY(${state.yaw}deg)`;
+            ring.style.transform = `rotateY(${angle}deg)`;
+          }
+
+          for (let index = 0; index < s.count; index++) {
+            const card = cardEls[index];
+            if (!card) continue;
+            const base = index * s.step;
+            const mod = introCard(elapsed, base);
+            const r = R * mod.radius;
+            let tf;
+            if (s.axis === 'x') tf = `rotateX(${-base}deg) translateZ(${r}px)`;
+            else if (s.layout.inward) tf = `rotateY(${base}deg) translateZ(${-r}px)`;
+            else {
+              tf = `rotateY(${base}deg) translateZ(${r}px)`;
+              if (s.layout.billboard) tf += ` rotateY(${-(base + angle)}deg)`;
+            }
+            if (mod.lift) tf += s.axis === 'x' ? ` translateX(${mod.lift}px)` : ` translateY(${mod.lift}px)`;
+            card.style.transform = tf;
+
+            const world = wrapDeg(base + angle);
+            const facing = Math.cos(world * TO_RAD);
+            if (s.layout.inward) card.style.visibility = Math.abs(world) > 86 ? 'hidden' : '';
+            const fade = s.depthFade * Math.pow((1 - facing) / 2, 1.25);
+            card.style.setProperty('--cc-depth', fade.toFixed(3));
+          }
+
+          const index = ((Math.round(-state.angle / s.step) % s.count) + s.count) % s.count || 0;
+          if (index !== state.active) {
+            state.active = index;
+            const cur = list[index] || list[0];
+            liveEl.textContent = `${cur?.title || cur?.alt || `Artwork ${index + 1}`}, ${index + 1} of ${count}`;
+          }
+        };
+
+        const frame = (now) => {
+          raf = 0;
+          const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 1 / 60;
+          state.last = now;
+          const busy = advance(dt, now);
+          render(now);
+          if (busy && visible && !document.hidden) raf = requestAnimationFrame(frame);
+          else state.last = 0;
+        };
+
+        const wake = () => {
+          if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+        };
+
+        const focusIndex = (index) => {
+          let target = -index * s.step;
+          target += 360 * Math.round((state.angle - target) / 360);
+          state.target = target;
+          state.holdUntil = performance.now() + 2800;
+          wake();
+        };
+
+        const stepBy = (delta) => {
+          const base = state.target ?? Math.round(state.angle / s.step) * s.step;
+          state.target = base - delta * s.step * (s.layout.inward ? -1 : 1);
+          state.holdUntil = performance.now() + 2800;
+          wake();
+        };
+
+        root.addEventListener('pointerdown', (e) => {
+          state.suppressClick = false;
+          if (!s.draggable || e.button !== 0) return;
+          state.press = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: state.angle, moved: false, origin: 0, samples: [{ time: performance.now(), angle: state.angle }] };
+        });
+
+        root.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'mouse') {
+            state.pointer.inside = true;
+            const rect = root.getBoundingClientRect();
+            state.pointer.x = clamp(((e.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+            state.pointer.y = clamp(((e.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+          }
+          const press = state.press;
+          if (!press || press.id !== e.pointerId) { wake(); return; }
+          const delta = s.axis === 'x' ? e.clientY - press.y : e.clientX - press.x;
+          const cross = s.axis === 'x' ? e.clientX - press.x : e.clientY - press.y;
+          if (!press.moved) {
+            if (Math.abs(delta) < DRAG_THRESHOLD) return;
+            if (Math.abs(cross) > Math.abs(delta) * 1.2 && e.pointerType !== 'mouse') { state.press = null; return; }
+            press.moved = true;
+            press.origin = delta;
+            state.drag = true;
+            state.target = null;
+            state.velocity = 0;
+            root.setAttribute('data-dragging', '');
+            try { root.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          const perPixel = 180 / (Math.PI * s.radius * state.fit);
+          state.angle = press.angle + (delta - press.origin) * perPixel * dragSign;
+          const now = performance.now();
+          press.samples.push({ time: now, angle: state.angle });
+          while (press.samples.length > 2 && now - press.samples[0].time > 110) press.samples.shift();
+          wake();
+        });
+
+        const releasePtr = (e) => {
+          const press = state.press;
+          if (!press || press.id !== e.pointerId) return;
+          state.press = null;
+          if (!press.moved) return;
+          state.drag = false;
+          root.removeAttribute('data-dragging');
+          state.suppressClick = true;
+          const first = press.samples[0];
+          const last = press.samples[press.samples.length - 1];
+          const span = (last.time - first.time) / 1000;
+          const velocity = span > 0.008 ? clamp((last.angle - first.angle) / span, -1400, 1400) : 0;
+          state.velocity = velocity;
+          if (Math.abs(velocity) > 60) state.dir = Math.sign(velocity);
+          const coasting = s.autoplay === 'drift' && !(s.pauseOnHover && state.hover && e.pointerType === 'mouse');
+          if (s.snap && !coasting) {
+            const tau = 0.18 + s.momentum * 1.5;
+            state.target = Math.round((state.angle + velocity * tau * 0.55) / s.step) * s.step;
+          }
+          wake();
+        };
+        root.addEventListener('pointerup', releasePtr);
+        root.addEventListener('pointercancel', releasePtr);
+
+        root.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          state.hover = true;
+          wake();
+        });
+        root.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'mouse') { state.hover = false; state.pointer.inside = false; }
+          wake();
+        });
+
+        root.addEventListener('click', (e) => {
+          if (state.suppressClick) { state.suppressClick = false; return; }
+          const card = e.target.closest?.('[data-cc-index]');
+          if (!card) return;
+          const index = Number(card.getAttribute('data-cc-index'));
+          if (index !== state.active && s.focusOnClick) {
+            focusIndex(index);
+          } else {
+            if (s.focusOnClick) focusIndex(index);
+            if (opts.onItemClick) opts.onItemClick(list[index], index);
+          }
+        });
+
+        root.addEventListener('keydown', (e) => {
+          const forward = axis === 'x' ? 'ArrowDown' : 'ArrowRight';
+          const backward = axis === 'x' ? 'ArrowUp' : 'ArrowLeft';
+          if (e.key === forward) stepBy(1);
+          else if (e.key === backward) stepBy(-1);
+          else if (e.key === 'Home') focusIndex(0);
+          else if (e.key === 'End') focusIndex(count - 1);
+          else if ((e.key === 'Enter' || e.key === ' ') && opts.onItemClick) opts.onItemClick(list[state.active], state.active);
+          else return;
+          e.preventDefault();
+        });
+
+        root.addEventListener('wheel', (e) => {
+          if (!s.draggable) return;
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+          if (!delta) return;
+          e.preventDefault();
+          const perPixel = 180 / (Math.PI * s.radius * state.fit);
+          state.target = null;
+          state.angle -= delta * perPixel * dragSign;
+          state.velocity = -delta * perPixel * dragSign * 30;
+          state.holdUntil = performance.now() + 1600;
+          clearTimeout(state.wheelTimer);
+          state.wheelTimer = setTimeout(() => {
+            if (s.snap) state.target = nearest(state.angle + state.velocity * 0.12);
+            wake();
+          }, 140);
+          wake();
+        }, { passive: false });
+
+        new ResizeObserver(() => { measure(); wake(); }).observe(root);
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) {
+            state.hasEnteredView = true;
+            wake();
+          } else {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            state.last = 0;
+          }
+        }, { threshold: 0.05 }).observe(root);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) { cancelAnimationFrame(raf); raf = 0; state.last = 0; }
+          else wake();
+        });
+
+        // Preload card artwork cleanly then reveal & run rise intro
+        const loadSrc = (src) => new Promise((res) => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.onload = () => (im.decode ? im.decode().then(res, res) : res());
+          im.onerror = res;
+          im.src = src;
+        });
+        Promise.race([
+          Promise.all(list.slice(0, 16).map((x) => loadSrc(x.src))),
+          new Promise((res) => setTimeout(res, 2400))
+        ]).then(() => {
+          state.ready = true;
+          root.setAttribute('data-ready', '');
+          measure();
+          render(performance.now());
+          wake();
+        });
+
+        measure();
+        render(performance.now());
+
+        return {
+          setFadeColor(hex) {
+            root.style.setProperty('--cc-fade', hex);
+          },
+          wake,
+          focusIndex
+        };
+      }
+
       function applyTheme(name, persist) {
         if (!THEMES.includes(name)) name = 'neon-city';
         activeTheme = name;
@@ -6539,6 +7285,9 @@ void main() {
         }
         if (warpTextCtrl) {
           warpTextCtrl.rasterize();
+        }
+        if (circularCarouselCtrl) {
+          circularCarouselCtrl.setFadeColor(name === 'silver-screen' ? '#e8edf6' : '#000000');
         }
       }
 
@@ -7439,6 +8188,48 @@ void main() {
         renderJourneySection();
         renderClientsClean();
         try {
+          const CYLINDER_ITEMS = [
+            { id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv', src: 'assets/artwork/samxink-tattoos.webp', localSrc: 'assets/artwork/samxink-tattoos.webp', alt: 'SamXInk Tattoos Editorial Poster', title: 'SamXInk Tattoos', subtitle: 'SamXInk Studio', trivia: 'SamXInk • Where Skin Becomes Canvas' },
+            { id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K', src: 'assets/artwork/samsung-galaxy-z-fold-7.webp', localSrc: 'assets/artwork/samsung-galaxy-z-fold-7.webp', alt: 'Samsung Galaxy Z Fold7 Key Art', title: 'Galaxy Z Fold7', subtitle: 'Samsung Experience', trivia: 'Samsung Experience Store • Retail Campaign' },
+            { id: '1PG_aEpOO_BDL4TtcflEEMqncTGsYLWpB', src: 'assets/artwork/retro-carnival-season-11.webp', localSrc: 'assets/artwork/retro-carnival-season-11.webp', alt: 'Retro Carnival Season 11 Poster', title: 'Retro Carnival S11', subtitle: 'Retro Events', trivia: 'Retro Events • +430% Weekly Reach' },
+            { id: '1MDEfsfL2OU7FGokyhOyFkx4NqqWvIp54', src: 'assets/artwork/murphism-video-editing-promo.webp', localSrc: 'assets/artwork/murphism-video-editing-promo.webp', alt: 'Murphism Video Editing Promo', title: 'Learn Video Editing', subtitle: 'Murphism', trivia: 'Murphism • Indore Course Promotion' },
+            { id: '1Je7RLYKiQnm9hqRRONzgCBtk-p9A2UT1', src: 'assets/artwork/sahab-ji-champaran-offer.webp', localSrc: 'assets/artwork/sahab-ji-champaran-offer.webp', alt: 'Sahab Ji Champaran Offer', title: 'Sahab Ji Champaran', subtitle: 'Hospitality', trivia: 'Sahab Ji • Conversion Key Visual' },
+            { id: '1HL7nDlQ_kbGEoD5PpU__3kRLl1XgkVEq', src: 'assets/artwork/t-serv-scorpio-before-after.webp', localSrc: 'assets/artwork/t-serv-scorpio-before-after.webp', alt: 'T-Serv Scorpio Before and After', title: 'T-Serv Scorpio', subtitle: 'City Motor Works', trivia: 'Automotive Restoration Visual' },
+            { id: '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM', src: 'assets/artwork/samxink-canvas-campaign.webp', localSrc: 'assets/artwork/samxink-canvas-campaign.webp', alt: 'SamXInk Canvas Campaign', title: 'SamXInk Canvas', subtitle: 'SamXInk', trivia: 'Layered Editorial Composition' },
+            { id: '1XGXQ21g7UN_Dj84aC_vF1EM8eAVmCdYT', src: 'assets/artwork/murphism-diwali-course-offer.webp', localSrc: 'assets/artwork/murphism-diwali-course-offer.webp', alt: 'Murphism Diwali Offer', title: 'Murphism Course Offer', subtitle: 'Murphism', trivia: 'Diwali Campaign Offer Visual' },
+            { id: '1jfnqDrL-nJAEWe_EqhPRwpCliEqacjML', src: 'assets/artwork/murphism-dhanteras.webp', localSrc: 'assets/artwork/murphism-dhanteras.webp', alt: 'Murphism Dhanteras Poster', title: 'Murphism Dhanteras', subtitle: 'Murphism', trivia: 'Gold Festive Key Art' },
+            { id: '1RklltNMMQ2XQDLiaOSt-dLd9jpjylCgL', src: 'assets/artwork/retro-carnival-entry-offer.webp', localSrc: 'assets/artwork/retro-carnival-entry-offer.webp', alt: 'Retro First 300 Entries', title: 'Retro Entry Offer', subtitle: 'Retro Events', trivia: 'Conversion Event Creative' }
+          ];
+          circularCarouselCtrl = initCircularCarousel(document.getElementById('vzCircularCarousel'), {
+            items: CYLINDER_ITEMS,
+            preset: 'cylinder',
+            intro: 'rise',
+            cardWidth: 220,
+            aspectRatio: 1,
+            speed: 14,
+            captions: false,
+            gap: 25,
+            tilt: -5,
+            curve: 1,
+            perspective: 2500,
+            autoplay: 'drift',
+            interval: 3,
+            direction: 'left',
+            momentum: 0.6,
+            snap: true,
+            pauseOnHover: true,
+            focusOnClick: true,
+            draggable: true,
+            parallax: 0.3,
+            stretch: 0.5,
+            fadeColor: activeTheme === 'silver-screen' ? '#e8edf6' : '#000000',
+            depthFade: 0.55,
+            innerShade: 0.6,
+            cornerRadius: 12,
+            onItemClick: (item) => openLightboxModal({ ...item, client: item.subtitle })
+          });
+        } catch (_) {}
+        try {
           initScrollFloatAll('main > section .section-title', {
             effect: 'float',
             splitBy: 'chars',
@@ -7819,6 +8610,7 @@ void main() {
             let label = '';
             let round = false;
             if (target.closest('#wfSliderWrap')) { label = 'DRAG'; round = true; }
+            else if (target.closest('#vzCircularCarousel')) { label = 'DRAG'; round = true; }
             else if (target.closest('#vzWarpTextBand')) { label = 'WARP'; }
             else if (target.closest('#vzParticleTextBand')) { label = 'BURST'; }
             else if (target.closest('.orbit-card')) { label = 'INSPECT'; }
@@ -7890,6 +8682,7 @@ void main() {
           { id: 'skillset', code: 'CH 05', title: 'SKILLSET', rgb: '99, 102, 241' },
           { id: 'journey', code: 'CH 06', title: 'JOURNEY', rgb: '168, 85, 247' },
           { id: 'clients', code: 'CH 07', title: 'CLIENTS', rgb: '192, 132, 252' },
+          { id: 'circularShowcase', code: 'CH 07B', title: '3D CYLINDER', rgb: '192, 132, 252' },
           { id: 'editorial', code: 'CH 08', title: 'WORKFLOW', rgb: '157, 80, 187' },
           { id: 'testimonials', code: 'CH 09', title: 'WORDS', rgb: '245, 158, 11' },
           { id: 'contact', code: 'CH 10', title: 'CONTACT', rgb: '56, 189, 248' }
