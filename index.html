@@ -1078,6 +1078,39 @@
       mix-blend-mode: normal;
       opacity: 0.78;
     }
+    /* Curved SVG TextLoop Wave Ribbon (@react-bits/TextLoop-JS-CSS) */
+    .vz-textloop-band {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      margin: -18px 0 -28px;
+      z-index: 12;
+      overflow: hidden;
+      filter: drop-shadow(0 12px 32px rgba(82, 39, 255, 0.36));
+    }
+    .text-loop {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .text-loop--draggable {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .text-loop-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .text-loop-text {
+      user-select: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .text-loop-measure {
+      visibility: hidden;
+      pointer-events: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
     .hero-content {
       position: relative;
       z-index: 10;
@@ -2865,6 +2898,9 @@
       </div>
     </section>
 
+    <!-- Curved Kinetic Ribbon Marquee (@react-bits/TextLoop-JS-CSS) -->
+    <div class="vz-textloop-band" id="vzTextLoopBand" aria-label="VZONED Kinetic Showreel Ribbon"></div>
+
     <!-- ================= 3. 3D VISUAL PORTFOLIO ORBIT (#work) ================= -->
     <section id="work" class="carousel-section">
       <div class="container">
@@ -4526,6 +4562,401 @@ void main() {
         };
       }
 
+      // Curved SVG TextLoop Wave Engine (@react-bits/TextLoop-JS-CSS)
+      function initTextLoop(container, opts = {}) {
+        if (!container) return null;
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const VIEW_W = 1200;
+        const VIEW_H = 520;
+        const CX = VIEW_W / 2;
+        const CY = VIEW_H / 2;
+        const EDGE_PAD = 6;
+        const FADE_STEPS = 8;
+        const MAX_FLING = 2600;
+        const MAX_BOOST = 1600;
+
+        const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+        const wrap = (v, length) => ((v % length) + length) % length;
+        const smootherstep = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+        const circleRadius = (curviness, ribbonWidth) =>
+          Math.min(90 + Math.max(0, curviness) * 0.95, Math.max(20, CY - Math.max(0, ribbonWidth) / 2 - EDGE_PAD));
+
+        const buildPath = (shape, curviness, ribbonWidth, mirrored = false) => {
+          const c = Math.max(0, curviness);
+          const room = Math.max(20, CY - Math.max(0, ribbonWidth) / 2 - EDGE_PAD);
+          const flip = mirrored ? -1 : 1;
+          switch (shape) {
+            case 'circle': {
+              const r = circleRadius(curviness, ribbonWidth);
+              if (mirrored) {
+                const rx = r * 1.22;
+                const ry = r * 0.42;
+                return `M ${CX - rx} ${CY} A ${rx} ${ry} 0 1 1 ${CX + rx} ${CY} A ${rx} ${ry} 0 1 1 ${CX - rx} ${CY} Z`;
+              }
+              return `M ${CX - r} ${CY} A ${r} ${r} 0 1 1 ${CX + r} ${CY} A ${r} ${r} 0 1 1 ${CX - r} ${CY} Z`;
+            }
+            case 'infinity': {
+              const r = 150 + c * 1.4;
+              const h = Math.min(60 + c * 0.95, room);
+              return [
+                `M ${CX} ${CY}`,
+                `C ${CX + r * 0.55} ${CY - h} ${CX + r} ${CY - h} ${CX + r} ${CY}`,
+                `C ${CX + r} ${CY + h} ${CX + r * 0.55} ${CY + h} ${CX} ${CY}`,
+                `C ${CX - r * 0.55} ${CY - h} ${CX - r} ${CY - h} ${CX - r} ${CY}`,
+                `C ${CX - r} ${CY + h} ${CX - r * 0.55} ${CY + h} ${CX} ${CY}`,
+                'Z'
+              ].join(' ');
+            }
+            case 'arch': {
+              const rise = Math.min(120 + c * 1.1, room * 2) * flip;
+              return `M 120 ${CY + rise / 2} Q ${CX} ${CY - rise * 1.5} ${VIEW_W - 120} ${CY + rise / 2}`;
+            }
+            case 'line':
+              return `M -320 ${CY} L ${VIEW_W + 320} ${CY}`;
+            case 'wave':
+            default: {
+              const a = Math.min(c * 2.2, room * 2) * flip;
+              return `M -320 ${CY} Q -160 ${CY - a} 0 ${CY} T 320 ${CY} T 640 ${CY} T 960 ${CY} T 1280 ${CY} T ${VIEW_W + 320} ${CY}`;
+            }
+          }
+        };
+
+        const s = {
+          text: opts.text ?? 'VAIBHAV PATIL ✦ VZONED ✦ TURNING VISIONS',
+          shape: opts.shape ?? 'wave',
+          path: opts.path ?? '',
+          speed: opts.speed ?? 90,
+          direction: opts.direction ?? 'forward',
+          separator: opts.separator ?? '✦',
+          curviness: opts.curviness ?? 90,
+          tilt: opts.tilt ?? 0,
+          fontSize: opts.fontSize ?? 46,
+          fontWeight: opts.fontWeight ?? 800,
+          letterSpacing: opts.letterSpacing ?? 2,
+          uppercase: opts.uppercase !== undefined ? Boolean(opts.uppercase) : true,
+          color: opts.color || '',
+          ribbon: opts.ribbon !== undefined ? Boolean(opts.ribbon) : true,
+          ribbonColor: opts.ribbonColor ?? '#5227FF',
+          ribbonWidth: opts.ribbonWidth ?? 86,
+          edgeFade: opts.edgeFade ?? 0,
+          pauseOnHover: opts.pauseOnHover !== undefined ? Boolean(opts.pauseOnHover) : true,
+          cross: Boolean(opts.cross),
+          crossAngle: opts.crossAngle ?? 16,
+          draggable: Boolean(opts.draggable),
+          scrollBoost: opts.scrollBoost ?? 0,
+          outline: Boolean(opts.outline),
+          outlineWidth: opts.outlineWidth ?? 1.5
+        };
+
+        const uid = `vz-textloop-${Math.random().toString(36).slice(2, 8)}`;
+        const pathId = `${uid}-path`;
+        const fadeId = `${uid}-fade`;
+        const maskId = `${uid}-mask`;
+        const custom = Boolean(s.path);
+        const d = s.path || buildPath(s.shape, s.curviness, s.ribbonWidth);
+        const fill = s.color || (s.ribbon ? '#ffffff' : 'currentColor');
+        const half = s.cross ? s.crossAngle / 2 : 0;
+        const mainAngle = s.tilt + half;
+        const base = s.uppercase ? String(s.text).toUpperCase() : String(s.text);
+        const gap = s.separator ? `\u00A0${s.separator}\u00A0` : '\u00A0\u00A0\u00A0';
+        const unit = `${base}${gap}`;
+
+        const root = document.createElement('div');
+        root.className = `text-loop${s.draggable ? ' text-loop--draggable' : ''}`;
+
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'text-loop-svg');
+        svg.setAttribute('viewBox', '0 88 1200 344');
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', s.text);
+
+        const defs = document.createElementNS(SVG_NS, 'defs');
+        const fadeWidth = Math.min(1, Math.max(0, s.edgeFade)) * 0.3;
+        if (fadeWidth > 0) {
+          const grad = document.createElementNS(SVG_NS, 'linearGradient');
+          grad.setAttribute('id', fadeId);
+          grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0');
+          grad.setAttribute('x2', '1'); grad.setAttribute('y2', '0');
+          for (let i = 0; i <= FADE_STEPS; i++) {
+            const t = i / FADE_STEPS;
+            const st = document.createElementNS(SVG_NS, 'stop');
+            st.setAttribute('offset', String(t * fadeWidth));
+            st.setAttribute('stop-color', '#ffffff');
+            st.setAttribute('stop-opacity', String(smootherstep(t)));
+            grad.appendChild(st);
+          }
+          for (let i = FADE_STEPS; i >= 0; i--) {
+            const t = i / FADE_STEPS;
+            const st = document.createElementNS(SVG_NS, 'stop');
+            st.setAttribute('offset', String(1 - t * fadeWidth));
+            st.setAttribute('stop-color', '#ffffff');
+            st.setAttribute('stop-opacity', String(smootherstep(t)));
+            grad.appendChild(st);
+          }
+          defs.appendChild(grad);
+          const mask = document.createElementNS(SVG_NS, 'mask');
+          mask.setAttribute('id', maskId);
+          mask.setAttribute('maskUnits', 'userSpaceOnUse');
+          mask.setAttribute('x', '0'); mask.setAttribute('y', '0');
+          mask.setAttribute('width', String(VIEW_W)); mask.setAttribute('height', String(VIEW_H));
+          const rect = document.createElementNS(SVG_NS, 'rect');
+          rect.setAttribute('width', String(VIEW_W)); rect.setAttribute('height', String(VIEW_H));
+          rect.setAttribute('fill', `url(#${fadeId})`);
+          mask.appendChild(rect);
+          defs.appendChild(mask);
+        }
+        svg.appendChild(defs);
+
+        const applyTextStyle = (el) => {
+          el.style.fontSize = `${s.fontSize}px`;
+          el.style.fontWeight = String(s.fontWeight);
+          el.style.letterSpacing = `${s.letterSpacing}px`;
+        };
+        const applyPaint = (el) => {
+          if (s.outline) {
+            el.setAttribute('fill', 'none');
+            el.setAttribute('stroke', fill);
+            el.setAttribute('stroke-width', String(s.outlineWidth));
+            el.setAttribute('stroke-linejoin', 'round');
+          } else {
+            el.setAttribute('fill', fill);
+          }
+        };
+
+        const measureEl = document.createElementNS(SVG_NS, 'text');
+        measureEl.setAttribute('class', 'text-loop-measure');
+        measureEl.setAttribute('aria-hidden', 'true');
+        applyTextStyle(measureEl);
+        measureEl.textContent = unit;
+        svg.appendChild(measureEl);
+
+        const outerG = document.createElementNS(SVG_NS, 'g');
+        if (fadeWidth > 0) outerG.setAttribute('mask', `url(#${maskId})`);
+
+        const mainG = document.createElementNS(SVG_NS, 'g');
+        if (mainAngle) mainG.setAttribute('transform', `rotate(${mainAngle} ${CX} ${CY})`);
+
+        const pathEl = document.createElementNS(SVG_NS, 'path');
+        pathEl.setAttribute('id', pathId);
+        pathEl.setAttribute('d', d);
+        pathEl.setAttribute('fill', 'none');
+        pathEl.setAttribute('stroke', s.ribbon ? s.ribbonColor : 'none');
+        pathEl.setAttribute('stroke-width', s.ribbon ? String(s.ribbonWidth) : '0');
+        pathEl.setAttribute('stroke-linecap', 'round');
+        pathEl.setAttribute('stroke-linejoin', 'round');
+        mainG.appendChild(pathEl);
+
+        const makeTextNode = () => {
+          const tEl = document.createElementNS(SVG_NS, 'text');
+          tEl.setAttribute('class', 'text-loop-text');
+          tEl.setAttribute('dominant-baseline', 'central');
+          tEl.setAttribute('aria-hidden', 'true');
+          tEl.setAttribute('lengthAdjust', 'spacing');
+          applyTextStyle(tEl);
+          applyPaint(tEl);
+          const tp = document.createElementNS(SVG_NS, 'textPath');
+          tp.setAttribute('href', `#${pathId}`);
+          tp.setAttribute('startOffset', '0');
+          tEl.appendChild(tp);
+          mainG.appendChild(tEl);
+          return { tEl, tp };
+        };
+
+        const head = makeTextNode();
+        const tail = makeTextNode();
+        outerG.appendChild(mainG);
+        svg.appendChild(outerG);
+        root.appendChild(svg);
+        container.innerHTML = '';
+        container.appendChild(root);
+
+        let length = 0;
+        let travel = 0;
+        const measure = () => {
+          try {
+            const totalLen = pathEl.getTotalLength();
+            const unitW = measureEl.getComputedTextLength();
+            if (!totalLen) return;
+            length = totalLen;
+            const reps = unitW > 0 ? Math.max(1, Math.round(totalLen / unitW)) : 1;
+            const loopStr = unit.repeat(reps);
+            head.tEl.setAttribute('textLength', String(totalLen));
+            tail.tEl.setAttribute('textLength', String(totalLen));
+            head.tp.textContent = loopStr;
+            tail.tp.textContent = loopStr;
+          } catch (_) {}
+        };
+        measure();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(measure).catch(() => {});
+        }
+
+        const applyOffset = () => {
+          if (!length) return;
+          const off = wrap(travel, length);
+          head.tp.setAttribute('startOffset', String(off));
+          tail.tp.setAttribute('startOffset', String(off - length));
+        };
+        applyOffset();
+
+        const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const sign = s.direction === 'reverse' ? -1 : 1;
+        const baseSpeed = reduced ? 0 : Math.max(0, s.speed) * sign;
+        let hoverScale = 1;
+        let hoverTarget = 1;
+        let hoverStart = 1;
+        let hoverDur = 0.6;
+        let hoverElapsed = 1;
+        let fling = 0;
+        let boost = 0;
+        let scrollVel = 0;
+        let scrollAt = 0;
+        let scrollPos = 0;
+        let scrollSrc = null;
+        let dragging = false;
+        let ptrId = null;
+        let lastX = 0;
+        let lastY = 0;
+        let lastT = 0;
+        let vel = 0;
+        let center = { x: 0, y: 0 };
+        const angleRad = (mainAngle * Math.PI) / 180;
+        const circular = !custom && s.shape === 'circle';
+        const radius = circleRadius(s.curviness, s.ribbonWidth);
+        const boosting = s.scrollBoost > 0 && !reduced;
+
+        let raf = 0;
+        let running = false;
+        let lastFrameTs = 0;
+
+        const easeHover = (dt) => {
+          if (hoverScale === hoverTarget) return;
+          hoverElapsed = Math.min(hoverDur, hoverElapsed + dt);
+          const p = hoverElapsed / hoverDur;
+          const eased = hoverTarget === 0
+            ? 1 - (1 - p) * (1 - p)
+            : (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+          hoverScale = hoverStart + (hoverTarget - hoverStart) * eased;
+        };
+
+        const tick = (now) => {
+          raf = 0;
+          if (!running || document.hidden) return;
+          const dt = Math.min(0.05, Math.max(0, (now - lastFrameTs) / 1000));
+          lastFrameTs = now;
+          if (!dragging) {
+            easeHover(dt);
+            fling *= Math.exp(-dt / 0.55);
+            if (boosting) {
+              if (performance.now() - scrollAt > 90) scrollVel *= Math.exp(-dt / 0.12);
+              const target = clamp(scrollVel * s.scrollBoost * 0.35 * sign, -MAX_BOOST, MAX_BOOST);
+              boost += (target - boost) * (1 - Math.exp(-dt / 0.18));
+            }
+            const v = baseSpeed * hoverScale + fling + boost;
+            if (Math.abs(v) >= 0.01) {
+              travel += v * dt;
+              applyOffset();
+            }
+          }
+          raf = requestAnimationFrame(tick);
+        };
+
+        const start = () => {
+          if (running || reduced) return;
+          running = true;
+          lastFrameTs = performance.now();
+          raf = requestAnimationFrame(tick);
+        };
+        const stop = () => {
+          running = false;
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        };
+
+        if (s.pauseOnHover) {
+          root.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'touch') {
+              hoverStart = hoverScale; hoverTarget = 0; hoverDur = 0.6; hoverElapsed = 0;
+            }
+          });
+          root.addEventListener('pointerleave', () => {
+            hoverStart = hoverScale; hoverTarget = 1; hoverDur = 0.9; hoverElapsed = 0;
+          });
+        }
+
+        if (s.draggable) {
+          root.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            dragging = true;
+            ptrId = e.pointerId;
+            root.setPointerCapture?.(e.pointerId);
+            lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+            vel = baseSpeed * hoverScale + fling + boost;
+            const rect = svg.getBoundingClientRect();
+            center = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+            root.style.cursor = 'grabbing';
+          });
+          root.addEventListener('pointermove', (e) => {
+            if (!dragging || e.pointerId !== ptrId) return;
+            const now = performance.now();
+            let delta;
+            if (circular) {
+              let turn = Math.atan2(e.clientY - center.y, e.clientX - center.x) - Math.atan2(lastY - center.y, lastX - center.x);
+              if (turn > Math.PI) turn -= Math.PI * 2;
+              if (turn < -Math.PI) turn += Math.PI * 2;
+              delta = turn * radius;
+            } else {
+              const sc = VIEW_W / (svg.getBoundingClientRect().width || VIEW_W);
+              delta = ((e.clientX - lastX) * Math.cos(angleRad) + (e.clientY - lastY) * Math.sin(angleRad)) * sc;
+            }
+            travel += delta;
+            applyOffset();
+            const dt = Math.max(1, now - lastT) / 1000;
+            vel = vel * 0.6 + (delta / dt) * 0.4;
+            lastX = e.clientX; lastY = e.clientY; lastT = now;
+          });
+          const endPtr = (e) => {
+            if (!dragging || e.pointerId !== ptrId) return;
+            dragging = false; ptrId = null; root.style.cursor = '';
+            if (reduced) return;
+            const release = performance.now() - lastT > 90 ? 0 : clamp(vel, -MAX_FLING, MAX_FLING);
+            fling = release - (baseSpeed * hoverScale + boost);
+          };
+          root.addEventListener('pointerup', endPtr);
+          root.addEventListener('pointercancel', endPtr);
+        }
+
+        if (boosting) {
+          window.addEventListener('scroll', (e) => {
+            const src = e.target;
+            const isPage = src === document || src === document.documentElement || src === document.body;
+            if (!isPage && !(src instanceof Node && src.contains(root))) return;
+            const pos = isPage ? window.scrollY : src.scrollTop;
+            const now = performance.now();
+            if (src !== scrollSrc || now - scrollAt > 200) {
+              scrollSrc = src; scrollPos = pos; scrollAt = now; return;
+            }
+            const inst = (pos - scrollPos) / (Math.max(8, now - scrollAt) / 1000);
+            scrollVel = scrollVel * 0.5 + inst * 0.5;
+            scrollPos = pos; scrollAt = now;
+          }, { capture: true, passive: true });
+        }
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) start();
+            else stop();
+          }).observe(root);
+        } else {
+          start();
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop();
+          else start();
+        });
+        return { measure };
+      }
+
       function applyTheme(name, persist) {
         if (!THEMES.includes(name)) name = 'neon-city';
         activeTheme = name;
@@ -5365,6 +5796,32 @@ void main() {
         } catch (_) {}
         try { initLiquidGlassFilter(); } catch (_) {}
         try { initLensDistortionFilter(); } catch (_) {}
+        try {
+          initTextLoop(document.getElementById('vzTextLoopBand'), {
+            text: 'VAIBHAV PATIL ✦ VZONED ✦ TURNING VISIONS',
+            shape: 'wave',
+            speed: 90,
+            direction: 'forward',
+            separator: '✦',
+            curviness: 90,
+            tilt: 0,
+            fontSize: 46,
+            fontWeight: 800,
+            letterSpacing: 2,
+            uppercase: true,
+            ribbon: true,
+            ribbonColor: '#5227FF',
+            ribbonWidth: 86,
+            edgeFade: 0,
+            cross: false,
+            crossAngle: 16,
+            draggable: false,
+            scrollBoost: 0,
+            outline: false,
+            pauseOnHover: true,
+            outlineWidth: 1.5
+          });
+        } catch (_) {}
         hydrateLikesFromServer();
         renderHeroSoftwareMarquee();
         renderOrbitCarousel();
