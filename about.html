@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Vaibhav Patil | VZONED — Digital Business Card</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239d50bb'/%3E%3Cstop offset='100%25' stop-color='%231e1b38'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EVZ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vz-reactbits.css" />
+
+  <script>
+    window.vzImgFallback = function (img, fileId, label) {
+      if (!img) return;
+      const step = Number(img.dataset.fbStep || '0');
+      if (step === 0 && fileId) {
+        img.dataset.fbStep = '1';
+        img.src = 'https://drive.google.com/thumbnail?id=' + fileId + '&sz=w800';
+      } else {
+        img.onerror = null;
+        const safeText = String(label || 'VP').replace(/[^a-zA-Z0-9 ]/g, '').trim();
+        const initials = (safeText.slice(0, 2) || 'VP').toUpperCase();
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="22" fill="#1e1b38"/><text x="60" y="72" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700" font-size="38">' + initials + '</text></svg>';
+        img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --vz-purple: #9d50bb;
+      --vz-purple-dark: #7d3f96;
+      --vz-purple-light: #c084fc;
+      --surface-bg: #05070b;
+      --text-primary: #f3f5f8;
+      --text-secondary: rgba(243, 245, 248, 0.78);
+      --text-muted: rgba(243, 245, 248, 0.56);
+      --accent-primary: #c084fc;
+      --accent-secondary: #9d50bb;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, rgba(168, 214, 255, 0.032) 48%, rgba(255, 255, 255, 0.065) 100%);
+      --glass-border: rgba(226, 242, 255, 0.22);
+      --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(114, 198, 248, 0.18), 0 18px 46px rgba(0, 0, 0, 0.36);
+      --nav-bg: rgba(7, 12, 22, 0.28);
+      --ambient-grad: radial-gradient(circle at 22% 18%, rgba(157, 80, 187, 0.16) 0%, transparent 48%),
+                      radial-gradient(circle at 80% 78%, rgba(34, 197, 94, 0.10) 0%, transparent 46%),
+                      linear-gradient(150deg, #05070b 0%, #0a0f1d 55%, #060912 100%);
+      --grade-rgb: 157, 80, 187;
+    }
+    body.sunset-gold {
+      --surface-bg: #110907;
+      --text-primary: #fff7ed;
+      --text-secondary: rgba(255, 237, 213, 0.8);
+      --text-muted: rgba(255, 237, 213, 0.56);
+      --accent-primary: #f59e0b;
+      --glass-border: rgba(251, 191, 36, 0.26);
+      --nav-bg: rgba(17, 9, 7, 0.3);
+      --ambient-grad: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.22) 0%, transparent 48%),
+                      radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.16) 0%, transparent 50%),
+                      linear-gradient(150deg, #110907 0%, #221016 55%, #120c09 100%);
+      --grade-rgb: 245, 158, 11;
+    }
+    body.midnight-blue {
+      --surface-bg: #060c18;
+      --text-primary: #f5f8ff;
+      --text-secondary: rgba(226, 232, 240, 0.8);
+      --text-muted: rgba(226, 232, 240, 0.56);
+      --accent-primary: #6a8aff;
+      --glass-border: rgba(147, 197, 253, 0.28);
+      --nav-bg: rgba(6, 12, 24, 0.3);
+      --ambient-grad: radial-gradient(circle at 80% 18%, rgba(106, 138, 255, 0.22) 0%, transparent 48%),
+                      radial-gradient(circle at 20% 78%, rgba(157, 80, 187, 0.18) 0%, transparent 50%),
+                      linear-gradient(150deg, #060c18 0%, #0d1b38 55%, #070d19 100%);
+      --grade-rgb: 106, 138, 255;
+    }
+    body.silver-screen {
+      --surface-bg: #f3f5f8;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #7d3f96;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(226, 236, 252, 0.34) 55%, rgba(255, 255, 255, 0.52) 100%);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --nav-bg: rgba(243, 245, 248, 0.52);
+      --ambient-grad: radial-gradient(circle at 20% 20%, rgba(157, 80, 187, 0.12) 0%, transparent 45%),
+                      radial-gradient(circle at 82% 76%, rgba(106, 138, 255, 0.14) 0%, transparent 48%),
+                      linear-gradient(150deg, #f3f5f8 0%, #e8edf6 55%, #f5f2f9 100%);
+      --grade-rgb: 125, 63, 150;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.4s ease, color 0.35s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .bg-placeholder {
+      position: fixed;
+      inset: 0;
+      background: var(--ambient-grad);
+      z-index: -999;
+      pointer-events: none;
+    }
+    #cinemaAtmosphere {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -998;
+      pointer-events: none;
+    }
+    .vz-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -997;
+      pointer-events: none;
+      background: radial-gradient(760px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--grade-rgb), 0.22) 0%, transparent 72%);
+    }
+
+    /* Global Custom Cinema Cursor on Desktop */
+    @media (hover: hover) and (pointer: fine) {
+      html, body, body * { cursor: none !important; }
+    }
+    .wf-cursor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9950;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .wf-cursor.active { opacity: 1; }
+    .wf-cursor-dot1, .wf-cursor-dot2 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .wf-cursor-dot1 {
+      width: 9px;
+      height: 9px;
+      background: #fff;
+      border: 1.5px solid var(--accent-primary);
+      box-shadow: 0 0 12px var(--accent-primary);
+    }
+    .wf-cursor-dot2 {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      background: rgba(12, 16, 26, 0.22);
+      backdrop-filter: blur(4px);
+    }
+    @media (max-width: 900px) {
+      .wf-cursor { display: none !important; }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 2000;
+      background: var(--nav-bg);
+      backdrop-filter: url(#vzGlassFilterNav) blur(11px) saturate(165%) brightness(1.06);
+      -webkit-backdrop-filter: blur(11px) saturate(165%) brightness(1.06);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(164, 218, 255, 0.22), 0 8px 34px rgba(0, 0, 0, 0.24);
+    }
+    .nav-inner {
+      width: 100%;
+      padding: 0 28px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .vz-pillnav-slot { flex: 1; min-width: 0; display: flex; align-items: center; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .theme-btn.active {
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #fff;
+    }
+    .shuffle-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 991px) {
+      .theme-switcher, .shuffle-btn { display: none; }
+    }
+
+    /* Main Stage */
+    .about-page {
+      padding: 112px 22px 84px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .about-section-shell {
+      padding: 44px 36px;
+      border-radius: 38px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      letter-spacing: 0.06em;
+      line-height: 0.96;
+      color: var(--text-primary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .card-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      position: sticky;
+      top: 96px;
+    }
+    .card-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .cam-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .bio-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .bio-card {
+      padding: 28px;
+      border-radius: 26px;
+    }
+    .bio-card p {
+      color: var(--text-secondary);
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .meta-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pillar-card {
+      min-height: 205px;
+      border-radius: 22px;
+    }
+    .pillar-card .tilted-card__face {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: url(#vzGlassFilterCard) blur(11px) saturate(1.55);
+      -webkit-backdrop-filter: blur(11px) saturate(1.55);
+      border-radius: 22px;
+      padding: 22px 18px;
+      justify-content: space-between;
+    }
+    .pillar-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+    }
+    .pillar-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .pillar-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .vz-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 9900;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 12, 20, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+    .vz-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .card-stage { position: relative; top: auto; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .about-section-shell { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body class="neon-city">
+  <svg color-interpolation-filters="sRGB" style="position:fixed;width:0;height:0;pointer-events:none;opacity:0;" aria-hidden="true">
+    <defs id="vzGlassSvgDefs"></defs>
+  </svg>
+
+  <div class="wf-cursor" id="wfCursor" aria-hidden="true">
+    <div class="wf-cursor-dot1" id="wfCursorDot1"></div>
+    <div class="wf-cursor-dot2" id="wfCursorDot2"></div>
+  </div>
+  <div class="bg-placeholder" aria-hidden="true"></div>
+  <canvas id="cinemaAtmosphere" aria-hidden="true"></canvas>
+  <div class="vz-spotlight" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="vz-pillnav-slot" id="vzAboutPillNav"></div>
+      <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+          <button type="button" class="theme-btn active" data-theme="neon-city">Neon</button>
+          <button type="button" class="theme-btn" data-theme="sunset-gold">Sunset</button>
+          <button type="button" class="theme-btn" data-theme="midnight-blue">Midnight</button>
+          <button type="button" class="theme-btn" data-theme="silver-screen">Silver</button>
+        </div>
+        <button type="button" class="shuffle-btn" id="shuffleThemeBtn" title="Shuffle Theme" aria-label="Shuffle Theme">✦</button>
+        <a href="index.html#contact" class="hire-btn" data-specular-btn="true" data-specular-variant="primary" data-specular-size="sm">HIRE ME</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="about-page">
+    <section class="vz-section-glass about-section-shell" aria-label="Vaibhav Patil Digital Business Card">
+      <div class="about-grid">
+        <!-- Left: Interactive WebGL2 Metallic Digital Business Card -->
+        <div class="card-stage">
+          <div id="vzReflectiveCardMount" aria-label="Vaibhav Patil Reflective Digital Business Card"></div>
+
+          <div class="card-controls">
+            <button type="button" id="toggleWebcamBtn" data-specular-btn="true" data-specular-size="sm">
+              📷 Enable Live Cam Reflection
+            </button>
+            <button type="button" id="downloadVcfBtn" data-specular-btn="true" data-specular-size="sm">
+              💾 Save vCard (.vcf)
+            </button>
+            <button type="button" id="copyCardBtn" data-specular-btn="true" data-specular-size="sm">
+              📋 Copy Contact Info
+            </button>
+          </div>
+          <p class="cam-status" id="camStatusText">Studio Softbox Reflection Active • Hover &amp; tilt card to inspect specular metallic finish</p>
+        </div>
+
+        <!-- Right: Identity, Philosophy & Tilted Pillars -->
+        <div class="bio-column">
+          <div class="vz-glass-box bio-card">
+            <span class="section-eyebrow">ABOUT ME · DIGITAL BUSINESS CARD</span>
+            <h1 class="section-title">VAIBHAV PATIL</h1>
+            <p>
+              Creative Director, Video Editor, CGI &amp; AI Media Filmmaker behind <strong>VZONED</strong> and mentor at <strong>Murphism</strong> — evolving from Bhopal to Indore over 48+ months of commercial direction.
+            </p>
+            <p>
+              Move your pointer across the metallic card on the left to test the brushed WebGL2 surface, chamfered rim highlights, and dynamic reflections — or activate your webcam for real-time environment mapping.
+            </p>
+            <div class="meta-chips">
+              <span class="meta-chip">📍 Indore, MP · India</span>
+              <span class="meta-chip">🎬 48+ Months Studio Craft</span>
+              <span class="meta-chip">🤝 25+ Brands Delivered</span>
+              <span class="meta-chip">⚡ CGI · AI Video · Motion</span>
+            </div>
+          </div>
+
+          <div class="pillars-grid" id="aboutPillarsGrid">
+            <article class="pillar-card" tabindex="0">
+              <div>
+                <span class="pillar-tag">01 / FILM &amp; REELS</span>
+                <h3>HIGH-RETENTION EDITING</h3>
+                <p>Speed ramps, J/L cuts, rhythmic sound design &amp; commercial color grades built for viewer retention.</p>
+              </div>
+              <span class="pillar-tag">Click to inspect ↻</span>
+            </article>
+
+            <article class="pillar-card" tabindex="0">
+              <div>
+                <span class="pillar-tag">02 / GENERATIVE AI</span>
+                <h3>AI HYBRID CINEMA</h3>
+                <p>Google Flow, Runway, and procedural compositing blended seamlessly with live-action footage.</p>
+              </div>
+              <span class="pillar-tag">Click to inspect ↻</span>
+            </article>
+
+            <article class="pillar-card" tabindex="0">
+              <div>
+                <span class="pillar-tag">03 / BRAND DESIGN</span>
+                <h3>CGI &amp; KEY VISUALS</h3>
+                <p>3D product commercials, campaign posters, social systems &amp; studio art direction under VZONED.</p>
+              </div>
+              <span class="pillar-tag">Click to inspect ↻</span>
+            </article>
+          </div>
+
+          <div class="vz-glass-box bio-card" style="padding:22px 28px;">
+            <span class="section-eyebrow">DIRECT CHANNELS</span>
+            <div class="cta-row" style="margin-top:10px;">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com" target="_blank" rel="noopener" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">✉ patilvaibhav5619@gmail.com</a>
+              <a href="https://wa.me/919575091584" target="_blank" rel="noopener" data-specular-btn="true" data-specular-size="md">💬 WhatsApp +91 95750 91584</a>
+              <a href="index.html" data-specular-btn="true" data-specular-size="md">← Back to Portfolio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vz-reactbits.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const THEMES = ['neon-city', 'sunset-gold', 'midnight-blue', 'silver-screen'];
+      const THEME_LABELS = { 'neon-city': 'Neon City', 'sunset-gold': 'Sunset Gold', 'midnight-blue': 'Midnight Blue', 'silver-screen': 'Silver Screen' };
+      const THEME_KEY = 'vzoned_theme';
+      let activeTheme = 'neon-city';
+      let pillNavCtrl = null;
+      let reflectiveCtrl = null;
+
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (_) {} }
+      function showToast(msg) {
+        const el = document.getElementById('vzToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function applyTheme(name, persist) {
+        if (!THEMES.includes(name)) name = 'neon-city';
+        activeTheme = name;
+        THEMES.forEach((t) => document.body.classList.remove(t));
+        document.body.classList.add(name);
+        if (persist) {
+          safeSet(THEME_KEY, name);
+          try { document.cookie = 'theme=' + encodeURIComponent(name) + '; max-age=900; path=/; SameSite=Lax'; } catch (_) {}
+        }
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.theme === name);
+        });
+        const isLight = name === 'silver-screen';
+        pillNavCtrl?.setTheme(isLight ? 'light' : 'dark');
+        reflectiveCtrl?.setTheme(isLight ? 'light' : 'dark');
+        document.querySelectorAll('.specular-button:not(.specular-button--primary)').forEach((btn) => {
+          btn.style.setProperty('--sb-text-color', isLight ? '#0f172a' : '#f5f5f5');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const saved = safeGet(THEME_KEY);
+        if (saved && THEMES.includes(saved)) activeTheme = saved;
+
+        window.VZReactBits?.initVzGlassFilters?.();
+
+        pillNavCtrl = window.VZReactBits?.initPillNav?.(document.getElementById('vzAboutPillNav'), {
+          logo: 'images/vzoned.png',
+          logoAlt: 'VZONED',
+          logoHref: 'index.html#hero',
+          items: [
+            { label: 'Video', href: 'index.html#cinema' },
+            { label: 'Graphics', href: 'index.html#work' },
+            { label: 'About', href: 'about.html' },
+            { label: 'Prompt Tool', href: 'index.html#prompt-tool' },
+            { label: 'Learn From Me ↗', href: 'https://murphism.com', target: '_blank', rel: 'noopener' }
+          ],
+          activeHref: 'about.html',
+          itemStyle: 'pill',
+          hoverEffect: 'fill',
+          indicator: 'dot',
+          layout: 'split',
+          surface: 'glass',
+          size: 'md',
+          bounce: 0.3,
+          stretch: 0.5,
+          collapse: 'auto',
+          intro: true,
+          theme: activeTheme === 'silver-screen' ? 'light' : 'dark',
+          extraDrawerHtml:
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="theme-btn" data-theme="neon-city">Neon</button>' +
+            '<button type="button" class="theme-btn" data-theme="sunset-gold">Sunset</button>' +
+            '<button type="button" class="theme-btn" data-theme="midnight-blue">Midnight</button>' +
+            '<button type="button" class="theme-btn" data-theme="silver-screen">Silver</button>' +
+            '</div>'
+        });
+
+        reflectiveCtrl = window.VZReactBits?.initReflectiveCard?.(document.getElementById('vzReflectiveCardMount'), {
+          name: 'Vaibhav Patil',
+          role: 'Creative Director · VZONED & Murphism',
+          badge: 'Verified Creator',
+          status: 'Available',
+          statusColor: '#22c55e',
+          idLabel: 'DIGITAL ID · INDORE, IN',
+          idValue: 'VZ-2022 1122 5619',
+          avatarSrc: 'assets/photos/vaibhav-portrait.webp',
+          theme: activeTheme === 'silver-screen' ? 'light' : 'dark',
+          tint: '#ffffff',
+          metalness: 1,
+          roughness: 0.3,
+          blurStrength: 6,
+          shine: 1,
+          glare: 0.5,
+          grayscale: 1,
+          warp: 0.6,
+          warpScale: 1,
+          bevel: 3,
+          tiltStrength: 12,
+          radius: 24,
+          enableTilt: true,
+          intro: true,
+          width: 340,
+          height: 510
+        });
+
+        const pillarDetails = [
+          { title: 'Edit Stack', body: 'Premiere Pro · After Effects · DaVinci Resolve · Rhythmic J/L Cuts & Speed Ramps' },
+          { title: 'AI Lab', body: 'Google Flow · Runway · Generative Set Extensions · Multi-layer VFX Compositing' },
+          { title: 'Design Suite', body: 'Photoshop · Illustrator · Blender 3D · Campaign Identity & Poster Systems' }
+        ];
+        window.VZReactBits?.enhanceTiltedCards?.(document.getElementById('aboutPillarsGrid'), '.pillar-card', (card) => {
+          const i = Array.from(card.parentElement.children).indexOf(card);
+          const info = pillarDetails[i] || pillarDetails[0];
+          return {
+            showTooltip: false,
+            rotateAmplitude: 12,
+            scaleOnHover: 1.04,
+            glare: 0.5,
+            shadow: 0.5,
+            flipOnClick: true,
+            backHtml: '<div><span class="pillar-tag">STUDIO WORKFLOW</span><h3 style="margin-top:6px;">' + info.title + '</h3><p style="margin-top:8px;opacity:0.85;">' + info.body + '</p></div><span class="pillar-tag">Click to return ↺</span>'
+          };
+        });
+
+        window.VZReactBits?.enhanceSpecularButtons?.(document);
+        applyTheme(activeTheme, false);
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.theme-btn');
+          if (!btn || !btn.dataset.theme) return;
+          applyTheme(btn.dataset.theme, true);
+          showToast('Theme: ' + (THEME_LABELS[btn.dataset.theme] || btn.dataset.theme));
+        });
+
+        document.getElementById('shuffleThemeBtn')?.addEventListener('click', () => {
+          const others = THEMES.filter((t) => t !== activeTheme);
+          const next = others[Math.floor(Math.random() * others.length)];
+          applyTheme(next, true);
+          showToast('Theme: ' + (THEME_LABELS[next] || next));
+        });
+
+        let camOn = false;
+        const camBtn = document.getElementById('toggleWebcamBtn');
+        const camStatus = document.getElementById('camStatusText');
+        camBtn?.addEventListener('click', async () => {
+          try {
+            camOn = await reflectiveCtrl.toggleWebcam(!camOn);
+            const labelSpan = camBtn.querySelector('.specular-button__label');
+            if (labelSpan) labelSpan.textContent = camOn ? '📷 Disable Live Cam Reflection' : '📷 Enable Live Cam Reflection';
+            if (camStatus) camStatus.textContent = camOn ? 'Live Webcam Reflection Mapped Onto Metallic Card' : 'Studio Softbox Reflection Active';
+            showToast(camOn ? 'Live webcam reflection enabled' : 'Switched back to Studio Reflection');
+          } catch (err) {
+            camOn = false;
+            showToast('Camera unavailable or blocked — keeping Studio Reflection');
+          }
+        });
+
+        document.getElementById('copyCardBtn')?.addEventListener('click', () => {
+          const text = 'Vaibhav Patil | Creative Director · VZONED\nEmail: patilvaibhav5619@gmail.com\nPhone: +91 95750 91584\nBase: Indore, MP, India';
+          navigator.clipboard?.writeText(text).catch(() => {});
+          showToast('✓ Digital business card contact copied!');
+        });
+
+        document.getElementById('downloadVcfBtn')?.addEventListener('click', () => {
+          const vcf = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'FN:Vaibhav Patil',
+            'ORG:VZONED;Murphism',
+            'TITLE:Creative Director & Visual Artist',
+            'TEL;TYPE=CELL:+919575091584',
+            'EMAIL:patilvaibhav5619@gmail.com',
+            'ADR;TYPE=WORK:;;Indore;Madhya Pradesh;;India',
+            'URL:https://vzoned.github.io/Vaibhav-Portfolio/',
+            'END:VCARD'
+          ].join('\n');
+          const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Vaibhav-Patil-VZONED.vcf';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('✓ Downloading Vaibhav-Patil-VZONED.vcf');
+        });
+
+        // Subtle ambient particle canvas + custom cursor
+        const atmoCanvas = document.getElementById('cinemaAtmosphere');
+        if (atmoCanvas && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          const actx = atmoCanvas.getContext('2d');
+          let aw = 0, ah = 0;
+          const pts = Array.from({ length: 34 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 1 + Math.random() * 2.4,
+            vx: (Math.random() - 0.5) * 0.0003,
+            vy: -0.0002 - Math.random() * 0.0004,
+            a: 0.22 + Math.random() * 0.42
+          }));
+          const resizeAtmo = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            aw = window.innerWidth;
+            ah = window.innerHeight;
+            atmoCanvas.width = Math.floor(aw * dpr);
+            atmoCanvas.height = Math.floor(ah * dpr);
+            actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resizeAtmo();
+          window.addEventListener('resize', resizeAtmo);
+          (function tickAtmo() {
+            if (!document.hidden && actx) {
+              actx.clearRect(0, 0, aw, ah);
+              const rgb = getComputedStyle(document.body).getPropertyValue('--grade-rgb').trim() || '157, 80, 187';
+              pts.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -0.02) p.y = 1.02;
+                if (p.x < -0.02) p.x = 1.02;
+                if (p.x > 1.02) p.x = -0.02;
+                actx.fillStyle = `rgba(${rgb}, ${p.a})`;
+                actx.beginPath();
+                actx.arc(p.x * aw, p.y * ah, p.r, 0, Math.PI * 2);
+                actx.fill();
+              });
+            }
+            requestAnimationFrame(tickAtmo);
+          })();
+        }
+
+        const wfCursor = document.getElementById('wfCursor');
+        const dot1 = document.getElementById('wfCursorDot1');
+        const dot2 = document.getElementById('wfCursorDot2');
+        if (wfCursor && dot1 && dot2 && window.matchMedia('(pointer: fine)').matches) {
+          let cx = window.innerWidth * 0.5, cy = window.innerHeight * 0.5, lx = cx, ly = cy, vis = false;
+          document.addEventListener('mousemove', (e) => {
+            cx = e.clientX;
+            cy = e.clientY;
+            if (!vis) { vis = true; wfCursor.classList.add('active'); }
+            dot1.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+            document.documentElement.style.setProperty('--mx', cx + 'px');
+            document.documentElement.style.setProperty('--my', cy + 'px');
+          }, { passive: true });
+          (function loop() {
+            if (vis) {
+              lx += (cx - lx) * 0.18;
+              ly += (cy - ly) * 0.18;
+              dot2.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) translate(-50%, -50%)`;
+            }
+            requestAnimationFrame(loop);
+          })();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

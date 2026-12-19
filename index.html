@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaibhav Patil | VZONED — Turning Visions</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239d50bb'/%3E%3Cstop offset='100%25' stop-color='%231e1b38'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EVZ%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Bebas Neue, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vz-reactbits.css" />
 
   <!-- Early Google Drive Image Fallback Pipeline (Runs before any <img> parses) -->
   <script>
@@ -140,29 +142,82 @@
                       linear-gradient(150deg, #f3f5f8 0%, #e8edf6 55%, #f5f2f9 100%);
     }
 
-    /* Crystal-Clear Apple-style Optical Liquid Glass Refraction (vue-web-liquid-glass) */
-    @supports (backdrop-filter: url(#vzLiquidGlassFilter)) {
-      .navbar,
+    /* Crystal-Clear Apple + ReactBits GlassSurface Optical Refraction */
+    @supports (backdrop-filter: url(#vzGlassFilterCard)) {
+      .navbar {
+        backdrop-filter: url(#vzGlassFilterNav) saturate(165%) brightness(1.06);
+        -webkit-backdrop-filter: blur(11px) saturate(165%) brightness(1.06);
+      }
       .exp-badge,
       .director-hud,
       .social-dock,
       .hire-dock,
       .theme-switcher,
       .trivia-hud,
-      .cinema-card,
-      .ai-video-card,
-      .podcast-card,
-      .rank-card,
-      .skill-card,
       .anim-graph-panel,
       .route-panel,
       .journey-list,
-      .review-card,
       .contact-shell,
-      .vz-modal-card {
-        backdrop-filter: url(#vzLiquidGlassFilter) saturate(185%) brightness(1.06);
-        -webkit-backdrop-filter: blur(2.5px) saturate(180%) brightness(1.06);
+      .vz-modal-card,
+      .tilted-card__face {
+        backdrop-filter: url(#vzGlassFilterCard) saturate(165%) brightness(1.05);
+        -webkit-backdrop-filter: blur(11px) saturate(165%) brightness(1.05);
       }
+    }
+
+    /* TiltedCard Glass Face & 3D Spring Presets */
+    .cinema-card.tilted-card,
+    .ai-video-card.tilted-card,
+    .podcast-card.tilted-card,
+    .rank-card.tilted-card,
+    .skill-card.tilted-card,
+    .review-card.tilted-card {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      overflow: visible !important;
+      padding: 0 !important;
+    }
+    .cinema-card.tilted-card:hover,
+    .ai-video-card.tilted-card:hover,
+    .podcast-card.tilted-card:hover,
+    .rank-card.tilted-card:hover,
+    .skill-card.tilted-card:hover,
+    .review-card.tilted-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .cinema-card .tilted-card__face,
+    .ai-video-card .tilted-card__face,
+    .podcast-card .tilted-card__face,
+    .rank-card .tilted-card__face,
+    .skill-card .tilted-card__face,
+    .review-card .tilted-card__face {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), 0 0 28px rgba(var(--grade-rgb, 157, 80, 187), 0.14);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .skill-card .tilted-card__front {
+      padding: 24px 22px;
+      gap: 14px;
+    }
+    .review-card .tilted-card__front {
+      padding: 28px 24px;
+      gap: 18px;
+      justify-content: space-between;
+    }
+    .skill-flip-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      opacity: 0.78;
+      margin-top: 2px;
     }
 
     /* Unified Liquid Glass Specular Rim, Corner Glints & Caustic Hover Sheen */
@@ -588,8 +643,8 @@
       width: 100%;
       z-index: 2000;
       background: var(--nav-bg);
-      backdrop-filter: url(#vzLiquidGlassFilter) saturate(190%) brightness(1.06);
-      -webkit-backdrop-filter: blur(3px) saturate(185%) brightness(1.06);
+      backdrop-filter: url(#vzGlassFilterNav) blur(11px) saturate(165%) brightness(1.06);
+      -webkit-backdrop-filter: blur(11px) saturate(165%) brightness(1.06);
       border-bottom: 1px solid var(--glass-border);
       box-shadow: inset 0 -1px 0 rgba(164, 218, 255, 0.22), 0 8px 34px rgba(0, 0, 0, 0.24);
       transition: transform 0.45s var(--ease-fast-slow), background 0.35s ease;
@@ -598,12 +653,18 @@
     .navbar .nav-inner {
       width: 100%;
       max-width: 100%;
-      padding: 0 32px;
-      height: 68px;
+      padding: 0 28px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+    }
+    .vz-pillnav-slot {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
     }
     .nav-link-btn {
       border: none;
@@ -1876,8 +1937,11 @@
       filter: saturate(0.75) brightness(0.86);
       transition: transform 0.55s var(--ease-apple), filter 0.4s ease;
     }
-    .cinema-card:hover .cinema-thumb img {
+    .cinema-card:hover .cinema-thumb img:not(.tilted-card__img-parallax) {
       transform: scale(1.06);
+      filter: saturate(1.1) brightness(1);
+    }
+    .cinema-card:hover .cinema-thumb img {
       filter: saturate(1.1) brightness(1);
     }
     .cinema-watch-pill {
@@ -1987,7 +2051,7 @@
       display: block;
       transition: transform 0.5s var(--ease-apple);
     }
-    .podcast-card:hover .podcast-thumb img { transform: scale(1.05); }
+    .podcast-card:hover .podcast-thumb img:not(.tilted-card__img-parallax) { transform: scale(1.05); }
     .podcast-eq {
       position: absolute;
       left: 12px;
@@ -2084,7 +2148,7 @@
       display: block;
       transition: transform 0.55s var(--ease-fast-slow);
     }
-    .ai-video-card:hover .ai-video-thumb img { transform: scale(1.06); }
+    .ai-video-card:hover .ai-video-thumb img:not(.tilted-card__img-parallax) { transform: scale(1.06); }
     .ai-pill-tag {
       position: absolute;
       top: 12px;
@@ -2124,7 +2188,7 @@
       .ai-video-grid { grid-template-columns: 1fr; }
       .ai-video-card.is-wide { grid-column: span 1; }
     }
-    .rank-card:hover .rank-thumb img { transform: scale(1.06); }
+    .rank-card:hover .rank-thumb img:not(.tilted-card__img-parallax) { transform: scale(1.06); }
     .rank-badge {
       position: absolute;
       top: 12px;
@@ -2818,6 +2882,8 @@
       .contact-shell { padding: 22px; }
       .cinema-card { flex: 0 0 290px; }
       .vz-circular-carousel-wrap { height: 420px; }
+      .vz-flex-carousel-wrap { height: 420px; }
+      .vz-infinite-spiral-wrap { height: 460px; }
     }
 
     /* @react-bits/CircularCarousel-JS-CSS */
@@ -2957,28 +3023,147 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
+
+    /* @react-bits/FlexCarousel-JS-CSS */
+    .vz-flex-carousel-wrap {
+      width: 100%;
+      height: 560px;
+      position: relative;
+      z-index: 12;
+    }
+    .flex-carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      outline: none;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: grab;
+    }
+    .flex-carousel[data-dragging] { cursor: grabbing; }
+    .flex-carousel__canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .flex-carousel__caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      color: var(--text, #f5f5f7);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      z-index: 3;
+    }
+    .flex-carousel[data-ready] .flex-carousel__caption { opacity: 1; }
+    .flex-carousel__title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+    body.silver-screen .flex-carousel__title { text-shadow: none; }
+    .flex-carousel__subtitle {
+      font-size: 12.5px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    .flex-carousel__count {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.65;
+    }
+
+    /* @react-bits/InfiniteSpiral-JS-CSS */
+    .vz-infinite-spiral-wrap {
+      width: 100%;
+      height: 600px;
+      position: relative;
+      overflow: hidden;
+      z-index: 12;
+    }
+    .infinite-spiral {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      outline: none;
+    }
+    .infinite-spiral__stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    .infinite-spiral__item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--infinite-spiral-card-width, 100px);
+      height: var(--infinite-spiral-card-height, 100px);
+      border-radius: var(--infinite-spiral-card-radius, 10px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 12, 18, 0.88);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      will-change: transform, opacity, filter;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .infinite-spiral__item:hover {
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68);
+    }
+    body.silver-screen .infinite-spiral__item {
+      border-color: rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    }
+    .infinite-spiral__img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: grayscale(var(--is-gray, 1));
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .infinite-spiral__item:hover .infinite-spiral__img {
+      filter: grayscale(0);
+      transform: scale(1.06);
+    }
   </style>
 </head>
 <body class="neon-city">
   <!-- SVG Optical Liquid Glass Refraction Filter + Skill Gradient -->
   <svg color-interpolation-filters="sRGB" style="position:fixed;width:0;height:0;pointer-events:none;opacity:0;" aria-hidden="true">
-    <defs>
+    <defs id="vzGlassSvgDefs">
       <linearGradient id="vzSkillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#9d50bb" />
         <stop offset="60%" stop-color="#c084fc" />
         <stop offset="100%" stop-color="#38bdf8" />
       </linearGradient>
-      <filter id="vzLiquidGlassFilter" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" x="0%" y="0%" width="100%" height="100%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="0.0018" result="blurred_source" />
-        <feImage id="vzGlassDispImg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="displacement_map" />
-        <feDisplacementMap id="vzGlassDispMap" in="blurred_source" in2="displacement_map" scale="0.016" xChannelSelector="R" yChannelSelector="G" result="displaced" />
-        <feColorMatrix in="displaced" type="saturate" values="1.45" result="displaced_saturated" />
-        <feImage id="vzGlassSpecImg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="specular_layer" />
-        <feComponentTransfer in="specular_layer" result="specular_faded">
-          <feFuncA type="linear" slope="0.22" />
-        </feComponentTransfer>
-        <feBlend in="specular_faded" in2="displaced_saturated" mode="screen" />
-      </filter>
       <filter id="vzLensDistortFilter" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" x="-6%" y="-6%" width="112%" height="112%">
         <feImage id="vzLensDispImg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="lens_map" />
         <feDisplacementMap id="vzLensDispMap" in="SourceGraphic" in2="lens_map" scale="0.075" xChannelSelector="R" yChannelSelector="G" result="lens_warped" />
@@ -3033,25 +3218,10 @@
     <div class="reel-container" id="reelContainer"></div>
   </div>
 
-  <!-- ================= 1. GLASSMORPHIC NAVBAR ================= -->
+  <!-- ================= 1. GLASSMORPHIC PILLNAV BAR ================= -->
   <header class="navbar" id="mainNavbar">
     <div class="container nav-inner">
-      <a href="#hero" class="nav-brand" aria-label="VZONED Home">
-        <img
-          id="navLogoImg"
-          src="images/vzoned.png"
-          alt="VZONED"
-          onerror="vzImgFallback(this, '1n9Ssh-8qKFaGhD7HdQ1XF8neUw6ea5N6', 'VZ')"
-        />
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#cinema" data-scramble="true">Video</a></li>
-        <li><a href="#work" data-scramble="true">Graphics</a></li>
-        <li><a href="#journey" data-scramble="true">About</a></li>
-        <li><button type="button" class="nav-link-btn" id="promptToolNavBtn" data-scramble="true">Prompt Tool</button></li>
-        <li><a href="https://murphism.com" target="_blank" rel="noopener" data-scramble="true">Learn From Me ↗</a></li>
-      </ul>
+      <div class="vz-pillnav-slot" id="vzPillNavSlot"></div>
 
       <div class="nav-actions">
         <div class="theme-switcher" role="group" aria-label="Theme Switcher">
@@ -3064,7 +3234,7 @@
         <button type="button" class="shuffle-btn" id="shuffleThemeBtn" title="Shuffle Theme" aria-label="Shuffle Theme">✦</button>
 
         <div class="hire-me-container">
-          <a href="#contact" class="hire-btn magnetic-btn">HIRE ME</a>
+          <a href="#contact" class="hire-btn" data-specular-btn="true" data-specular-variant="primary" data-specular-size="sm">HIRE ME</a>
           <div class="hire-dock" aria-label="Quick Contact Dock">
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=patilvaibhav5619@gmail.com" target="_blank" rel="noopener" class="hire-dock-link" title="Compose in Gmail">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"/></svg>
@@ -3077,25 +3247,6 @@
             </a>
           </div>
         </div>
-
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
-      </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer">
-      <div class="mobile-drawer-links">
-        <a href="#cinema">Video</a>
-        <a href="#work">Graphics</a>
-        <a href="#journey">About</a>
-        <a href="#prompt-tool" id="promptToolMobileBtn">Prompt Tool</a>
-        <a href="https://murphism.com" target="_blank" rel="noopener">Learn From Me ↗</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="filter-row" style="justify-content:flex-start;">
-        <button type="button" class="theme-btn filter-pill" data-theme="neon-city">Neon</button>
-        <button type="button" class="theme-btn filter-pill" data-theme="sunset-gold">Sunset</button>
-        <button type="button" class="theme-btn filter-pill" data-theme="midnight-blue">Midnight</button>
-        <button type="button" class="theme-btn filter-pill" data-theme="silver-screen">Silver</button>
       </div>
     </div>
   </header>
@@ -3350,6 +3501,10 @@
         <div class="section-head-center">
           <span class="section-eyebrow">05 / EXPERIENCE &amp; EDUCATION · BHOPAL → INDORE</span>
           <h2 class="section-title">CAREER JOURNEY</h2>
+          <p class="section-sub">Want the interactive metallic ID card, studio bio &amp; live credentials? Open Vaibhav's standalone Digital Business Card.</p>
+          <div style="margin-top:18px;display:flex;justify-content:center;">
+            <a href="about.html" class="btn-ghost-vz" id="journeyCardBtn">🪪 Open Digital Business Card ↗</a>
+          </div>
         </div>
 
         <div class="route-panel">
@@ -3395,6 +3550,18 @@
       <div class="vz-circular-carousel-wrap" id="vzCircularCarousel" aria-label="3D Cylindrical Artwork Carousel"></div>
     </section>
 
+    <!-- ================= 8C. WEBGL2 LIQUID LENS CAROUSEL (#flexShowcase) ================= -->
+    <section id="flexShowcase" class="section-pad">
+      <div class="container">
+        <div class="section-head-center" style="margin-bottom:26px;">
+          <span class="section-eyebrow">06C / WEBGL2 REFRACTIVE ARCHIVE</span>
+          <h2 class="section-title">LIQUID LENS DECK</h2>
+          <p class="section-sub">Drag across the optical liquid glass field, Shift+Scroll horizontally, or click any campaign plate to center and inspect its refractive dispersion.</p>
+        </div>
+      </div>
+      <div class="vz-flex-carousel-wrap" id="vzFlexCarousel" aria-label="Liquid Lens Artwork Carousel"></div>
+    </section>
+
     <!-- ================= 9. EDITORIAL WORKFLOW 3D PARALLAX (#editorial) ================= -->
     <section id="editorial" class="editorial-section">
       <div class="editorial-bg-fade" aria-hidden="true"></div>
@@ -3430,6 +3597,18 @@
           <span>SCROLL TO ZOOM</span>
         </div>
       </div>
+    </section>
+
+    <!-- ================= 9B. 3D MONOCHROME ARCHIVE HELIX (#spiralShowcase) ================= -->
+    <section id="spiralShowcase" class="section-pad">
+      <div class="container">
+        <div class="section-head-center" style="margin-bottom:24px;">
+          <span class="section-eyebrow">06D / MONOCHROME ARCHIVE HELIX</span>
+          <h2 class="section-title">INFINITE SPIRAL</h2>
+          <p class="section-sub">Continuous 3D helical campaign feed. Hover any plate to pause orbital drift and click to open the full lightbox.</p>
+        </div>
+      </div>
+      <div class="vz-infinite-spiral-wrap" id="vzInfiniteSpiral" aria-label="Infinite 3D Artwork Spiral"></div>
     </section>
 
     <!-- ================= 10. CLIENT & STUDENT WORDS (#testimonials) ================= -->
@@ -3504,6 +3683,7 @@
               </button>
               <a href="tel:+919575091584" class="contact-pill"><span>☏</span> +91 95750 91584</a>
               <a href="tel:+919303731642" class="contact-pill"><span>☏</span> +91 93037 31642</a>
+              <a href="about.html" class="contact-pill"><span>🪪</span> About &amp; Digital Card ↗</a>
             </div>
           </div>
 
@@ -3558,6 +3738,7 @@
   <!-- Toast Notification -->
   <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
 
+  <script src="assets/vz-reactbits.js"></script>
   <script>
     (() => {
       'use strict';
@@ -7256,6 +7437,875 @@ void main() {
         };
       }
 
+      /* -----------------------------------------------------------------------
+         @react-bits/FlexCarousel-JS-CSS (Pure WebGL2 FBO + Liquid Lens Port)
+      ----------------------------------------------------------------------- */
+      let flexCarouselCtrl = null;
+      let pillNavCtrl = null;
+
+      function initFlexCarousel(container, opts = {}) {
+        if (!container) return null;
+        const items = Array.isArray(opts.items) && opts.items.length ? opts.items : [];
+        if (!items.length) return null;
+
+        const BEND_PRESETS = {
+          liquid: { lensWidth: 0.74, lensHeight: 1.18, tilt: 62, roundness: 1, bend: 0.34, reach: 0.38, curl: 'twist', dispersion: 0.45, liquid: 0, followCursor: false },
+          ribbon: { lensWidth: 0.8, lensHeight: 0.8, tilt: 0, roundness: 1, bend: 0.34, reach: 0.34, curl: 'twist', dispersion: 0.4, liquid: 0, followCursor: false },
+          vortex: { lensWidth: 0.7, lensHeight: 0.95, tilt: 30, roundness: 1, bend: 0.46, reach: 0.3, curl: 'twist', dispersion: 0.5, liquid: 0, followCursor: false },
+          arch: { lensWidth: 0.8, lensHeight: 0.8, tilt: 0, roundness: 1, bend: 0.3, reach: 0.36, curl: 'rise', dispersion: 0.4, liquid: 0, followCursor: false }
+        };
+        const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3 };
+        const INTRO_DURATION = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35 };
+        const PIXEL_BUDGET = 4.5e6;
+        const TAPS = 12;
+
+        const presetCfg = BEND_PRESETS[opts.preset || 'liquid'] || BEND_PRESETS.liquid;
+        const intro = opts.intro ?? 'rise';
+        const cardHeightPct = opts.cardHeight ?? 0.5;
+        const gap = opts.gap ?? 12;
+        const squeeze = opts.squeeze ?? 0.2;
+        const focusOnClick = opts.focusOnClick ?? true;
+        const captions = opts.captions ?? true;
+        const fit = opts.fit ?? 'natural';
+        const radius = opts.radius ?? 0;
+        const lensWidth = opts.lensWidth ?? presetCfg.lensWidth;
+        const lensHeight = opts.lensHeight ?? presetCfg.lensHeight;
+        const tilt = opts.tilt ?? presetCfg.tilt;
+        const roundness = opts.roundness ?? presetCfg.roundness;
+        const bend = opts.bend ?? presetCfg.bend;
+        const reach = opts.reach ?? presetCfg.reach;
+        const curlMode = opts.curl ?? presetCfg.curl;
+        const dispersion = opts.dispersion ?? presetCfg.dispersion;
+        const followCursor = opts.followCursor ?? presetCfg.followCursor;
+        const autoplay = opts.autoplay ?? false;
+        const interval = opts.interval ?? 4;
+        const onItemClick = typeof opts.onItemClick === 'function' ? opts.onItemClick : null;
+
+        const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+        const wrap = (v, size) => ((((v + size * 0.5) % size) + size) % size) - size * 0.5;
+        const easeOut = (v) => 1 - Math.pow(1 - clamp01(v), 3);
+        const easeOutQuint = (v) => 1 - Math.pow(1 - clamp01(v), 5);
+
+        const root = document.createElement('div');
+        root.className = 'flex-carousel';
+        root.setAttribute('tabindex', '0');
+        root.setAttribute('role', 'region');
+        root.setAttribute('aria-roledescription', 'carousel');
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'flex-carousel__canvas';
+        root.appendChild(canvas);
+
+        let titleEl = null;
+        let subEl = null;
+        let reels = [];
+        let captionEl = null;
+
+        const buildDigitsHtml = (val) =>
+          String(val).padStart(2, '0').split('').map(() =>
+            '<span class="circular-carousel__digit"><span class="circular-carousel__reel">' +
+            '0123456789'.split('').map((n) => `<span>${n}</span>`).join('') +
+            '</span></span>'
+          ).join('');
+
+        if (captions) {
+          captionEl = document.createElement('div');
+          captionEl.className = 'flex-carousel__caption';
+          captionEl.innerHTML =
+            '<div class="flex-carousel__title"><span class="flex-carousel__title-main"></span><span class="flex-carousel__subtitle"></span></div>' +
+            `<div class="flex-carousel__count"><span class="circular-carousel__digits">${buildDigitsHtml(1)}</span><span> / ${String(items.length).padStart(2, '0')}</span></div>`;
+          root.appendChild(captionEl);
+          titleEl = captionEl.querySelector('.flex-carousel__title-main');
+          subEl = captionEl.querySelector('.flex-carousel__subtitle');
+          reels = Array.from(captionEl.querySelectorAll('.circular-carousel__reel'));
+        }
+
+        container.innerHTML = '';
+        container.appendChild(root);
+
+        const gl = canvas.getContext('webgl2', {
+          alpha: true,
+          antialias: true,
+          premultipliedAlpha: true,
+          powerPreference: 'high-performance'
+        });
+        if (!gl) return null;
+
+        const compile = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            console.warn('FlexCarousel shader error:', gl.getShaderInfoLog(sh));
+            return null;
+          }
+          return sh;
+        };
+        const link = (vsSrc, fsSrc) => {
+          const p = gl.createProgram();
+          const vs = compile(gl.VERTEX_SHADER, vsSrc);
+          const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+          if (!vs || !fs) return null;
+          gl.attachShader(p, vs);
+          gl.attachShader(p, fs);
+          gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+            console.warn('FlexCarousel link error:', gl.getProgramInfoLog(p));
+            return null;
+          }
+          gl.deleteShader(vs);
+          gl.deleteShader(fs);
+          return p;
+        };
+
+        const cardVertex = `#version 300 es
+in vec3 position;
+in vec2 uv;
+uniform vec4 uRect;
+uniform vec2 uResolution;
+out vec2 vUv;
+out vec2 vLocal;
+void main() {
+  vUv = uv;
+  vLocal = vec2(position.x, -position.y) * uRect.zw;
+  vec2 px = uRect.xy + vLocal;
+  gl_Position = vec4(px.x / uResolution.x * 2.0 - 1.0, 1.0 - px.y / uResolution.y * 2.0, 0.0, 1.0);
+}`;
+
+        const cardFragment = `#version 300 es
+precision highp float;
+uniform sampler2D tMap;
+uniform vec2 uSize;
+uniform vec2 uImage;
+uniform float uRadius;
+uniform float uAlpha;
+uniform float uReady;
+uniform float uShift;
+uniform float uDpr;
+uniform vec3 uPlaceholder;
+in vec2 vUv;
+in vec2 vLocal;
+out vec4 fragColor;
+
+float roundedBox(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+void main() {
+  float sd = roundedBox(vLocal, uSize * 0.5, min(uRadius, min(uSize.x, uSize.y) * 0.5));
+  float mask = clamp(0.5 - sd * uDpr, 0.0, 1.0);
+  vec2 local = vLocal / uSize + 0.5;
+  float cardAspect = uSize.x / max(uSize.y, 1.0);
+  float imageAspect = uImage.x / max(uImage.y, 1.0);
+  vec2 scale = imageAspect > cardAspect ? vec2(cardAspect / imageAspect, 1.0) : vec2(1.0, imageAspect / cardAspect);
+  scale /= 1.08;
+  vec2 uv = vec2(local.x, 1.0 - local.y);
+  uv = (uv - 0.5) * scale + 0.5;
+  uv.x += uShift * (1.0 - scale.x) * 0.5;
+  vec3 image = texture(tMap, uv).rgb;
+  vec3 color = mix(uPlaceholder, image, uReady);
+  float alpha = mask * uAlpha;
+  fragColor = vec4(color * alpha, alpha);
+}`;
+
+        const lensVertex = `#version 300 es
+void main() {
+  vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+        const lensFragment = `#version 300 es
+precision highp float;
+uniform sampler2D tScene;
+uniform vec2 uResolution;
+uniform float uDpr;
+uniform vec2 uCenter;
+uniform vec2 uHalf;
+uniform float uAngle;
+uniform float uExponent;
+uniform float uInner;
+uniform float uOuter;
+uniform float uFlow;
+uniform float uCurl;
+uniform float uDispersion;
+uniform float uStrength;
+uniform float uSceneAlpha;
+out vec4 fragColor;
+
+void main() {
+  vec2 frag = gl_FragCoord.xy / uDpr;
+  vec2 uv = frag / uResolution;
+  vec2 rel = frag - vec2(uCenter.x, uResolution.y - uCenter.y);
+  float ca = cos(uAngle);
+  float sa = sin(uAngle);
+  vec2 local = vec2(ca * rel.x + sa * rel.y, -sa * rel.x + ca * rel.y);
+  vec2 k = max(abs(local) / uHalf, vec2(1e-5));
+  float nd = pow(pow(k.x, uExponent) + pow(k.y, uExponent), 1.0 / uExponent);
+  vec2 grad = pow(k, vec2(uExponent - 1.0)) * sign(local) / uHalf * pow(nd, 1.0 - uExponent);
+  float glen = max(length(grad), 1e-6);
+  float edge = (nd - 1.0) / glen;
+  vec2 outward = grad / glen;
+  vec2 normal = vec2(ca * outward.x - sa * outward.y, sa * outward.x + ca * outward.y);
+  vec2 along = vec2(-normal.y, normal.x);
+
+  float t = clamp((edge + uInner) / max(uInner + uOuter, 1e-4), 0.0, 1.0);
+  float ramp = t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+  float slope = 16.0 * t * t * (1.0 - t) * (1.0 - t);
+  float reachX = rel.x / max(uResolution.x * 0.5, 1.0);
+  float side = smoothstep(0.02, 0.3, abs(reachX)) * (uCurl == 0.0 ? sign(reachX) : uCurl);
+  float lift = ramp * side * uFlow * uStrength;
+  vec2 swirl = along * along.y * side * slope * uFlow * uStrength * 0.35;
+  vec2 drift = vec2(0.0, -lift) - swirl;
+  vec2 shifted = uv + drift / uResolution;
+
+  vec2 texels = uResolution * uDpr;
+  vec2 gx = dFdx(shifted);
+  vec2 gy = dFdy(shifted);
+  gx *= min(1.0, 3.0 / max(length(gx * texels), 1e-4));
+  gy *= min(1.0, 3.0 / max(length(gy * texels), 1e-4));
+
+  vec4 color = textureGrad(tScene, shifted, gx, gy);
+  vec2 spread = vec2(0.0, side * slope * uFlow * uStrength) / uResolution * uDispersion;
+  float spreadPx = length(spread * texels);
+  if (color.a > 0.002 && spreadPx > 0.25) {
+    vec3 base = color.rgb / color.a;
+    vec3 sumColor = vec3(0.0);
+    vec3 sumWeight = vec3(0.0);
+    for (int i = 0; i < ${TAPS}; i++) {
+      float s = (float(i) + 0.5) / float(${TAPS});
+      vec4 c = textureGrad(tScene, shifted + spread * (s - 0.5), gx, gy);
+      vec3 w = max(1.0 - abs(vec3(s) - vec3(0.15, 0.5, 0.85)) * 2.6, 0.0) * c.a;
+      sumColor += c.rgb * (w / max(c.a, 0.002));
+      sumWeight += w;
+    }
+    vec3 split = mix(base, sumColor / max(sumWeight, vec3(1e-4)), clamp(sumWeight * 2.0, 0.0, 1.0));
+    color.rgb = mix(color.rgb, clamp(split, 0.0, 1.0) * color.a, smoothstep(0.25, 1.5, spreadPx));
+  }
+
+  fragColor = color * uSceneAlpha;
+}`;
+
+        const cardProg = link(cardVertex, cardFragment);
+        const lensProg = link(lensVertex, lensFragment);
+        if (!cardProg || !lensProg) return null;
+
+        const cLoc = {
+          position: gl.getAttribLocation(cardProg, 'position'),
+          uRect: gl.getUniformLocation(cardProg, 'uRect'),
+          uResolution: gl.getUniformLocation(cardProg, 'uResolution'),
+          tMap: gl.getUniformLocation(cardProg, 'tMap'),
+          uSize: gl.getUniformLocation(cardProg, 'uSize'),
+          uImage: gl.getUniformLocation(cardProg, 'uImage'),
+          uRadius: gl.getUniformLocation(cardProg, 'uRadius'),
+          uAlpha: gl.getUniformLocation(cardProg, 'uAlpha'),
+          uReady: gl.getUniformLocation(cardProg, 'uReady'),
+          uShift: gl.getUniformLocation(cardProg, 'uShift'),
+          uDpr: gl.getUniformLocation(cardProg, 'uDpr'),
+          uPlaceholder: gl.getUniformLocation(cardProg, 'uPlaceholder')
+        };
+
+        const lLoc = {
+          tScene: gl.getUniformLocation(lensProg, 'tScene'),
+          uResolution: gl.getUniformLocation(lensProg, 'uResolution'),
+          uDpr: gl.getUniformLocation(lensProg, 'uDpr'),
+          uCenter: gl.getUniformLocation(lensProg, 'uCenter'),
+          uHalf: gl.getUniformLocation(lensProg, 'uHalf'),
+          uAngle: gl.getUniformLocation(lensProg, 'uAngle'),
+          uExponent: gl.getUniformLocation(lensProg, 'uExponent'),
+          uInner: gl.getUniformLocation(lensProg, 'uInner'),
+          uOuter: gl.getUniformLocation(lensProg, 'uOuter'),
+          uFlow: gl.getUniformLocation(lensProg, 'uFlow'),
+          uCurl: gl.getUniformLocation(lensProg, 'uCurl'),
+          uDispersion: gl.getUniformLocation(lensProg, 'uDispersion'),
+          uStrength: gl.getUniformLocation(lensProg, 'uStrength'),
+          uSceneAlpha: gl.getUniformLocation(lensProg, 'uSceneAlpha')
+        };
+
+        // Unit quad VAO [-0.5 .. +0.5]
+        const quadVao = gl.createVertexArray();
+        gl.bindVertexArray(quadVao);
+        const quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([
+            -0.5, 0.5, 0,
+            -0.5, -0.5, 0,
+            0.5, 0.5, 0,
+            0.5, 0.5, 0,
+            -0.5, -0.5, 0,
+            0.5, -0.5, 0
+          ]),
+          gl.STATIC_DRAW
+        );
+        gl.enableVertexAttribArray(cLoc.position);
+        gl.vertexAttribPointer(cLoc.position, 3, gl.FLOAT, false, 0, 0);
+
+        const screenVao = gl.createVertexArray();
+        gl.bindVertexArray(null);
+
+        // Offscreen FBO + texture
+        const fbo = gl.createFramebuffer();
+        const fboTex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, fboTex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        const state = {
+          width: 1,
+          height: 1,
+          dpr: 1,
+          pxW: 1,
+          pxH: 1,
+          offset: 0,
+          targetOffset: 0,
+          velocity: 0,
+          totalWidth: 1,
+          dragging: false,
+          dragMoved: false,
+          dragStartX: 0,
+          dragStartY: 0,
+          lastX: 0,
+          lastMoveTime: 0,
+          pointerX: 0.5,
+          pointerY: 0.5,
+          visible: true,
+          hasEnteredView: false,
+          introStart: 0,
+          activeIndex: -1,
+          autoTimer: 0,
+          lightMode: document.body.classList.contains('silver-screen'),
+          lastFrame: 0,
+          raf: 0
+        };
+
+        const neutralPx = new Uint8Array([30, 32, 42, 255]);
+        const cards = items.map((item, idx) => {
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, neutralPx);
+
+          const card = {
+            index: idx,
+            item,
+            tex,
+            ready: 0,
+            imgW: 800,
+            imgH: 1000,
+            aspect: FIT_ASPECT[fit] || 0.8,
+            basePos: 0,
+            cardW: 200,
+            cardH: 250,
+            rect: [0, 0, 200, 250]
+          };
+
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.decoding = 'async';
+          const upload = () => {
+            if (!im.naturalWidth || !im.naturalHeight) return;
+            card.imgW = im.naturalWidth;
+            card.imgH = im.naturalHeight;
+            if (fit === 'natural') {
+              card.aspect = Math.max(0.56, Math.min(1.75, card.imgW / card.imgH));
+            }
+            gl.bindTexture(gl.TEXTURE_2D, card.tex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+            card.ready = 1;
+            layoutCards();
+          };
+          im.onload = () => (im.decode ? im.decode().then(upload, upload) : upload());
+          im.src = item.src;
+          return card;
+        });
+
+        function layoutCards() {
+          const H = Math.max(120, state.height);
+          const cardH = Math.max(96, H * clamp01(cardHeightPct));
+          let cursor = 0;
+          cards.forEach((c) => {
+            const w = cardH * c.aspect;
+            c.cardW = w;
+            c.cardH = cardH;
+            c.basePos = cursor + w * 0.5;
+            cursor += w + gap;
+          });
+          state.totalWidth = Math.max(1, cursor);
+        }
+
+        function resize() {
+          const r = root.getBoundingClientRect();
+          const w = Math.max(1, Math.round(r.width));
+          const h = Math.max(1, Math.round(r.height));
+          const maxDpr = Math.sqrt(PIXEL_BUDGET / Math.max(1, w * h));
+          const dpr = Math.min(window.devicePixelRatio || 1, maxDpr, 2);
+          const pxW = Math.max(1, Math.round(w * dpr));
+          const pxH = Math.max(1, Math.round(h * dpr));
+          state.width = w;
+          state.height = h;
+          state.dpr = dpr;
+          state.pxW = pxW;
+          state.pxH = pxH;
+          if (canvas.width !== pxW || canvas.height !== pxH) {
+            canvas.width = pxW;
+            canvas.height = pxH;
+            gl.bindTexture(gl.TEXTURE_2D, fboTex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, pxW, pxH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          }
+          layoutCards();
+        }
+
+        function updateCaption(idx) {
+          if (!captionEl || idx === state.activeIndex || idx < 0 || idx >= items.length) return;
+          state.activeIndex = idx;
+          const it = items[idx];
+          if (titleEl) titleEl.textContent = it.title || '';
+          if (subEl) subEl.textContent = it.subtitle || '';
+          const digits = String(idx + 1).padStart(2, '0');
+          if (reels[0]) reels[0].style.transform = `translateY(${-Number(digits[0]) * 10}%)`;
+          if (reels[1]) reels[1].style.transform = `translateY(${-Number(digits[1]) * 10}%)`;
+        }
+
+        function render(now) {
+          if (!state.visible) { state.raf = 0; return; }
+          const dt = state.lastFrame ? Math.min((now - state.lastFrame) / 1000, 0.05) : 0.016;
+          state.lastFrame = now;
+
+          if (!state.hasEnteredView) {
+            state.raf = 0;
+            return;
+          }
+
+          if (!state.introStart) {
+            state.introStart = now;
+            root.setAttribute('data-ready', '');
+          }
+          const introDur = (INTRO_DURATION[intro] || 1.6) * 1000;
+          const introP = intro === 'none' ? 1 : clamp01((now - state.introStart) / introDur);
+          const rise = 1 - easeOutQuint(introP);
+          const sceneAlpha = intro === 'none' ? 1 : easeOut(clamp01(introP * 1.65));
+
+          if (!state.dragging) {
+            if (Math.abs(state.velocity) > 0.4) {
+              state.targetOffset += state.velocity * dt;
+              state.velocity *= Math.exp(-dt * 4.8);
+            } else {
+              state.velocity = 0;
+            }
+            state.offset += (state.targetOffset - state.offset) * (1 - Math.exp(-dt * 10));
+          }
+
+          if (autoplay && !state.dragging) {
+            state.autoTimer += dt;
+            if (state.autoTimer >= interval) {
+              state.autoTimer = 0;
+              focusIndex((state.activeIndex + 1) % items.length);
+            }
+          }
+
+          const W = state.width;
+          const H = state.height;
+          const totalW = state.totalWidth;
+
+          // Center card tracking
+          let closestIdx = 0;
+          let minCenterDist = Infinity;
+
+          cards.forEach((c) => {
+            const xRel = wrap(c.basePos - state.offset, totalW);
+            const distNorm = Math.min(1.5, Math.abs(xRel) / Math.max(W * 0.5, 1));
+            const sq = 1 - squeeze * Math.min(1, distNorm) * 0.35;
+            const drawW = c.cardW * sq;
+            const drawH = c.cardH * sq;
+            const cx = W * 0.5 + xRel;
+            const cy = H * 0.47 + rise * (H * 0.36 + distNorm * 42);
+            c.rect = [cx, cy, drawW, drawH];
+            const d = Math.abs(xRel);
+            if (d < minCenterDist) {
+              minCenterDist = d;
+              closestIdx = c.index;
+            }
+          });
+          updateCaption(closestIdx);
+
+          gl.disable(gl.CULL_FACE);
+          gl.disable(gl.DEPTH_TEST);
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+          // PASS 1: Cards -> FBO
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.viewport(0, 0, state.pxW, state.pxH);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          gl.useProgram(cardProg);
+          gl.bindVertexArray(quadVao);
+          gl.uniform2f(cLoc.uResolution, W, H);
+          gl.uniform1f(cLoc.uRadius, radius);
+          gl.uniform1f(cLoc.uDpr, state.dpr);
+          gl.uniform1i(cLoc.tMap, 0);
+          if (state.lightMode) gl.uniform3f(cLoc.uPlaceholder, 0.85, 0.87, 0.91);
+          else gl.uniform3f(cLoc.uPlaceholder, 0.12, 0.13, 0.17);
+
+          const halfVis = W * 0.5 + 340;
+          for (let i = 0; i < cards.length; i++) {
+            const c = cards[i];
+            const [cx, cy, cw, ch] = c.rect;
+            if (cx + cw * 0.5 < W * 0.5 - halfVis || cx - cw * 0.5 > W * 0.5 + halfVis) continue;
+            const shift = Math.max(-1, Math.min(1, (cx - W * 0.5) / Math.max(W * 0.5, 1)));
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, c.tex);
+            gl.uniform4f(cLoc.uRect, cx, cy, cw, ch);
+            gl.uniform2f(cLoc.uSize, cw, ch);
+            gl.uniform2f(cLoc.uImage, c.imgW, c.imgH);
+            gl.uniform1f(cLoc.uAlpha, 1.0);
+            gl.uniform1f(cLoc.uReady, c.ready);
+            gl.uniform1f(cLoc.uShift, shift * 0.35);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+          }
+
+          // PASS 2: Lens Post-Process -> Screen
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.viewport(0, 0, state.pxW, state.pxH);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          gl.useProgram(lensProg);
+          gl.bindVertexArray(screenVao);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, fboTex);
+          gl.uniform1i(lLoc.tScene, 0);
+          gl.uniform2f(lLoc.uResolution, W, H);
+          gl.uniform1f(lLoc.uDpr, state.dpr);
+          const lx = followCursor ? state.pointerX * W : W * 0.5;
+          const ly = followCursor ? state.pointerY * H : H * 0.5;
+          gl.uniform2f(lLoc.uCenter, lx, ly);
+          gl.uniform2f(lLoc.uHalf, W * 0.5 * lensWidth * 0.72, H * 0.5 * lensHeight * 0.72);
+          gl.uniform1f(lLoc.uAngle, (tilt * Math.PI) / 180);
+          gl.uniform1f(lLoc.uExponent, 2.0 + (1.0 - clamp01(roundness)) * 6.0);
+          const minDim = Math.min(W, H);
+          gl.uniform1f(lLoc.uInner, minDim * 0.08);
+          gl.uniform1f(lLoc.uOuter, minDim * Math.max(0.05, reach) * 0.78);
+          gl.uniform1f(lLoc.uFlow, minDim * bend * 0.46);
+          gl.uniform1f(lLoc.uCurl, curlMode === 'twist' ? 0.0 : 1.0);
+          gl.uniform1f(lLoc.uDispersion, dispersion);
+          gl.uniform1f(lLoc.uStrength, 1.0);
+          gl.uniform1f(lLoc.uSceneAlpha, sceneAlpha);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+          state.raf = requestAnimationFrame(render);
+        }
+
+        function wake() {
+          if (!state.raf && state.visible && state.hasEnteredView) {
+            state.lastFrame = performance.now();
+            state.raf = requestAnimationFrame(render);
+          }
+        }
+
+        function focusIndex(idx) {
+          const targetCard = cards[(idx + cards.length) % cards.length];
+          if (!targetCard) return;
+          const diff = wrap(targetCard.basePos - state.targetOffset, state.totalWidth);
+          state.targetOffset += diff;
+          state.velocity = 0;
+          wake();
+        }
+
+        root.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          state.dragging = true;
+          state.dragMoved = false;
+          state.velocity = 0;
+          state.dragStartX = e.clientX;
+          state.dragStartY = e.clientY;
+          state.lastX = e.clientX;
+          state.lastMoveTime = performance.now();
+          root.setAttribute('data-dragging', '');
+          root.setPointerCapture?.(e.pointerId);
+        });
+
+        root.addEventListener('pointermove', (e) => {
+          const r = root.getBoundingClientRect();
+          state.pointerX = clamp01((e.clientX - r.left) / Math.max(1, r.width));
+          state.pointerY = clamp01((e.clientY - r.top) / Math.max(1, r.height));
+          if (!state.dragging) return;
+          const dx = e.clientX - state.lastX;
+          if (Math.hypot(e.clientX - state.dragStartX, e.clientY - state.dragStartY) > 6) {
+            state.dragMoved = true;
+          }
+          const now = performance.now();
+          const dt = Math.max(0.008, (now - state.lastMoveTime) / 1000);
+          state.velocity = (-dx / dt) * 0.55;
+          state.targetOffset -= dx;
+          state.offset = state.targetOffset;
+          state.lastX = e.clientX;
+          state.lastMoveTime = now;
+        });
+
+        const endDrag = (e) => {
+          if (!state.dragging) return;
+          state.dragging = false;
+          root.removeAttribute('data-dragging');
+          if (root.hasPointerCapture?.(e.pointerId)) root.releasePointerCapture(e.pointerId);
+
+          if (!state.dragMoved && focusOnClick) {
+            const r = root.getBoundingClientRect();
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            let hitCard = null;
+            let bestDist = Infinity;
+            cards.forEach((c) => {
+              const [cx, cy, cw, ch] = c.rect;
+              if (Math.abs(px - cx) <= cw * 0.56 && Math.abs(py - cy) <= ch * 0.58) {
+                const d = Math.abs(px - cx);
+                if (d < bestDist) { bestDist = d; hitCard = c; }
+              }
+            });
+            if (hitCard) {
+              if (hitCard.index === state.activeIndex && onItemClick) {
+                onItemClick(hitCard.item, hitCard.index);
+              } else {
+                focusIndex(hitCard.index);
+              }
+            }
+          }
+        };
+        root.addEventListener('pointerup', endDrag);
+        root.addEventListener('pointercancel', endDrag);
+
+        // Non-trapping wheel: only capture intentional horizontal wheel or Shift+Wheel
+        root.addEventListener('wheel', (e) => {
+          const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+          if (!isHorizontal) return;
+          e.preventDefault();
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          state.targetOffset += delta * 0.9;
+          wake();
+        }, { passive: false });
+
+        root.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            focusIndex(state.activeIndex + 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            focusIndex(state.activeIndex - 1);
+          } else if (e.key === 'Enter' && onItemClick && state.activeIndex >= 0) {
+            e.preventDefault();
+            onItemClick(items[state.activeIndex], state.activeIndex);
+          }
+        });
+
+        new ResizeObserver(() => { resize(); wake(); }).observe(root);
+        new IntersectionObserver(([entry]) => {
+          state.visible = entry.isIntersecting;
+          if (state.visible) {
+            state.hasEnteredView = true;
+            wake();
+          } else if (state.raf) {
+            cancelAnimationFrame(state.raf);
+            state.raf = 0;
+          }
+        }, { threshold: 0.05 }).observe(root);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
+          else wake();
+        });
+
+        resize();
+        const rect0 = root.getBoundingClientRect();
+        if (rect0.top < window.innerHeight && rect0.bottom > 0) {
+          state.hasEnteredView = true;
+          wake();
+        }
+
+        return {
+          focusIndex,
+          setLightMode(flag) { state.lightMode = Boolean(flag); wake(); },
+          wake
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         @react-bits/InfiniteSpiral-JS-CSS (3D Monochrome Helix Port)
+      ----------------------------------------------------------------------- */
+      function initInfiniteSpiral(container, opts = {}) {
+        if (!container) return null;
+        const items = Array.isArray(opts.items) && opts.items.length ? opts.items : [];
+        if (!items.length) return null;
+
+        const animationMode = opts.animationMode || 'auto';
+        const speed = opts.speed ?? 0.55;
+        const direction = opts.direction || 'up';
+        const radius = opts.radius ?? 170;
+        const cardWidth = opts.cardWidth ?? 100;
+        const cardHeight = opts.cardHeight ?? 100;
+        const verticalSpacing = opts.verticalSpacing ?? 60;
+        const perspective = opts.perspective ?? 1000;
+        const cardsPerTurn = opts.cardsPerTurn ?? 7;
+        const rotation = opts.rotation ?? 0;
+        const cardTilt = opts.cardTilt ?? 0;
+        const cardRadius = opts.cardRadius ?? 10;
+        const centerScale = opts.centerScale ?? 1.2;
+        const edgeFade = opts.edgeFade ?? 0.3;
+        const edgeBlur = opts.edgeBlur ?? 6;
+        const pauseOnHover = opts.pauseOnHover ?? true;
+        const imageFit = opts.imageFit || 'cover';
+        const grayscale = opts.grayscale ?? 1;
+        const onItemClick = typeof opts.onItemClick === 'function' ? opts.onItemClick : null;
+
+        const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+        const modulo = (v, div) => ((v % div) + div) % div;
+        const smoothstep = (min, max, val) => {
+          const x = clamp((val - min) / (max - min || 1), 0, 1);
+          return x * x * (3 - 2 * x);
+        };
+
+        const root = document.createElement('div');
+        root.className = 'infinite-spiral';
+        root.style.perspective = `${perspective}px`;
+        root.style.setProperty('--infinite-spiral-card-width', `${cardWidth}px`);
+        root.style.setProperty('--infinite-spiral-card-height', `${cardHeight}px`);
+        root.style.setProperty('--infinite-spiral-card-radius', `${cardRadius}px`);
+        root.style.setProperty('--is-gray', String(grayscale));
+
+        const stage = document.createElement('div');
+        stage.className = 'infinite-spiral__stage';
+        root.appendChild(stage);
+
+        const cardEls = items.map((item, index) => {
+          const el = document.createElement('div');
+          el.className = 'infinite-spiral__item';
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', item.title || item.alt || `Spiral piece ${index + 1}`);
+          const img = document.createElement('img');
+          img.className = 'infinite-spiral__img';
+          img.src = item.src;
+          img.alt = item.alt || item.title || `Artwork ${index + 1}`;
+          img.style.objectFit = imageFit;
+          img.loading = 'eager';
+          img.decoding = 'async';
+          img.onerror = function () {
+            if (window.vzImgFallback) window.vzImgFallback(this, item.id || '', item.title || 'VZ');
+          };
+          el.appendChild(img);
+          el.addEventListener('click', () => {
+            if (onItemClick) onItemClick(item, index);
+          });
+          el.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && onItemClick) {
+              e.preventDefault();
+              onItemClick(item, index);
+            }
+          });
+          stage.appendChild(el);
+          return el;
+        });
+
+        container.innerHTML = '';
+        container.appendChild(root);
+
+        let progress = 0;
+        let targetProgress = 0;
+        let autoSpeed = 0;
+        let hovered = false;
+        let visible = true;
+        let prevTime = performance.now();
+        let rafId = 0;
+        let bounds = root.getBoundingClientRect();
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        root.addEventListener('mouseenter', () => { hovered = true; });
+        root.addEventListener('mouseleave', () => { hovered = false; });
+
+        new ResizeObserver(() => {
+          bounds = root.getBoundingClientRect();
+        }).observe(root);
+
+        const render = (time) => {
+          if (!visible) { rafId = 0; return; }
+          const delta = Math.min((time - prevTime) / 1000, 0.05);
+          prevTime = time;
+
+          const autoEnabled = animationMode === 'auto' || animationMode === 'all';
+          const paused = pauseOnHover && hovered;
+          const dirMult = direction === 'down' ? -1 : 1;
+          const desired = autoEnabled && visible && !(reducedMotion && reducedMotion.matches) && !paused
+            ? speed * dirMult
+            : 0;
+          autoSpeed += (desired - autoSpeed) * (1 - Math.exp(-delta * 7));
+          targetProgress += autoSpeed * delta;
+          progress += (targetProgress - progress) * (1 - Math.exp(-delta * 11));
+
+          const count = items.length;
+          const half = count / 2;
+          const width = Math.max(bounds.width, 1);
+          const height = Math.max(bounds.height, 1);
+          const fit = Math.min(1, width / (cardWidth * 2.8), height / (cardHeight * 2.35));
+          const responsiveRadius = Math.min(radius, Math.max(72, width * 0.36)) * fit;
+          const fadeStart = clamp(1 - edgeFade, 0, 0.98);
+          const turnSize = Math.max(cardsPerTurn, 1);
+
+          for (let i = 0; i < count; i++) {
+            const card = cardEls[i];
+            let offset = i - progress;
+            offset = modulo(offset + half, count) - half;
+
+            const edge = Math.min(Math.abs(offset) / Math.max(half, 1), 1);
+            const opacity = 1 - smoothstep(fadeStart, 1, edge);
+            const focus = 1 - Math.min(Math.abs(offset) / Math.max(turnSize * 0.65, 1), 1);
+            const scale = (1 + (centerScale - 1) * focus) * fit;
+            const angle = offset * (360 / turnSize) + rotation;
+            const rad = (angle * Math.PI) / 180;
+            const x = Math.sin(rad) * responsiveRadius;
+            const z = Math.cos(rad) * responsiveRadius;
+            const depthScale = clamp(perspective / Math.max(perspective - z, 1), 0.72, 1.45);
+            const visualScale = scale * depthScale;
+            const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
+            const blur = edgeBlur * smoothstep(0.35, 1, edge);
+
+            card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${(offset * verticalSpacing * fit).toFixed(2)}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+            card.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : 'none';
+            card.style.zIndex = String(Math.round(depth * 100000) + i);
+            card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
+          }
+
+          rafId = requestAnimationFrame(render);
+        };
+
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible && !rafId) {
+            prevTime = performance.now();
+            rafId = requestAnimationFrame(render);
+          } else if (!visible && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }, { threshold: 0.02 }).observe(root);
+
+        rafId = requestAnimationFrame(render);
+        return { isPaused: () => hovered && pauseOnHover };
+      }
+
       function applyTheme(name, persist) {
         if (!THEMES.includes(name)) name = 'neon-city';
         activeTheme = name;
@@ -7289,6 +8339,15 @@ void main() {
         if (circularCarouselCtrl) {
           circularCarouselCtrl.setFadeColor(name === 'silver-screen' ? '#e8edf6' : '#000000');
         }
+        if (flexCarouselCtrl) {
+          flexCarouselCtrl.setLightMode(name === 'silver-screen');
+        }
+        if (pillNavCtrl) {
+          pillNavCtrl.setTheme(name === 'silver-screen' ? 'light' : 'dark');
+        }
+        document.querySelectorAll('.specular-button:not(.specular-button--primary)').forEach((btn) => {
+          btn.style.setProperty('--sb-text-color', name === 'silver-screen' ? '#0f172a' : '#f5f5f5');
+        });
       }
 
       /* =======================================================================
@@ -7380,6 +8439,10 @@ void main() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
           });
         });
+        window.VZReactBits?.enhanceTiltedCards?.(track, '.cinema-card', (card) => {
+          const film = list.find((x) => x.id === card.dataset.fid);
+          return { captionText: film ? film.title : 'Watch Film', rotateAmplitude: 11, scaleOnHover: 1.035, glare: 0.48, shadow: 0.52 };
+        });
       }
 
       const AI_VIDEOS = [
@@ -7419,6 +8482,10 @@ void main() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
           });
         });
+        window.VZReactBits?.enhanceTiltedCards?.(grid, '.ai-video-card', (card) => {
+          const item = list.find((x) => x.id === card.dataset.aivid);
+          return { captionText: item ? item.title : 'Watch AI Reel', rotateAmplitude: 10, scaleOnHover: 1.03, glare: 0.45, glareColor: '#7dd3fc', shadow: 0.5 };
+        });
       }
 
       function renderPodcasts() {
@@ -7447,6 +8514,10 @@ void main() {
           card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
           });
+        });
+        window.VZReactBits?.enhanceTiltedCards?.(grid, '.podcast-card', (card) => {
+          const item = pods.find((x) => x.id === card.dataset.podId);
+          return { captionText: item ? item.title : 'Play Episode', rotateAmplitude: 11, scaleOnHover: 1.035, glare: 0.45, glareColor: '#fcd34d', shadow: 0.52 };
         });
       }
 
@@ -7492,6 +8563,14 @@ void main() {
             if (item) openTheaterModal(item, 'PEOPLE\'S CHOICE WINNER');
           });
         });
+        window.VZReactBits?.enhanceTiltedCards?.(grid, '.rank-card', {
+          showTooltip: false,
+          rotateAmplitude: 10,
+          scaleOnHover: 1.03,
+          glare: 0.42,
+          glareColor: '#c084fc',
+          shadow: 0.48
+        });
       }
 
       function renderSkillset() {
@@ -7503,8 +8582,8 @@ void main() {
           : SKILLS.filter((s) => s.cat === activeSkillCat);
 
         const circ = 175.93;
-        grid.innerHTML = list.map((s) => `
-          <article class="skill-card">
+        grid.innerHTML = list.map((s, idx) => `
+          <article class="skill-card" data-skill-idx="${idx}" tabindex="0">
             <div class="skill-ring-row">
               <div class="skill-ring-box">
                 <svg class="skill-ring-svg" viewBox="0 0 68 68" aria-hidden="true">
@@ -7521,8 +8600,24 @@ void main() {
             <div class="skill-tags">
               ${s.tools.map((t) => `<span class="skill-tag">${t}</span>`).join('')}
             </div>
+            <span class="skill-flip-hint">Click to flip stack ↻</span>
           </article>
         `).join('');
+
+        window.VZReactBits?.enhanceTiltedCards?.(grid, '.skill-card', (card) => {
+          const item = list[Number(card.dataset.skillIdx)];
+          return {
+            captionText: 'Flip ↻ ' + (item ? item.name : ''),
+            rotateAmplitude: 11,
+            scaleOnHover: 1.035,
+            glare: 0.45,
+            shadow: 0.45,
+            flipOnClick: true,
+            backHtml: item
+              ? `<div><span class="section-eyebrow" style="margin-bottom:6px;">PIPELINE BLUEPRINT</span><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:0.05em;">${item.name}</h3><p style="font-size:12px;opacity:0.86;margin-top:8px;line-height:1.6;">${item.desc}</p></div><div><div class="skill-tags" style="margin-bottom:10px;">${item.tools.map((t) => `<span class="skill-tag">${t}</span>`).join('')}</div><span class="skill-flip-hint">Click again to return ↺</span></div>`
+              : ''
+          };
+        });
 
         const fills = grid.querySelectorAll('.skill-ring-fill');
         const io = new IntersectionObserver((entries) => {
@@ -7682,6 +8777,7 @@ void main() {
           });
         });
 
+        window.VZReactBits?.enhanceSpecularButtons?.(document.getElementById('vzModalBody'));
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -7727,6 +8823,7 @@ void main() {
           navigator.clipboard?.writeText(document.getElementById('ptOutput').value).catch(() => {});
           showToast('✓ Director prompt copied!');
         });
+        window.VZReactBits?.enhanceSpecularButtons?.(document.getElementById('vzModalBody'));
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -7753,6 +8850,7 @@ void main() {
             </div>
           </div>
         `;
+        window.VZReactBits?.enhanceSpecularButtons?.(document.getElementById('vzModalBody'));
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -7786,6 +8884,7 @@ void main() {
         const nextBtn = document.getElementById('lbNextBtn');
         if (prevBtn) prevBtn.addEventListener('click', () => openLightboxModal(items[(activeLightboxIdx - 1 + items.length) % items.length]));
         if (nextBtn) nextBtn.addEventListener('click', () => openLightboxModal(items[(activeLightboxIdx + 1) % items.length]));
+        window.VZReactBits?.enhanceSpecularButtons?.(document.getElementById('vzModalBody'));
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -7844,6 +8943,7 @@ void main() {
           closeVzModal();
         });
 
+        window.VZReactBits?.enhanceSpecularButtons?.(document.getElementById('vzModalBody'));
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -7852,8 +8952,10 @@ void main() {
         activeLightboxIdx = -1;
         const modal = document.getElementById('vzModal');
         if (!modal || !modal.classList.contains('open')) return;
+        const body = document.getElementById('vzModalBody');
+        window.VZReactBits?.disposeSpecularButtons?.(body);
         modal.classList.remove('open');
-        document.getElementById('vzModalBody').innerHTML = '';
+        if (body) body.innerHTML = '';
         document.body.style.overflow = '';
       }
 
@@ -8102,8 +9204,48 @@ void main() {
             lightMode: activeTheme === 'silver-screen'
           });
         } catch (_) {}
-        try { initLiquidGlassFilter(); } catch (_) {}
+        try { window.VZReactBits?.initVzGlassFilters?.(); } catch (_) { initLiquidGlassFilter(); }
         try { initLensDistortionFilter(); } catch (_) {}
+        try {
+          pillNavCtrl = window.VZReactBits?.initPillNav?.(document.getElementById('vzPillNavSlot'), {
+            logo: 'images/vzoned.png',
+            logoAlt: 'VZONED',
+            logoHref: '#hero',
+            items: [
+              { label: 'Video', href: '#cinema' },
+              { label: 'Graphics', href: '#work' },
+              { label: 'About', href: 'about.html' },
+              { label: 'Prompt Tool', href: '#prompt-tool', id: 'promptToolNavBtn' },
+              { label: 'Learn From Me ↗', href: 'https://murphism.com', target: '_blank', rel: 'noopener' }
+            ],
+            activeHref: '#cinema',
+            itemStyle: 'pill',
+            hoverEffect: 'fill',
+            indicator: 'dot',
+            layout: 'split',
+            surface: 'glass',
+            size: 'md',
+            bounce: 0.3,
+            stretch: 0.5,
+            collapse: 'auto',
+            intro: true,
+            theme: activeTheme === 'silver-screen' ? 'light' : 'dark',
+            extraDrawerHtml:
+              '<div class="filter-row" style="justify-content:flex-start;">' +
+              '<button type="button" class="theme-btn filter-pill" data-theme="neon-city">Neon</button>' +
+              '<button type="button" class="theme-btn filter-pill" data-theme="sunset-gold">Sunset</button>' +
+              '<button type="button" class="theme-btn filter-pill" data-theme="midnight-blue">Midnight</button>' +
+              '<button type="button" class="theme-btn filter-pill" data-theme="silver-screen">Silver</button>' +
+              '</div>',
+            onItemClick: (item, _idx, e) => {
+              if (item.href === '#prompt-tool') {
+                if (e) e.preventDefault();
+                openPromptToolModal();
+              }
+            }
+          });
+          applyTheme(activeTheme, false);
+        } catch (_) {}
         try {
           initTextLoop(document.getElementById('vzTextLoopBand'), {
             text: 'VAIBHAV PATIL ✦ VZONED ✦ TURNING VISIONS',
@@ -8188,6 +9330,16 @@ void main() {
         renderJourneySection();
         renderClientsClean();
         try {
+          window.VZReactBits?.enhanceTiltedCards?.(document.getElementById('testimonials'), '.review-card', {
+            showTooltip: false,
+            rotateAmplitude: 10,
+            scaleOnHover: 1.03,
+            glare: 0.42,
+            shadow: 0.45
+          });
+          window.VZReactBits?.enhanceSpecularButtons?.(document);
+        } catch (_) {}
+        try {
           const CYLINDER_ITEMS = [
             { id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv', src: 'assets/artwork/samxink-tattoos.webp', localSrc: 'assets/artwork/samxink-tattoos.webp', alt: 'SamXInk Tattoos Editorial Poster', title: 'SamXInk Tattoos', subtitle: 'SamXInk Studio', trivia: 'SamXInk • Where Skin Becomes Canvas' },
             { id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K', src: 'assets/artwork/samsung-galaxy-z-fold-7.webp', localSrc: 'assets/artwork/samsung-galaxy-z-fold-7.webp', alt: 'Samsung Galaxy Z Fold7 Key Art', title: 'Galaxy Z Fold7', subtitle: 'Samsung Experience', trivia: 'Samsung Experience Store • Retail Campaign' },
@@ -8226,6 +9378,70 @@ void main() {
             depthFade: 0.55,
             innerShade: 0.6,
             cornerRadius: 12,
+            onItemClick: (item) => openLightboxModal({ ...item, client: item.subtitle })
+          });
+        } catch (_) {}
+        try {
+          const FLEX_AND_SPIRAL_ITEMS = [
+            { id: '1QhUmGIrXFtobVWziPSBiZIHGYiwRv2kv', src: 'assets/artwork/samxink-tattoos.webp', localSrc: 'assets/artwork/samxink-tattoos.webp', alt: 'SamXInk Tattoos Editorial Poster', title: 'SamXInk Tattoos', subtitle: 'SamXInk Studio', trivia: 'SamXInk • Where Skin Becomes Canvas' },
+            { id: '12VcpSMS0HQPtH8ag4Dq-Z3A2dehbiF-K', src: 'assets/artwork/samsung-galaxy-z-fold-7.webp', localSrc: 'assets/artwork/samsung-galaxy-z-fold-7.webp', alt: 'Samsung Galaxy Z Fold7 Key Art', title: 'Galaxy Z Fold7', subtitle: 'Samsung Experience', trivia: 'Samsung Experience Store • Retail Campaign' },
+            { id: '1PG_aEpOO_BDL4TtcflEEMqncTGsYLWpB', src: 'assets/artwork/retro-carnival-season-11.webp', localSrc: 'assets/artwork/retro-carnival-season-11.webp', alt: 'Retro Carnival Season 11 Poster', title: 'Retro Carnival S11', subtitle: 'Retro Events', trivia: 'Retro Events • +430% Weekly Reach' },
+            { id: '1MDEfsfL2OU7FGokyhOyFkx4NqqWvIp54', src: 'assets/artwork/murphism-video-editing-promo.webp', localSrc: 'assets/artwork/murphism-video-editing-promo.webp', alt: 'Murphism Video Editing Promo', title: 'Learn Video Editing', subtitle: 'Murphism', trivia: 'Murphism • Indore Course Promotion' },
+            { id: '1Je7RLYKiQnm9hqRRONzgCBtk-p9A2UT1', src: 'assets/artwork/sahab-ji-champaran-offer.webp', localSrc: 'assets/artwork/sahab-ji-champaran-offer.webp', alt: 'Sahab Ji Champaran Offer', title: 'Sahab Ji Champaran', subtitle: 'Sahab Ji Hospitality', trivia: 'Sahab Ji • Conversion Key Visual' },
+            { id: '1HL7nDlQ_kbGEoD5PpU__3kRLl1XgkVEq', src: 'assets/artwork/t-serv-scorpio-before-after.webp', localSrc: 'assets/artwork/t-serv-scorpio-before-after.webp', alt: 'T-Serv Scorpio Before and After', title: 'T-Serv Scorpio', subtitle: 'City Motor Works', trivia: 'Automotive Restoration Visual' },
+            { id: '1MudO-kj1gyU4PVNuDIN4PIBTI8xWaOZM', src: 'assets/artwork/samxink-canvas-campaign.webp', localSrc: 'assets/artwork/samxink-canvas-campaign.webp', alt: 'SamXInk Canvas Campaign', title: 'SamXInk Canvas', subtitle: 'SamXInk Studio', trivia: 'Layered Editorial Composition' },
+            { id: '1XGXQ21g7UN_Dj84aC_vF1EM8eAVmCdYT', src: 'assets/artwork/murphism-diwali-course-offer.webp', localSrc: 'assets/artwork/murphism-diwali-course-offer.webp', alt: 'Murphism Diwali Offer', title: 'Murphism Course Offer', subtitle: 'Murphism', trivia: 'Diwali Campaign Offer Visual' },
+            { id: '1jfnqDrL-nJAEWe_EqhPRwpCliEqacjML', src: 'assets/artwork/murphism-dhanteras.webp', localSrc: 'assets/artwork/murphism-dhanteras.webp', alt: 'Murphism Dhanteras Poster', title: 'Murphism Dhanteras', subtitle: 'Murphism', trivia: 'Gold Festive Key Art' },
+            { id: '1RklltNMMQ2XQDLiaOSt-dLd9jpjylCgL', src: 'assets/artwork/retro-carnival-entry-offer.webp', localSrc: 'assets/artwork/retro-carnival-entry-offer.webp', alt: 'Retro First 300 Entries', title: 'Retro Entry Offer', subtitle: 'Retro Events', trivia: 'Conversion Event Creative' },
+            { id: '1W7e7mOfh1CDeHwVNl68Q0Midq5JrX2LW', src: 'assets/artwork/sun-boilers-sunmax.webp', localSrc: 'assets/artwork/sun-boilers-sunmax.webp', alt: 'SUNMAX Technical Sheet', title: 'SUNMAX Technical', subtitle: 'Sun Boilers', trivia: 'Industrial Print Layout' },
+            { id: '1pxr1TG8JTDO5rEWJBTJl-4JDtxlb9GZk', src: 'assets/artwork/tambola-tickets.webp', localSrc: 'assets/artwork/tambola-tickets.webp', alt: 'Tambola Tickets', title: 'Tambola Tickets', subtitle: 'Retro Events', trivia: 'Layered Type Announcement' }
+          ];
+          flexCarouselCtrl = initFlexCarousel(document.getElementById('vzFlexCarousel'), {
+            items: FLEX_AND_SPIRAL_ITEMS,
+            preset: 'liquid',
+            intro: 'rise',
+            cardHeight: 0.5,
+            gap: 12,
+            squeeze: 0.2,
+            focusOnClick: true,
+            captions: true,
+            fit: 'natural',
+            radius: 0,
+            lensWidth: 0.74,
+            lensHeight: 1.18,
+            tilt: 62,
+            roundness: 1,
+            bend: 0.34,
+            reach: 0.38,
+            curl: 'twist',
+            dispersion: 0.45,
+            liquid: 0,
+            followCursor: false,
+            autoplay: false,
+            interval: 4,
+            captureWheel: false,
+            onItemClick: (item) => openLightboxModal({ ...item, client: item.subtitle })
+          });
+          initInfiniteSpiral(document.getElementById('vzInfiniteSpiral'), {
+            items: FLEX_AND_SPIRAL_ITEMS,
+            animationMode: 'auto',
+            speed: 0.55,
+            radius: 170,
+            cardWidth: 100,
+            cardHeight: 100,
+            verticalSpacing: 60,
+            perspective: 1000,
+            cardRadius: 10,
+            centerScale: 1.2,
+            edgeBlur: 6,
+            cardsPerTurn: 7,
+            pauseOnHover: true,
+            direction: 'up',
+            rotation: 0,
+            cardTilt: 0,
+            edgeFade: 0.3,
+            imageFit: 'cover',
+            grayscale: 1,
             onItemClick: (item) => openLightboxModal({ ...item, client: item.subtitle })
           });
         } catch (_) {}
@@ -8277,12 +9493,12 @@ void main() {
           if (tcEl) tcEl.textContent = `${hh}:${mm}:${ss}:${ff} · 24FPS`;
         }, 42);
 
-        // Theme Switcher & Shuffle Controls
-        document.querySelectorAll('.theme-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            applyTheme(btn.dataset.theme, true);
-            showToast(`Theme: ${THEME_LABELS[btn.dataset.theme] || btn.dataset.theme}`);
-          });
+        // Theme Switcher & Shuffle Controls (Delegated for Desktop + PillNav Mobile Drawer)
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.theme-btn');
+          if (!btn || !btn.dataset.theme) return;
+          applyTheme(btn.dataset.theme, true);
+          showToast(`Theme: ${THEME_LABELS[btn.dataset.theme] || btn.dataset.theme}`);
         });
         const shuffleBtn = document.getElementById('shuffleThemeBtn');
         if (shuffleBtn) {
@@ -8291,16 +9507,6 @@ void main() {
             const next = others[Math.floor(Math.random() * others.length)];
             applyTheme(next, true);
             showToast(`Theme: ${THEME_LABELS[next] || next}`);
-          });
-        }
-
-        // Mobile Drawer Toggle
-        const mobileToggle = document.getElementById('mobileToggle');
-        const mobileDrawer = document.getElementById('mobileDrawer');
-        if (mobileToggle && mobileDrawer) {
-          mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
-          mobileDrawer.querySelectorAll('a').forEach((a) => {
-            a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
           });
         }
 
@@ -8383,12 +9589,9 @@ void main() {
         document.getElementById('vzModalClose').addEventListener('click', closeVzModal);
         document.getElementById('vzModal').addEventListener('click', (e) => { if (e.target.id === 'vzModal') closeVzModal(); });
         document.getElementById('assetManagerBtn').addEventListener('click', openAssetManagerModal);
-        document.getElementById('promptToolNavBtn')?.addEventListener('click', openPromptToolModal);
-        document.getElementById('promptToolMobileBtn')?.addEventListener('click', (e) => {
-          e.preventDefault();
-          mobileDrawer?.classList.remove('open');
-          openPromptToolModal();
-        });
+        if (window.location.hash === '#prompt-tool') {
+          setTimeout(() => openPromptToolModal(), 250);
+        }
 
         // Animation Speed Graph Switcher + Live Apple Motion Principle Sampler
         const GRAPH_CURVES = {
@@ -8610,7 +9813,8 @@ void main() {
             let label = '';
             let round = false;
             if (target.closest('#wfSliderWrap')) { label = 'DRAG'; round = true; }
-            else if (target.closest('#vzCircularCarousel')) { label = 'DRAG'; round = true; }
+            else if (target.closest('#vzCircularCarousel, #vzFlexCarousel')) { label = 'DRAG'; round = true; }
+            else if (target.closest('.infinite-spiral__item')) { label = 'INSPECT'; }
             else if (target.closest('#vzWarpTextBand')) { label = 'WARP'; }
             else if (target.closest('#vzParticleTextBand')) { label = 'BURST'; }
             else if (target.closest('.orbit-card')) { label = 'INSPECT'; }
@@ -8683,7 +9887,9 @@ void main() {
           { id: 'journey', code: 'CH 06', title: 'JOURNEY', rgb: '168, 85, 247' },
           { id: 'clients', code: 'CH 07', title: 'CLIENTS', rgb: '192, 132, 252' },
           { id: 'circularShowcase', code: 'CH 07B', title: '3D CYLINDER', rgb: '192, 132, 252' },
+          { id: 'flexShowcase', code: 'CH 07C', title: 'LIQUID LENS', rgb: '56, 189, 248' },
           { id: 'editorial', code: 'CH 08', title: 'WORKFLOW', rgb: '157, 80, 187' },
+          { id: 'spiralShowcase', code: 'CH 08B', title: 'SPIRAL HELIX', rgb: '192, 132, 252' },
           { id: 'testimonials', code: 'CH 09', title: 'WORDS', rgb: '245, 158, 11' },
           { id: 'contact', code: 'CH 10', title: 'CONTACT', rgb: '56, 189, 248' }
         ];
@@ -8738,6 +9944,13 @@ void main() {
           if (hudZDepth) hudZDepth.textContent = `Z: -${String(Math.round(window.scrollY * 0.35)).padStart(4, '0')}px`;
           if (hudDots) {
             hudDots.querySelectorAll('.hud-dot').forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+          }
+          if (pillNavCtrl) {
+            if (['work', 'curvedGallery', 'circularShowcase', 'flexShowcase', 'editorial', 'spiralShowcase'].includes(ch.id)) {
+              pillNavCtrl.setActiveHref('#work');
+            } else if (['cinema', 'ai-videos', 'podcasts', 'ranking'].includes(ch.id)) {
+              pillNavCtrl.setActiveHref('#cinema');
+            }
           }
         }
         window.addEventListener('scroll', updateActiveChapter, { passive: true });
@@ -8969,25 +10182,7 @@ void main() {
           trigger3DDepthLoop();
         }, { passive: true });
 
-        // Interactive 3D Card Tilt (Cinema, Ranking, Skillset, Testimonials)
-        if (!reducedMotion) {
-          document.addEventListener('mousemove', (e) => {
-            const card = e.target.closest('.cinema-card, .ai-video-card, .podcast-card, .rank-card, .skill-card, .review-card');
-            if (!card) return;
-            card.classList.add('vz-3d-tilt');
-            const r = card.getBoundingClientRect();
-            const cx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-            const cy = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-            card.style.transform = `perspective(900px) translateZ(14px) rotateX(${(-cy * 9).toFixed(2)}deg) rotateY(${(cx * 11).toFixed(2)}deg)`;
-          }, { passive: true });
-
-          document.addEventListener('mouseout', (e) => {
-            const card = e.target.closest('.cinema-card, .ai-video-card, .podcast-card, .rank-card, .skill-card, .review-card');
-            if (card && !card.contains(e.relatedTarget)) {
-              card.style.transform = '';
-            }
-          });
-        }
+        // Interactive 3D TiltedCard Spring Physics handles card tilt & glare cleanly.
 
         // Initial 3D depth pass
         trigger3DDepthLoop();
@@ -9002,8 +10197,8 @@ void main() {
           glowEl.style.textShadow = `${x}px ${y}px 45px ${color}`;
         }, { passive: true });
 
-        // Magnetic Buttons
-        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        // Magnetic Buttons (exclude WebGL SpecularButtons so active/hover transitions stay crisp)
+        document.querySelectorAll('.magnetic-btn:not(.specular-button)').forEach((btn) => {
           btn.addEventListener('mousemove', (e) => {
             const r = btn.getBoundingClientRect();
             btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.22}px, ${(e.clientY - r.top - r.height / 2) * 0.22}px)`;
