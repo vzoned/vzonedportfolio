@@ -636,15 +636,26 @@ body.silver-screen .specular-button:not(.specular-button--primary) {
   transform: rotate(-45deg);
 }
 
-.pill-nav__panel {
+.pill-nav__panel,
+.pill-nav__panel.pill-nav__surface {
   position: absolute;
   top: calc(var(--pn-h) + 12px);
   left: 0;
   width: min(300px, calc(100vw - 32px));
   z-index: 2500;
-  padding: 10px;
+  padding: 12px;
   border-radius: 24px;
   box-sizing: border-box;
+  background: rgba(11, 13, 22, 0.94);
+  backdrop-filter: blur(26px) saturate(1.4);
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body.silver-screen .pill-nav__panel,
+body.silver-screen .pill-nav__panel.pill-nav__surface {
+  background: rgba(248, 250, 255, 0.96);
+  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .pill-nav__menu {
@@ -759,24 +770,33 @@ body.silver-screen .specular-button:not(.specular-button--primary) {
   isolation: isolate;
 }
 
+.tilted-card__front {
+  transition: opacity 0.2s ease;
+}
+
+.tilted-card[data-flipped] .tilted-card__front {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .tilted-card__back {
   position: absolute;
   inset: 0;
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 22px;
-  background: linear-gradient(155deg, rgba(22, 16, 40, 0.94) 0%, rgba(10, 14, 26, 0.96) 100%);
+  background: linear-gradient(155deg, rgba(44, 24, 82, 0.94) 0%, rgba(12, 16, 30, 0.98) 100%);
   color: #ffffff;
-  border: 1px solid rgba(192, 132, 252, 0.34);
-  z-index: 4;
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  z-index: 8;
 }
 
 body.silver-screen .tilted-card__back {
-  background: linear-gradient(155deg, #ffffff 0%, #eef2ff 100%);
+  background: linear-gradient(155deg, #f3e8ff 0%, #ffffff 100%);
   color: #0f172a;
-  border-color: rgba(125, 63, 150, 0.25);
+  border-color: rgba(125, 63, 150, 0.32);
 }
 
 .tilted-card__layer {

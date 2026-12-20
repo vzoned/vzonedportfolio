@@ -110,47 +110,47 @@
     const vw = Math.max(320, Math.min(1240, global.innerWidth || 1200));
     const markup = [
       createChromaticGlassFilterMarkup('vzLiquidGlassFilter', 360, 220, 22, {
-        distortionScale: -90,
+        distortionScale: -48,
+        redOffset: 0,
+        greenOffset: 6,
+        blueOffset: 12,
+        displace: 0.4,
+        borderWidth: 0.05,
+        brightness: 50,
+        opacity: 0.95,
+        blur: 11
+      }),
+      createChromaticGlassFilterMarkup('vzGlassFilterNav', vw, 72, 36, {
+        distortionScale: -48,
+        redOffset: 0,
+        greenOffset: 6,
+        blueOffset: 12,
+        displace: 0.4,
+        borderWidth: 0.04,
+        brightness: 50,
+        opacity: 0.96,
+        blur: 11
+      }),
+      createChromaticGlassFilterMarkup('vzGlassFilterCard', 340, 260, 24, {
+        distortionScale: -64,
         redOffset: 0,
         greenOffset: 8,
         blueOffset: 16,
         displace: 0.45,
-        borderWidth: 0.07,
+        borderWidth: 0.06,
         brightness: 50,
-        opacity: 0.93,
-        blur: 11
-      }),
-      createChromaticGlassFilterMarkup('vzGlassFilterNav', vw, 72, 36, {
-        distortionScale: -180,
-        redOffset: 0,
-        greenOffset: 10,
-        blueOffset: 20,
-        displace: 0.5,
-        borderWidth: 0.07,
-        brightness: 50,
-        opacity: 0.93,
-        blur: 11
-      }),
-      createChromaticGlassFilterMarkup('vzGlassFilterCard', 340, 260, 24, {
-        distortionScale: -140,
-        redOffset: 0,
-        greenOffset: 10,
-        blueOffset: 20,
-        displace: 0.5,
-        borderWidth: 0.07,
-        brightness: 50,
-        opacity: 0.93,
+        opacity: 0.95,
         blur: 11
       }),
       createChromaticGlassFilterMarkup('vzGlassFilterSection', vw, 520, 38, {
-        distortionScale: -180,
+        distortionScale: -72,
         redOffset: 0,
-        greenOffset: 10,
-        blueOffset: 20,
-        displace: 0.5,
-        borderWidth: 0.07,
+        greenOffset: 8,
+        blueOffset: 16,
+        displace: 0.45,
+        borderWidth: 0.06,
         brightness: 50,
-        opacity: 0.93,
+        opacity: 0.95,
         blur: 11
       })
     ].join('');
