@@ -3748,6 +3748,7 @@
       <div class="footer-tools-row">
         <button type="button" class="footer-pill-btn" id="assetManagerBtn">⚙ Drive Asset Manager</button>
         <button type="button" class="footer-pill-btn" id="retroTvBtn" title="Experimental Lab">📺 Retro TV</button>
+        <a href="admin.html" class="footer-pill-btn" id="studioAdminBtn" title="Owner-Only Billing &amp; Priority Portal">🔒 Studio Admin</a>
       </div>
     </div>
   </footer>
@@ -9687,8 +9688,13 @@ void main() {
           window.open(`https://wa.me/919575091584?text=${encodeURIComponent(`Hi Vaibhav! I'm ${name}. Project: ${type}. ${msg}`)}`, '_blank', 'noopener');
         });
 
-        // Escape, Reels ArrowUp/ArrowDown, & Lightbox Arrow Navigation
+        // Escape, Reels ArrowUp/ArrowDown, Lightbox & Owner Admin Shortcut
         document.addEventListener('keydown', (e) => {
+          if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+            e.preventDefault();
+            window.location.href = 'admin.html';
+            return;
+          }
           if (e.key === 'Escape') { activeLightboxIdx = -1; closeReelOverlay(); closeVzModal(); }
           const reelsOpen = document.getElementById('reels')?.classList.contains('active');
           if (reelsOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {

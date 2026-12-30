@@ -161,7 +161,7 @@
     });
     defs.insertAdjacentHTML('beforeend', markup);
 
-    document.querySelectorAll('main > section:not(#hero):not(#clients)').forEach((sec) => {
+    document.querySelectorAll('main > section:not(#hero):not(#clients):not([data-no-section-glass])').forEach((sec) => {
       sec.classList.add('vz-section-glass');
     });
   }

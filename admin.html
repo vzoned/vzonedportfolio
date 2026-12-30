@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>VZONED Studio Admin | Billing, Quotations &amp; Priority</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239d50bb'/%3E%3Cstop offset='100%25' stop-color='%231e1b38'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EVZ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vz-reactbits.css" />
+
+  <style>
+    :root {
+      --vz-purple: #9d50bb;
+      --vz-purple-dark: #7d3f96;
+      --vz-purple-light: #c084fc;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-fast-slow: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-squash: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --surface-bg: #05070b;
+      --text-primary: #f3f5f8;
+      --text-secondary: rgba(243, 245, 248, 0.78);
+      --text-muted: rgba(243, 245, 248, 0.56);
+      --accent-primary: #c084fc;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, rgba(168, 214, 255, 0.032) 48%, rgba(255, 255, 255, 0.065) 100%);
+      --glass-border: rgba(226, 242, 255, 0.2);
+      --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(114, 198, 248, 0.16), 0 18px 46px rgba(0, 0, 0, 0.36);
+      --nav-bg: rgba(7, 12, 22, 0.4);
+      --ambient-grad: radial-gradient(circle at 22% 18%, rgba(157, 80, 187, 0.16) 0%, transparent 48%),
+                      radial-gradient(circle at 80% 78%, rgba(56, 189, 248, 0.12) 0%, transparent 46%),
+                      linear-gradient(150deg, #05070b 0%, #0a0f1d 55%, #060912 100%);
+      --grade-rgb: 157, 80, 187;
+    }
+    body.sunset-gold {
+      --surface-bg: #110907;
+      --text-primary: #fff7ed;
+      --text-secondary: rgba(255, 237, 213, 0.8);
+      --text-muted: rgba(255, 237, 213, 0.56);
+      --accent-primary: #f59e0b;
+      --glass-border: rgba(251, 191, 36, 0.26);
+      --nav-bg: rgba(17, 9, 7, 0.42);
+      --ambient-grad: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.2) 0%, transparent 48%),
+                      radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.16) 0%, transparent 50%),
+                      linear-gradient(150deg, #110907 0%, #221016 55%, #120c09 100%);
+      --grade-rgb: 245, 158, 11;
+    }
+    body.midnight-blue {
+      --surface-bg: #060c18;
+      --text-primary: #f5f8ff;
+      --text-secondary: rgba(226, 232, 240, 0.8);
+      --text-muted: rgba(226, 232, 240, 0.56);
+      --accent-primary: #6a8aff;
+      --glass-border: rgba(147, 197, 253, 0.28);
+      --nav-bg: rgba(6, 12, 24, 0.42);
+      --ambient-grad: radial-gradient(circle at 80% 18%, rgba(106, 138, 255, 0.22) 0%, transparent 48%),
+                      radial-gradient(circle at 20% 78%, rgba(157, 80, 187, 0.18) 0%, transparent 50%),
+                      linear-gradient(150deg, #060c18 0%, #0d1b38 55%, #070d19 100%);
+      --grade-rgb: 106, 138, 255;
+    }
+    body.silver-screen {
+      --surface-bg: #f3f5f8;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #7d3f96;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(226, 236, 252, 0.38) 55%, rgba(255, 255, 255, 0.58) 100%);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --nav-bg: rgba(243, 245, 248, 0.72);
+      --ambient-grad: radial-gradient(circle at 20% 20%, rgba(157, 80, 187, 0.12) 0%, transparent 45%),
+                      radial-gradient(circle at 82% 76%, rgba(106, 138, 255, 0.14) 0%, transparent 48%),
+                      linear-gradient(150deg, #f3f5f8 0%, #e8edf6 55%, #f5f2f9 100%);
+      --grade-rgb: 125, 63, 150;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.4s ease, color 0.35s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .bg-placeholder {
+      position: fixed;
+      inset: 0;
+      background: var(--ambient-grad);
+      z-index: -999;
+      pointer-events: none;
+    }
+    #cinemaAtmosphere {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -998;
+      pointer-events: none;
+    }
+    .vz-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -997;
+      pointer-events: none;
+      background: radial-gradient(760px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--grade-rgb), 0.2) 0%, transparent 72%);
+    }
+
+    /* Security Lock Screen */
+    .gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 470px;
+      border-radius: 30px;
+      padding: 34px 30px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), 0 32px 72px rgba(0, 0, 0, 0.55);
+      backdrop-filter: url(#vzGlassFilterCard) blur(18px) saturate(1.55);
+      -webkit-backdrop-filter: blur(18px) saturate(1.55);
+      animation: fadeScaleUp 0.52s var(--ease-squash) both;
+    }
+    @keyframes fadeScaleUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    body.silver-screen .gate-badge {
+      color: #b91c1c;
+    }
+    .gate-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.55rem;
+      letter-spacing: 0.05em;
+      line-height: 0.96;
+    }
+    .gate-sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* Form Controls */
+    .field-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+    .vz-input, .vz-select, .vz-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(6, 9, 16, 0.56);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    body.silver-screen .vz-input,
+    body.silver-screen .vz-select,
+    body.silver-screen .vz-textarea {
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .vz-input:focus, .vz-select:focus, .vz-textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(var(--grade-rgb), 0.18);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .checkbox-row input { accent-color: #9d50bb; width: 15px; height: 15px; }
+
+    /* Admin Navbar & Shell */
+    .admin-shell { display: none; padding-bottom: 84px; }
+    .admin-shell.unlocked { display: block; animation: fadeScaleUp 0.45s var(--ease-apple) both; }
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 2000;
+      background: var(--nav-bg);
+      backdrop-filter: url(#vzGlassFilterNav) blur(14px) saturate(1.65);
+      -webkit-backdrop-filter: blur(14px) saturate(1.65);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
+    }
+    .nav-inner {
+      width: 100%;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .vz-pillnav-slot { flex: 1; min-width: 0; display: flex; align-items: center; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .theme-switcher {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .theme-btn.active {
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #ffffff;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+    .sync-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #f59e0b;
+    }
+    .sync-pill.live .sync-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 96px 22px 0;
+    }
+    /* Section-level padding & tabs */
+    .navbar, .admin-panel, .admin-panel label, .quadrant-svg text, .kpi-card { user-select: none; -webkit-user-select: none; }
+    .vz-input, .vz-textarea, .code-box, .a4-sheet { user-select: text; -webkit-user-select: text; }
+    .admin-panel { display: none; }
+    .admin-panel.vz-section-glass::before,
+    section[data-no-section-glass]::before,
+    section[data-no-section-glass].vz-section-glass::before {
+      display: none !important;
+      content: none !important;
+    }
+    .admin-panel.active {
+      display: block;
+      animation: panelSlideIn 0.42s var(--ease-fast-slow) both;
+    }
+    @keyframes panelSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+    .page-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      letter-spacing: 0.06em;
+      line-height: 0.96;
+    }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card { min-height: 132px; border-radius: 22px; }
+    .kpi-card .tilted-card__face {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: url(#vzGlassFilterCard) blur(12px) saturate(1.55);
+      -webkit-backdrop-filter: blur(12px) saturate(1.55);
+      border-radius: 22px;
+      padding: 20px;
+      justify-content: space-between;
+    }
+    .kpi-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.35rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-top: 8px;
+    }
+    .kpi-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Glass Panels & Grid Layouts */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: url(#vzGlassFilterCard) blur(14px) saturate(1.5);
+      -webkit-backdrop-filter: blur(14px) saturate(1.5);
+      border-radius: 24px;
+      padding: 24px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .seg-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-squash), background 0.2s ease, color 0.2s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(to bottom, #9d50bb 0%, #7d3f96 100%);
+      color: #ffffff;
+    }
+
+    /* Template Format Picker */
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .tpl-chip {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-squash), border-color 0.25s ease, background 0.25s ease;
+    }
+    .tpl-chip:hover { transform: translateY(-2px); border-color: var(--accent-primary); }
+    .tpl-chip.active {
+      border-color: var(--accent-primary);
+      background: rgba(var(--grade-rgb), 0.16);
+      box-shadow: 0 0 0 1px var(--accent-primary);
+    }
+    .tpl-chip strong { display: block; font-size: 12.5px; }
+    .tpl-chip span { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--text-muted); }
+
+    /* Line Items */
+    .line-item-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 66px 104px 36px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .icon-del-btn {
+      width: 34px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Pipeline Stage Builder */
+    .stage-box {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 8px;
+    }
+
+    /* Live A4 Preview Sheet */
+    .preview-sticky {
+      position: sticky;
+      top: 90px;
+    }
+    .a4-frame {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: #090b10;
+    }
+    .a4-sheet {
+      padding: 28px 26px;
+      color: #f8fafc;
+      font-size: 12px;
+      min-height: 620px;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    .a4-sheet.tpl-obsidian {
+      background: linear-gradient(170deg, #160f26 0%, #090b10 35%);
+      color: #f8fafc;
+    }
+    .a4-sheet.tpl-pipeline-quote {
+      background: linear-gradient(170deg, #0d1629 0%, #080a12 36%);
+      color: #f8fafc;
+    }
+    .a4-sheet.tpl-murphism {
+      background: #ffffff;
+      color: #0f172a;
+      border-top: 8px solid #7c3aed;
+    }
+    .a4-sheet.tpl-gst-formal {
+      background: #ffffff;
+      color: #0f172a;
+      border-top: 8px solid #0f172a;
+    }
+    .a4-sheet.is-light .a4-muted { color: #475569; }
+    .a4-muted { color: #94a3b8; }
+    .a4-sheet.is-light .a4-box {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .a4-box {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+    .a4-table th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .a4-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 11.5px;
+    }
+
+    /* Status Badges & Priority Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .st-paid, .st-accepted, .st-delivered { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .st-unpaid, .st-p0 { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .st-partial, .st-p1 { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .st-draft, .st-p2 { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .st-p3 { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    body.silver-screen .st-paid, body.silver-screen .st-accepted, body.silver-screen .st-delivered { color: #15803d; }
+    body.silver-screen .st-unpaid, body.silver-screen .st-p0 { color: #b91c1c; }
+    body.silver-screen .st-partial, body.silver-screen .st-p1 { color: #b45309; }
+    body.silver-screen .st-draft, body.silver-screen .st-p2 { color: #0369a1; }
+
+    /* Ledger Table */
+    .ledger-wrap { overflow-x: auto; }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    .ledger-table th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .ledger-table td {
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: middle;
+    }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .mini-btn:hover { border-color: var(--accent-primary); transform: translateY(-1px); }
+    .mini-btn.pay { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #4ade80; }
+    body.silver-screen .mini-btn.pay { color: #15803d; }
+
+    /* Priority Matrix & Project Completion Cards */
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .project-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.3s var(--ease-squash), border-color 0.25s ease;
+    }
+    .project-card:hover { border-color: var(--accent-primary); transform: translateY(-3px); }
+    .proj-ring-box {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .proj-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .proj-ring-bg { fill: none; stroke: rgba(148, 163, 184, 0.22); stroke-width: 5.5; }
+    .proj-ring-fill { fill: none; stroke: #c084fc; stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 163.36; transition: stroke-dashoffset 0.7s var(--ease-fast-slow); }
+    .proj-ring-val {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    }
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stage-toggle-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .stage-toggle-pill.done {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+    body.silver-screen .stage-toggle-pill.done { color: #15803d; }
+
+    .quadrant-svg {
+      width: 100%;
+      height: 250px;
+      border-radius: 16px;
+      background: rgba(6, 9, 16, 0.55);
+      border: 1px solid var(--glass-border);
+    }
+    body.silver-screen .quadrant-svg { background: rgba(248, 250, 252, 0.9); }
+
+    .range-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .range-wrap input[type="range"] { width: 100%; accent-color: #9d50bb; }
+
+    .code-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(5, 7, 12, 0.85);
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      max-height: 230px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .vz-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 9900;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 12, 20, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+    .vz-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col, .project-list { grid-template-columns: 1fr; }
+      .preview-sticky { position: relative; top: auto; }
+    }
+    @media (max-width: 720px) {
+      .theme-switcher, .sync-pill { display: none; }
+      .kpi-grid, .form-grid-2, .form-grid-3, .tpl-grid { grid-template-columns: 1fr; }
+      .line-item-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Direct Crisp Vector Print Layout */
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      body > *:not(#printVectorHost) { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      #printVectorHost { display: block !important; position: static !important; width: 100% !important; }
+      .a4-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        page-break-after: always;
+      }
+    }
+    #printVectorHost { display: none; }
+  </style>
+</head>
+<body class="neon-city">
+  <svg color-interpolation-filters="sRGB" style="position:fixed;width:0;height:0;pointer-events:none;opacity:0;" aria-hidden="true">
+    <defs id="vzGlassSvgDefs"></defs>
+  </svg>
+
+  <div class="bg-placeholder" aria-hidden="true"></div>
+  <canvas id="cinemaAtmosphere" aria-hidden="true"></canvas>
+  <div class="vz-spotlight" aria-hidden="true"></div>
+
+  <!-- ================= 1. OWNER-ONLY ACCESS GATE ================= -->
+  <section id="adminGateScreen" class="gate-screen" aria-label="Studio Owner Authentication">
+    <div class="gate-card">
+      <div class="gate-badge">🔒 STUDIO OWNER ONLY · VZONED</div>
+      <h1 class="gate-title">VAIBHAV PATIL ADMIN</h1>
+      <p class="gate-sub">
+        Private Billing, Quotation Generator &amp; Project Priority Portal. Visitors on the public link remain on the portfolio; sign in with your Studio PIN or authorized device.
+      </p>
+
+      <form id="gateForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label class="field-label" for="gatePinInput">Admin Passcode / PIN</label>
+          <input type="password" id="gatePinInput" class="vz-input" placeholder="Enter your private Studio PIN" autocomplete="current-password" required />
+        </div>
+
+        <details id="gateSheetDetails" style="border:1px solid var(--glass-border);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,0.025);">
+          <summary style="cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-secondary);">
+            ⚙ GOOGLE SHEET BRIDGE URL (OPTIONAL / FIRST-TIME SETUP)
+          </summary>
+          <div style="margin-top:10px;">
+            <label class="field-label" for="gateUrlInput">Apps Script Web App URL</label>
+            <input type="url" id="gateUrlInput" class="vz-input" placeholder="https://script.google.com/macros/s/.../exec" />
+            <p style="font-size:11px;color:var(--text-muted);margin-top:6px;">Leave blank on initial setup to unlock with your Studio PIN, copy the Google Apps Script, and connect your Google Sheet inside Settings.</p>
+          </div>
+        </details>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="gateTrustDevice" checked />
+          <span>Trust &amp; remember this device (Mac / Phone quick access)</span>
+        </label>
+
+        <div id="gateErrorBox" style="display:none;color:#f87171;font-family:'JetBrains Mono',monospace;font-size:11px;"></div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+          <button type="submit" id="gateUnlockBtn" data-specular-btn="true" data-specular-variant="primary" data-specular-size="lg">
+            🔓 Unlock Studio Admin
+          </button>
+          <button type="button" id="gateBiometricBtn" style="display:none;" data-specular-btn="true" data-specular-size="md">
+            👆 Unlock via Device Touch ID / Passkey
+          </button>
+          <a href="index.html" data-specular-btn="true" data-specular-size="md">
+            ← I'm a Visitor — View Public Portfolio
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 2. PRIVATE STUDIO WORKSPACE ================= -->
+  <div id="adminAppShell" class="admin-shell">
+    <header class="navbar">
+      <div class="nav-inner">
+        <div class="vz-pillnav-slot" id="vzAdminPillNav"></div>
+        <div class="nav-actions">
+          <span class="sync-pill" id="sheetSyncBadge" title="Google Sheets Status">
+            <span class="sync-dot"></span>
+            <span id="sheetSyncLabel">Sheet Not Linked</span>
+          </span>
+          <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+            <button type="button" class="theme-btn active" data-theme="neon-city">Neon</button>
+            <button type="button" class="theme-btn" data-theme="sunset-gold">Sunset</button>
+            <button type="button" class="theme-btn" data-theme="midnight-blue">Midnight</button>
+            <button type="button" class="theme-btn" data-theme="silver-screen">Silver</button>
+          </div>
+          <button type="button" id="lockAdminBtn" data-specular-btn="true" data-specular-size="sm">🔒 Lock</button>
+          <a href="index.html" data-specular-btn="true" data-specular-variant="primary" data-specular-size="sm">← Portfolio</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- PANEL 1: OVERVIEW -->
+      <section id="tab-overview" class="admin-panel active" data-no-section-glass="true">
+        <div class="head-row">
+          <div>
+            <span class="section-eyebrow">VZONED COMMAND CENTER</span>
+            <h2 class="page-title">STUDIO OVERVIEW</h2>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="ov-action" data-go-builder="Invoice" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">+ New Invoice / Bill</button>
+            <button type="button" class="ov-action" data-go-builder="Quotation" data-specular-btn="true" data-specular-size="md">+ Video Quotation</button>
+            <button type="button" id="syncNowTopBtn" data-specular-btn="true" data-specular-size="md">↻ Sync Sheet</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="section-eyebrow">COLLECTED REVENUE</span>
+            <div class="kpi-val" id="kpiPaidVal">₹0</div>
+            <div class="kpi-sub" id="kpiPaidSub">0 paid invoices</div>
+          </article>
+          <article class="kpi-card">
+            <span class="section-eyebrow">UNPAID / PENDING</span>
+            <div class="kpi-val" id="kpiUnpaidVal" style="color:#f87171;">₹0</div>
+            <div class="kpi-sub" id="kpiUnpaidSub">0 pending bills</div>
+          </article>
+          <article class="kpi-card">
+            <span class="section-eyebrow">OPEN QUOTATIONS</span>
+            <div class="kpi-val" id="kpiQuoteVal" style="color:#38bdf8;">₹0</div>
+            <div class="kpi-sub" id="kpiQuoteSub">0 active proposals</div>
+          </article>
+          <article class="kpi-card">
+            <span class="section-eyebrow">ACTIVE PRIORITIES</span>
+            <div class="kpi-val" id="kpiProjVal" style="color:#4ade80;">0%</div>
+            <div class="kpi-sub" id="kpiProjSub">0 projects queued</div>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div>
+                <span class="section-eyebrow">HIGHEST LEVERAGE QUEUE</span>
+                <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;">TOP PRIORITY PROJECTS</h3>
+              </div>
+              <button type="button" class="mini-btn" data-tab-jump="projects">View Tracker →</button>
+            </div>
+            <div id="overviewPriorityList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div>
+                <span class="section-eyebrow">BILLING PULSE</span>
+                <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;">RECENT INVOICES &amp; QUOTES</h3>
+              </div>
+              <button type="button" class="mini-btn" data-tab-jump="ledger">Full Ledger →</button>
+            </div>
+            <div id="overviewBillingList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: BILL & QUOTATION STUDIO -->
+      <section id="tab-builder" class="admin-panel" data-no-section-glass="true">
+        <div class="head-row">
+          <div>
+            <span class="section-eyebrow">MULTI-FORMAT PDF GENERATOR</span>
+            <h2 class="page-title">INVOICE &amp; QUOTATION STUDIO</h2>
+          </div>
+          <div class="seg-row" id="docTypeSeg">
+            <button type="button" class="seg-btn active" data-doctype="Invoice">Invoice / Bill</button>
+            <button type="button" class="seg-btn" data-doctype="Quotation">Quotation</button>
+            <button type="button" class="seg-btn" data-doctype="Proforma">Proforma</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Left: Form -->
+          <div class="glass-card" style="display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <span class="field-label">1. Select Document Format Style (4 Templates)</span>
+              <div class="tpl-grid" id="templateStyleGrid">
+                <button type="button" class="tpl-chip active" data-tpl="obsidian">
+                  <strong>Obsidian Noir</strong><span>Dark VZONED Flagship Bill</span>
+                </button>
+                <button type="button" class="tpl-chip" data-tpl="murphism">
+                  <strong>Murphism Glass Modern</strong><span>Clean White + Gradient Accent</span>
+                </button>
+                <button type="button" class="tpl-chip" data-tpl="gst-formal">
+                  <strong>Studio GST Formal</strong><span>Corporate B2B SAC/Tax Sheet</span>
+                </button>
+                <button type="button" class="tpl-chip" data-tpl="pipeline-quote">
+                  <strong>Director's Pipeline Quote</strong><span>Cinema Quote + Video Roadmap</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label class="field-label" for="docIdInput">Document Number</label>
+                <input type="text" id="docIdInput" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="issueDateInput">Issue Date</label>
+                <input type="date" id="issueDateInput" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="dueDateInput">Due / Valid Until</label>
+                <input type="date" id="dueDateInput" class="vz-input" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="clientPresetSelect">Quick-Pick Portfolio Brand</label>
+                <select id="clientPresetSelect" class="vz-select"></select>
+              </div>
+              <div>
+                <label class="field-label" for="docStatusSelect">Payment / Quote Status</label>
+                <select id="docStatusSelect" class="vz-select">
+                  <option value="Unpaid">Unpaid</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Partial">Partial Payment</option>
+                  <option value="Draft">Draft / Quote Sent</option>
+                  <option value="Accepted">Accepted Quotation</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="clientNameInput">Client / Contact Name</label>
+                <input type="text" id="clientNameInput" class="vz-input" placeholder="Client or Brand Rep" />
+              </div>
+              <div>
+                <label class="field-label" for="clientBrandInput">Brand / Studio Name</label>
+                <input type="text" id="clientBrandInput" class="vz-input" placeholder="Company / Brand Name" />
+              </div>
+              <div>
+                <label class="field-label" for="clientEmailInput">Client Email</label>
+                <input type="email" id="clientEmailInput" class="vz-input" placeholder="client@brand.com" />
+              </div>
+              <div>
+                <label class="field-label" for="clientPhoneInput">Phone / WhatsApp</label>
+                <input type="text" id="clientPhoneInput" class="vz-input" placeholder="+91 ..." />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="clientGstInput">Client GSTIN / Tax ID (Optional)</label>
+                <input type="text" id="clientGstInput" class="vz-input" placeholder="e.g., 23AABCU9603R1ZM" />
+              </div>
+              <div>
+                <label class="field-label" for="currencySelect">Currency</label>
+                <select id="currencySelect" class="vz-select">
+                  <option value="INR">INR (₹) — Indian Rupee</option>
+                  <option value="USD">USD ($) — US Dollar</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Line Items -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="field-label" style="margin:0;">2. Deliverables &amp; Services</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <select id="packagePicker" class="vz-select" style="width:auto;padding:5px 10px;font-size:11px;"></select>
+                  <button type="button" id="addPresetItemBtn" class="mini-btn">+ Insert Package</button>
+                  <button type="button" id="addBlankItemBtn" class="mini-btn">+ Custom Row</button>
+                </div>
+              </div>
+              <div id="lineItemsContainer"></div>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label class="field-label" for="taxRateInput">Tax / GST (%)</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="number" id="taxRateInput" class="vz-input" min="0" max="50" step="0.5" value="0" />
+                  <button type="button" class="mini-btn" id="gst18Btn">18%</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="discountPctInput">Discount (%)</label>
+                <input type="number" id="discountPctInput" class="vz-input" min="0" max="90" step="0.5" value="0" />
+              </div>
+              <div>
+                <label class="field-label" for="paidAmountInput">Paid / Advance Amount</label>
+                <input type="number" id="paidAmountInput" class="vz-input" min="0" step="1" value="0" />
+              </div>
+            </div>
+
+            <!-- Quotation "How a Video Is Created" Pipeline Section -->
+            <div style="border-top:1px solid var(--glass-border);padding-top:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <div>
+                  <span class="field-label" style="margin:0;">3. Quotation Formation — "How Your Video Is Created"</span>
+                  <p style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Attach a visual multi-stage studio workflow roadmap to client PDFs.</p>
+                </div>
+                <select id="pipelinePresetSelect" class="vz-select" style="width:auto;padding:6px 10px;font-size:11px;">
+                  <option value="reels">Preset: High-Retention Reels</option>
+                  <option value="cgi">Preset: 3D &amp; CGI Commercial</option>
+                  <option value="ai">Preset: AI Hybrid Brand Film</option>
+                  <option value="film">Preset: Long-Form / Podcast</option>
+                  <option value="design">Preset: Graphics &amp; Posters</option>
+                </select>
+              </div>
+              <label class="checkbox-row" style="margin-bottom:10px;">
+                <input type="checkbox" id="includePipelineCheck" checked />
+                <span>Include Page 2 "How Your Video Is Created" Studio Pipeline in PDF Export</span>
+              </label>
+              <div id="pipelineStagesEditor"></div>
+            </div>
+
+            <div>
+              <label class="field-label" for="docNotesInput">Payment Terms &amp; Notes</label>
+              <textarea id="docNotesInput" class="vz-textarea" rows="3" placeholder="Revision rounds, advance milestone, licensing terms..."></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Live A4 Preview + Download -->
+          <div class="preview-sticky">
+            <div class="glass-card" style="padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <div class="seg-row" id="previewPageTabs">
+                  <button type="button" class="seg-btn active" data-pp="1">Page 1 · Bill / Quote</button>
+                  <button type="button" class="seg-btn" data-pp="2">Page 2 · How Video Is Created</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" id="togglePaidQuickBtn" class="mini-btn pay">✓ Mark Paid</button>
+                </div>
+              </div>
+
+              <div class="a4-frame">
+                <div id="liveA4Preview" class="a4-sheet tpl-obsidian"></div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+                <button type="button" id="downloadPdfBtn" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">⬇ Download Fast PDF</button>
+                <button type="button" id="printVectorBtn" data-specular-btn="true" data-specular-size="md">🖨 Print Vector A4</button>
+                <button type="button" id="saveToSheetBtn" data-specular-btn="true" data-specular-size="md">☁ Save to Google Sheet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: BILLS & QUOTATIONS LEDGER -->
+      <section id="tab-ledger" class="admin-panel" data-no-section-glass="true">
+        <div class="head-row">
+          <div>
+            <span class="section-eyebrow">GOOGLE SHEETS SYNCED TRACKER</span>
+            <h2 class="page-title">INVOICES &amp; QUOTATIONS LEDGER</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="search" id="ledgerSearchInput" class="vz-input" style="width:220px;" placeholder="Search client, brand, ID..." />
+            <div class="seg-row" id="ledgerFilterRow">
+              <button type="button" class="seg-btn active" data-lfilter="all">All</button>
+              <button type="button" class="seg-btn" data-lfilter="Paid">Paid</button>
+              <button type="button" class="seg-btn" data-lfilter="Unpaid">Unpaid</button>
+              <button type="button" class="seg-btn" data-lfilter="Quotation">Quotations</button>
+            </div>
+            <button type="button" id="exportLedgerCsvBtn" class="mini-btn">⬇ CSV</button>
+          </div>
+        </div>
+
+        <div class="glass-card ledger-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Doc ID</th>
+                <th>Client &amp; Brand</th>
+                <th>Type / Template</th>
+                <th>Total &amp; Paid</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 4: PROJECTS PRIORITY DECIDER & COMPLETION TRACKER -->
+      <section id="tab-projects" class="admin-panel" data-no-section-glass="true">
+        <div class="head-row">
+          <div>
+            <span class="section-eyebrow">URGENCY × IMPACT SCORING ENGINE</span>
+            <h2 class="page-title">PROJECTS PRIORITY DECIDER &amp; COMPLETION TRACKER</h2>
+          </div>
+          <button type="button" id="exportProjectsCsvBtn" class="mini-btn">⬇ Export Projects CSV</button>
+        </div>
+
+        <div class="two-col">
+          <form id="projectForm" class="glass-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="field-label" style="margin:0;">Add / Evaluate Project Priority</span>
+              <span id="livePriorityBadge" class="status-pill st-p1">P1 · HIGH (74 pts)</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="projClientInput">Client / Brand</label>
+                <input type="text" id="projClientInput" class="vz-input" placeholder="e.g., Murphism / SamXInk" required />
+              </div>
+              <div>
+                <label class="field-label" for="projTitleInput">Project Title</label>
+                <input type="text" id="projTitleInput" class="vz-input" placeholder="e.g., Launch CGI Film" required />
+              </div>
+              <div>
+                <label class="field-label" for="projCatSelect">Category</label>
+                <select id="projCatSelect" class="vz-select">
+                  <option value="Reels">Reels</option>
+                  <option value="3D / CGI">3D / CGI</option>
+                  <option value="AI Video">AI Video</option>
+                  <option value="Commercial Film">Commercial Film</option>
+                  <option value="Graphics / Print">Graphics / Print</option>
+                  <option value="Podcast">Podcast</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="projDeadlineInput">Target Delivery Date</label>
+                <input type="date" id="projDeadlineInput" class="vz-input" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="range-wrap">
+                <label class="field-label" for="projUrgencyRange">Deadline Urgency: <span id="uVal">8</span>/10</label>
+                <input type="range" id="projUrgencyRange" min="1" max="10" value="8" />
+              </div>
+              <div class="range-wrap">
+                <label class="field-label" for="projImpactRange">Revenue / Impact: <span id="iVal">8</span>/10</label>
+                <input type="range" id="projImpactRange" min="1" max="10" value="8" />
+              </div>
+              <div class="range-wrap">
+                <label class="field-label" for="projEffortRange">Studio Effort: <span id="eVal">5</span>/10</label>
+                <input type="range" id="projEffortRange" min="1" max="10" value="5" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">+ Add to Priority Queue &amp; Sheet</button>
+              <input type="hidden" id="editingProjectId" value="" />
+            </div>
+          </form>
+
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="field-label" style="margin:0;">Urgency × Impact Priority Matrix</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);">Top-Right = P0 Do Immediately</span>
+            </div>
+            <svg id="priorityQuadrantSvg" class="quadrant-svg" viewBox="0 0 420 250" aria-label="Priority Decision Quadrant"></svg>
+          </div>
+        </div>
+
+        <div class="project-list" id="projectCardsGrid"></div>
+      </section>
+
+      <!-- PANEL 5: GOOGLE SHEETS & DEVICE ACCESS SETUP -->
+      <section id="tab-sheets" class="admin-panel" data-no-section-glass="true">
+        <div class="head-row">
+          <div>
+            <span class="section-eyebrow">ZERO EXTRA BACKEND ARCHITECTURE</span>
+            <h2 class="page-title">GOOGLE SHEETS LINK &amp; SECURITY</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a id="openLinkedSheetLink" href="https://sheets.new" target="_blank" rel="noopener" data-specular-btn="true" data-specular-size="md">↗ Open Google Sheet</a>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="glass-card" style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <span class="field-label">1. Link Google Apps Script Web App</span>
+              <input type="url" id="cfgWebAppUrl" class="vz-input" placeholder="https://script.google.com/macros/s/.../exec" />
+              <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+                All Invoices, Paid/Unpaid toggles, Quotations, Project Priorities &amp; Completion % save straight into your Google Sheet. Zero external backend database is created.
+              </p>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="cfgStudioEntity">Studio Entity Name</label>
+                <input type="text" id="cfgStudioEntity" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="cfgStudioEmail">Studio Email</label>
+                <input type="email" id="cfgStudioEmail" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="cfgStudioPhone">Phone</label>
+                <input type="text" id="cfgStudioPhone" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="cfgUpiId">UPI ID / Payment Link</label>
+                <input type="text" id="cfgUpiId" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="cfgBankInfo">Bank Name &amp; A/C Note</label>
+                <input type="text" id="cfgBankInfo" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="cfgStudioGst">Studio GSTIN (Optional)</label>
+                <input type="text" id="cfgStudioGst" class="vz-input" placeholder="Optional" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="saveConnConfigBtn" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">☁ Save &amp; Test Google Sheet Sync</button>
+              <button type="button" id="registerBiometricBtn" data-specular-btn="true" data-specular-size="md">👆 Pair This Device Biometric / Passkey</button>
+              <button type="button" id="revokeDeviceBtn" data-specular-btn="true" data-specular-size="md">✕ Forget Trusted Device</button>
+            </div>
+
+            <div style="border-top:1px solid var(--glass-border);padding-top:14px;">
+              <span class="field-label">2. Update Studio Admin PIN</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="password" id="newAdminPinInput" class="vz-input" style="flex:1;min-width:200px;" placeholder="New Admin PIN (min 4 chars)" />
+                <button type="button" id="updatePinBtn" data-specular-btn="true" data-specular-size="md">Update PIN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="field-label" style="margin:0;">60-Second Google Sheet Template Script</span>
+              <button type="button" id="copyAppsScriptBtn" class="mini-btn">📋 Copy Apps Script</button>
+            </div>
+            <ol style="font-size:12.5px;color:var(--text-secondary);padding-left:18px;display:flex;flex-direction:column;gap:5px;">
+              <li>Open <strong>sheets.new</strong> in Google Sheets under your account.</li>
+              <li>Open <strong>Extensions → Apps Script</strong> and paste the script below (also saved in <code>docs/vzoned-apps-script.gs</code>).</li>
+              <li>Click <strong>Run → setupTemplate</strong> once — it auto-creates &amp; formats your 3 sheets (<code>Invoices_Quotations</code>, <code>Projects_Priority</code>, <code>Portfolio_Packages</code>).</li>
+              <li>Click <strong>Deploy → New deployment → Web app</strong> (Execute as <em>Me</em>, Access: <em>Anyone</em>) and paste the URL on the left.</li>
+            </ol>
+            <pre class="code-box" id="appsScriptPreview">Loading bridge template...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hidden Vector Print Mirror -->
+  <div id="printVectorHost" aria-hidden="true"></div>
+  <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vz-reactbits.js?v=2"></script>
+  <script src="assets/vz-pdf.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const THEMES = ['neon-city', 'sunset-gold', 'midnight-blue', 'silver-screen'];
+      const THEME_KEY = 'vzoned_theme';
+      const CFG_KEY = 'vz_admin_config_v1';
+      const AUTH_PIN_HASH_KEY = 'vz_admin_pin_hash_v1';
+      const DEVICE_TOKEN_KEY = 'vz_admin_device_token_v1';
+      const WEBAUTHN_ID_KEY = 'vz_admin_webauthn_id_v1';
+      const CACHE_DRAFT_KEY = 'vz_admin_workspace_cache_v1';
+
+      const PROJECT_STAGES = [
+        'Script / Brief',
+        'Assets / Shoot',
+        'Rough Cut',
+        'VFX / 3D / AI',
+        'Color & Audio',
+        'Final Export'
+      ];
+
+      let activeTheme = 'neon-city';
+      let pillNavCtrl = null;
+      let activeTab = 'overview';
+      let sessionPin = '';
+      let deviceToken = '';
+      let ledgerFilter = 'all';
+      let previewPageNum = 1;
+      let failedAttempts = 0;
+
+      let studioCfg = {
+        webAppUrl: '',
+        sheetUrl: '',
+        studioEntity: 'Vaibhav Patil (VZONED)',
+        studioTagline: 'Video Editing • CGI / 3D Production • AI Media Studio · Indore, MP',
+        studioEmail: 'patilvaibhav5619@gmail.com',
+        studioPhone: '+91 95750 91584',
+        upiId: '9575091584@ybl',
+        bankInfo: 'HDFC / Studio Business A/C',
+        studioGst: ''
+      };
+
+      let invoices = [];
+      let projects = [];
+      let currentDoc = null;
+
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (_) {} }
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('vzToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function applyTheme(name, persist) {
+        if (!THEMES.includes(name)) name = 'neon-city';
+        activeTheme = name;
+        THEMES.forEach((t) => document.body.classList.remove(t));
+        document.body.classList.add(name);
+        if (persist) safeSet(THEME_KEY, name);
+        document.querySelectorAll('.theme-btn').forEach((b) => b.classList.toggle('active', b.dataset.theme === name));
+        const isLight = name === 'silver-screen';
+        pillNavCtrl?.setTheme(isLight ? 'light' : 'dark');
+        document.querySelectorAll('.specular-button:not(.specular-button--primary)').forEach((btn) => {
+          btn.style.setProperty('--sb-text-color', isLight ? '#0f172a' : '#f5f5f5');
+        });
+      }
+
+      function todayIso(offsetDays = 0) {
+        const d = new Date(Date.now() + offsetDays * 86400000);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function nextDocId(type) {
+        const prefix = type === 'Quotation' ? 'VZ-QTE-' : (type === 'Proforma' ? 'VZ-PRF-' : 'VZ-INV-');
+        const yr = new Date().getFullYear();
+        const num = String(invoices.length + 1).padStart(3, '0');
+        return prefix + yr + '-' + num;
+      }
+
+      function computePriority(u, i, e) {
+        const score = Math.round(((u * 0.45 + i * 0.45 + (11 - e) * 0.10) / 10) * 100);
+        let tier = 'P3 · Low';
+        let badgeCls = 'st-p3';
+        if (score >= 82) { tier = 'P0 · Critical'; badgeCls = 'st-p0'; }
+        else if (score >= 66) { tier = 'P1 · High'; badgeCls = 'st-p1'; }
+        else if (score >= 48) { tier = 'P2 · Normal'; badgeCls = 'st-p2'; }
+        return { score, tier, badgeCls };
+      }
+
+      function createFreshDoc(type = 'Invoice') {
+        const pipe = JSON.parse(JSON.stringify(window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels));
+        return {
+          docId: nextDocId(type),
+          docType: type,
+          templateStyle: type === 'Quotation' ? 'pipeline-quote' : 'obsidian',
+          status: type === 'Quotation' ? 'Draft' : 'Unpaid',
+          issueDate: todayIso(0),
+          dueDate: todayIso(type === 'Quotation' ? 14 : 7),
+          clientName: '',
+          clientBrand: '',
+          clientEmail: '',
+          clientPhone: '',
+          clientGst: '',
+          currency: 'INR',
+          taxRate: 0,
+          discountPct: 0,
+          paidAmount: 0,
+          includePipelinePage: type === 'Quotation',
+          videoPipelinePreset: 'reels',
+          videoPipeline: pipe,
+          lineItems: [
+            { desc: 'High-Retention Vertical Reel Edit (45–60s)', sac: '998386', qty: 2, rate: 4500 }
+          ],
+          notes: 'Includes up to 2 structured revision rounds. 50% booking advance to lock studio calendar; balance prior to final 4K export delivery.',
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function recalcDocTotals(doc) {
+        const sub = (doc.lineItems || []).reduce((sum, it) => sum + (Number(it.qty) || 0) * (Number(it.rate) || 0), 0);
+        const disc = sub * ((Number(doc.discountPct) || 0) / 100);
+        const taxable = Math.max(0, sub - disc);
+        const tax = taxable * ((Number(doc.taxRate) || 0) / 100);
+        const total = taxable + tax;
+        doc.subtotal = Math.round(sub * 100) / 100;
+        doc.discountAmount = Math.round(disc * 100) / 100;
+        doc.taxAmount = Math.round(tax * 100) / 100;
+        doc.totalAmount = Math.round(total * 100) / 100;
+        return doc;
+      }
+
+      function seedInitialExamplesIfEmpty() {
+        if (invoices.length || projects.length) return;
+        const sampleQuote = createFreshDoc('Quotation');
+        sampleQuote.docId = 'VZ-QTE-' + new Date().getFullYear() + '-001';
+        sampleQuote.clientName = 'Studio Team';
+        sampleQuote.clientBrand = 'ScaleUp.Co · Indore';
+        sampleQuote.clientEmail = 'growth@scaleup.co';
+        sampleQuote.status = 'Draft';
+        sampleQuote.lineItems = [
+          { desc: 'Monthly Reels Retainer Pack (4 Reels)', sac: '998386', qty: 1, rate: 16000 },
+          { desc: 'Campaign Key Poster System (4:5 + Stories)', sac: '998313', qty: 2, rate: 3000 }
+        ];
+        recalcDocTotals(sampleQuote);
+
+        const sampleInv = createFreshDoc('Invoice');
+        sampleInv.docId = 'VZ-INV-' + new Date().getFullYear() + '-001';
+        sampleInv.clientName = 'SamXInk Studio';
+        sampleInv.clientBrand = 'SamXInk Tattoos · Indore';
+        sampleInv.clientPhone = '6262828242';
+        sampleInv.status = 'Paid';
+        sampleInv.lineItems = [
+          { desc: 'High-Retention Vertical Reel Edit + Sound Design', sac: '998386', qty: 3, rate: 4500 }
+        ];
+        recalcDocTotals(sampleInv);
+        sampleInv.paidAmount = sampleInv.totalAmount;
+
+        invoices = [sampleInv, sampleQuote];
+
+        const p1 = computePriority(9, 9, 4);
+        const p2 = computePriority(7, 8, 6);
+        projects = [
+          {
+            projectId: 'VZ-PRJ-001',
+            clientName: 'Estairra AI',
+            projectTitle: 'AI Construction SaaS Hero Film',
+            category: 'AI Video',
+            urgencyScore: 9,
+            impactScore: 9,
+            effortScore: 4,
+            priorityScore: p1.score,
+            priorityTier: p1.tier,
+            status: 'Editing / CGI',
+            completionPct: 67,
+            deadline: todayIso(5),
+            checklist: [true, true, true, true, false, false],
+            linkedDocId: '',
+            notes: 'Google Flow + 16:9 voiceover master',
+            updatedAt: new Date().toISOString()
+          },
+          {
+            projectId: 'VZ-PRJ-002',
+            clientName: 'Retro Events',
+            projectTitle: 'Retro Carnival Highlight Reels Pack',
+            category: 'Reels',
+            urgencyScore: 7,
+            impactScore: 8,
+            effortScore: 6,
+            priorityScore: p2.score,
+            priorityTier: p2.tier,
+            status: 'Pre-Prod',
+            completionPct: 33,
+            deadline: todayIso(9),
+            checklist: [true, true, false, false, false, false],
+            linkedDocId: '',
+            notes: '3 event recap reels + promo poster set',
+            updatedAt: new Date().toISOString()
+          }
+        ];
+      }
+
+      function persistLocalCache() {
+        safeSet(CFG_KEY, JSON.stringify(studioCfg));
+        if (studioCfg.webAppUrl) {
+          try { sessionStorage.removeItem(CACHE_DRAFT_KEY); localStorage.removeItem(CACHE_DRAFT_KEY); } catch (_) {}
+        } else {
+          try { sessionStorage.setItem(CACHE_DRAFT_KEY, JSON.stringify({ invoices, projects })); } catch (_) {}
+        }
+      }
+
+      function updateSyncBadge() {
+        const badge = document.getElementById('sheetSyncBadge');
+        const label = document.getElementById('sheetSyncLabel');
+        const openLink = document.getElementById('openLinkedSheetLink');
+        if (!badge || !label) return;
+        const linked = Boolean(studioCfg.webAppUrl);
+        badge.classList.toggle('live', linked);
+        label.textContent = linked ? 'Google Sheet Linked' : 'Sheet Setup Needed';
+        if (openLink && studioCfg.sheetUrl) openLink.href = studioCfg.sheetUrl;
+      }
+
+      async function syncFromSheet() {
+        if (!studioCfg.webAppUrl) {
+          seedInitialExamplesIfEmpty();
+          persistLocalCache();
+          renderAllViews();
+          return;
+        }
+        try {
+          const res = await window.VZSheetsBridge.loadAll(studioCfg.webAppUrl, { pin: sessionPin, token: deviceToken });
+          if (res.sheetUrl) studioCfg.sheetUrl = res.sheetUrl;
+          invoices = (res.invoices || []).map((r) => {
+            const copy = Object.assign({}, r);
+            try { copy.lineItems = typeof copy.lineItemsJson === 'string' && copy.lineItemsJson ? JSON.parse(copy.lineItemsJson) : (copy.lineItems || []); } catch (_) { copy.lineItems = []; }
+            try { copy.videoPipeline = typeof copy.videoPipelineJson === 'string' && copy.videoPipelineJson ? JSON.parse(copy.videoPipelineJson) : (copy.videoPipeline || window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels); } catch (_) { copy.videoPipeline = window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels; }
+            return recalcDocTotals(copy);
+          });
+          projects = (res.projects || []).map((p) => {
+            const copy = Object.assign({}, p);
+            try { copy.checklist = typeof copy.checklistJson === 'string' && copy.checklistJson ? JSON.parse(copy.checklistJson) : (copy.checklist || [false, false, false, false, false, false]); } catch (_) { copy.checklist = [false, false, false, false, false, false]; }
+            return copy;
+          });
+          if (!invoices.length && !projects.length) seedInitialExamplesIfEmpty();
+          persistLocalCache();
+          updateSyncBadge();
+          renderAllViews();
+          showToast('✓ Synced directly with Google Sheets');
+        } catch (err) {
+          showToast('Sheet sync warning: ' + err.message);
+        }
+      }
+
+      async function saveDocToStore(doc) {
+        recalcDocTotals(doc);
+        const idx = invoices.findIndex((x) => x.docId === doc.docId);
+        if (idx >= 0) invoices[idx] = JSON.parse(JSON.stringify(doc));
+        else invoices.unshift(JSON.parse(JSON.stringify(doc)));
+        persistLocalCache();
+        renderAllViews();
+
+        if (!studioCfg.webAppUrl) {
+          showToast('Saved in session — link Google Sheet in Tab 5 for cloud tracking');
+          return;
+        }
+        try {
+          const payload = Object.assign({}, doc, {
+            lineItemsJson: JSON.stringify(doc.lineItems || []),
+            videoPipelineJson: JSON.stringify(doc.videoPipeline || {})
+          });
+          delete payload.lineItems;
+          delete payload.videoPipeline;
+          const out = await window.VZSheetsBridge.upsertInvoice(studioCfg.webAppUrl, { pin: sessionPin, token: deviceToken }, payload);
+          if (out.sheetUrl) studioCfg.sheetUrl = out.sheetUrl;
+          updateSyncBadge();
+          showToast('✓ Saved ' + doc.docId + ' directly to Google Sheet');
+        } catch (err) {
+          showToast('Sheet sync failed: ' + err.message);
+        }
+      }
+
+      async function markInvoicePaidToggle(docId) {
+        const inv = invoices.find((x) => x.docId === docId);
+        if (!inv) return;
+        const becomingPaid = String(inv.status).toLowerCase() !== 'paid';
+        inv.status = becomingPaid ? 'Paid' : 'Unpaid';
+        inv.paidAmount = becomingPaid ? inv.totalAmount : 0;
+        inv.updatedAt = new Date().toISOString();
+        if (currentDoc && currentDoc.docId === docId) {
+          currentDoc.status = inv.status;
+          currentDoc.paidAmount = inv.paidAmount;
+          syncBuilderInputsFromDoc();
+        }
+        persistLocalCache();
+        renderAllViews();
+
+        if (studioCfg.webAppUrl) {
+          try {
+            await window.VZSheetsBridge.markInvoiceStatus(studioCfg.webAppUrl, { pin: sessionPin, token: deviceToken }, inv.docId, inv.status, inv.paidAmount);
+            showToast('✓ Google Sheet updated: ' + inv.docId + ' marked ' + inv.status);
+          } catch (err) {
+            showToast('Google Sheet update error: ' + err.message);
+          }
+        } else {
+          showToast(inv.docId + ' marked ' + inv.status + ' (Connect Sheet to persist remotely)');
+        }
+      }
+
+      async function saveProjectToStore(proj) {
+        const idx = projects.findIndex((p) => p.projectId === proj.projectId);
+        if (idx >= 0) projects[idx] = proj;
+        else projects.unshift(proj);
+        persistLocalCache();
+        renderAllViews();
+
+        if (!studioCfg.webAppUrl) {
+          showToast('Project priority updated — link Sheet to persist to Drive');
+          return;
+        }
+        try {
+          const rec = Object.assign({}, proj, { checklistJson: JSON.stringify(proj.checklist || []) });
+          delete rec.checklist;
+          await window.VZSheetsBridge.upsertProject(studioCfg.webAppUrl, { pin: sessionPin, token: deviceToken }, rec);
+          showToast('✓ Synced project ' + proj.projectTitle + ' to Google Sheet');
+        } catch (err) {
+          showToast('Project sync error: ' + err.message);
+        }
+      }
+
+      function switchTab(tabKey) {
+        activeTab = tabKey;
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.remove('active'));
+        const tgt = document.getElementById('tab-' + tabKey);
+        if (tgt) tgt.classList.add('active');
+        pillNavCtrl?.setActiveHref('#tab-' + tabKey);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderOverview() {
+        const fmt = window.VZPdfEngine.formatMoney;
+        const paidInr = invoices.filter((x) => String(x.status).toLowerCase() === 'paid' && (x.currency || 'INR') === 'INR').reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
+        const paidUsd = invoices.filter((x) => String(x.status).toLowerCase() === 'paid' && x.currency === 'USD').reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
+        const unpaidInr = invoices.filter((x) => ['unpaid', 'partial'].includes(String(x.status).toLowerCase()) && (x.currency || 'INR') === 'INR').reduce((s, x) => s + Math.max(0, (Number(x.totalAmount) || 0) - (Number(x.paidAmount) || 0)), 0);
+        const openQuotes = invoices.filter((x) => x.docType === 'Quotation');
+        const quoteTotalInr = openQuotes.filter((x) => (x.currency || 'INR') === 'INR').reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
+        const avgPct = projects.length ? Math.round(projects.reduce((s, p) => s + (Number(p.completionPct) || 0), 0) / projects.length) : 0;
+
+        document.getElementById('kpiPaidVal').textContent = fmt(paidInr, 'INR');
+        document.getElementById('kpiPaidSub').textContent = invoices.filter((x) => String(x.status).toLowerCase() === 'paid').length + ' paid' + (paidUsd > 0 ? ' + ' + fmt(paidUsd, 'USD') : '');
+        document.getElementById('kpiUnpaidVal').textContent = fmt(unpaidInr, 'INR');
+        document.getElementById('kpiUnpaidSub').textContent = invoices.filter((x) => ['unpaid', 'partial'].includes(String(x.status).toLowerCase())).length + ' awaiting clearance';
+        document.getElementById('kpiQuoteVal').textContent = fmt(quoteTotalInr, 'INR');
+        document.getElementById('kpiQuoteSub').textContent = openQuotes.length + ' client quotation proposals';
+        document.getElementById('kpiProjVal').textContent = avgPct + '%';
+        document.getElementById('kpiProjSub').textContent = projects.filter((p) => (p.priorityTier || '').startsWith('P0')).length + ' P0 urgent / ' + projects.length + ' active';
+
+        const sortedProjects = [...projects].sort((a, b) => (b.priorityScore || 0) - (a.priorityScore || 0)).slice(0, 4);
+        document.getElementById('overviewPriorityList').innerHTML = sortedProjects.length
+          ? sortedProjects.map((p) => {
+              const cls = (p.priorityTier || '').startsWith('P0') ? 'st-p0' : ((p.priorityTier || '').startsWith('P1') ? 'st-p1' : 'st-p2');
+              return `<div class="a4-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                <div><strong>${p.projectTitle}</strong><div class="a4-muted" style="font-size:11.5px;">${p.clientName} · ${p.category} · Due ${p.deadline || 'TBD'}</div></div>
+                <div style="text-align:right;flex-shrink:0;"><span class="status-pill ${cls}">${p.priorityTier}</span><div style="font-family:'JetBrains Mono',monospace;font-size:10px;margin-top:4px;">${p.completionPct}% done</div></div>
+              </div>`;
+            }).join('')
+          : '<p style="color:var(--text-muted);">No queued projects yet.</p>';
+
+        document.getElementById('overviewBillingList').innerHTML = invoices.slice(0, 4).map((inv) => {
+          const isPaid = String(inv.status).toLowerCase() === 'paid';
+          return `<div class="a4-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div><strong>${inv.docId} · ${inv.clientBrand || inv.clientName || 'Draft Client'}</strong><div class="a4-muted" style="font-size:11.5px;">${inv.docType} · ${fmt(inv.totalAmount, inv.currency)}</div></div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="status-pill ${isPaid ? 'st-paid' : 'st-unpaid'}">${inv.status}</span>
+              ${inv.docType !== 'Quotation' ? `<button type="button" class="mini-btn pay" data-ov-pay="${inv.docId}">${isPaid ? 'Unpay' : 'Mark Paid'}</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+
+        document.querySelectorAll('[data-ov-pay]').forEach((btn) => {
+          btn.addEventListener('click', () => markInvoicePaidToggle(btn.dataset.ovPay));
+        });
+      }
+
+      function renderLineItemsEditor() {
+        const container = document.getElementById('lineItemsContainer');
+        if (!container) return;
+        container.innerHTML = (currentDoc.lineItems || []).map((it, idx) => `
+          <div class="line-item-row" data-row-idx="${idx}">
+            <input type="text" class="vz-input li-desc" value="${String(it.desc || '').replace(/"/g, '&quot;')}" placeholder="Deliverable description" />
+            <input type="text" class="vz-input li-sac" value="${it.sac || '998386'}" placeholder="SAC" />
+            <input type="number" class="vz-input li-qty" min="1" step="1" value="${it.qty || 1}" />
+            <input type="number" class="vz-input li-rate" min="0" step="50" value="${it.rate || 0}" />
+            <button type="button" class="icon-del-btn li-del" title="Remove row">✕</button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.line-item-row').forEach((row) => {
+          const idx = Number(row.dataset.rowIdx);
+          const syncRow = () => {
+            currentDoc.lineItems[idx] = {
+              desc: row.querySelector('.li-desc').value,
+              sac: row.querySelector('.li-sac').value || '998386',
+              qty: Number(row.querySelector('.li-qty').value) || 0,
+              rate: Number(row.querySelector('.li-rate').value) || 0
+            };
+            renderLivePreview();
+          };
+          row.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', syncRow));
+          row.querySelector('.li-del').addEventListener('click', () => {
+            currentDoc.lineItems.splice(idx, 1);
+            renderLineItemsEditor();
+            renderLivePreview();
+          });
+        });
+      }
+
+      function renderPipelineStagesEditor() {
+        const wrap = document.getElementById('pipelineStagesEditor');
+        if (!wrap) return;
+        const stages = (currentDoc.videoPipeline && currentDoc.videoPipeline.stages) || [];
+        wrap.style.display = currentDoc.includePipelinePage ? 'block' : 'none';
+        wrap.innerHTML = stages.map((st, idx) => `
+          <div class="stage-box" data-st-idx="${idx}">
+            <div style="display:grid;grid-template-columns:120px 1fr;gap:8px;margin-bottom:6px;">
+              <input type="text" class="vz-input st-dur" value="${String(st.duration || '').replace(/"/g, '&quot;')}" placeholder="Day 1" />
+              <input type="text" class="vz-input st-title" value="${String(st.title || '').replace(/"/g, '&quot;')}" placeholder="Stage title" />
+            </div>
+            <input type="text" class="vz-input st-detail" value="${String(st.detail || '').replace(/"/g, '&quot;')}" placeholder="How this stage creates the final video" />
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('.stage-box').forEach((box) => {
+          const i = Number(box.dataset.stIdx);
+          box.querySelectorAll('input').forEach((inp) => {
+            inp.addEventListener('input', () => {
+              currentDoc.videoPipeline.stages[i].duration = box.querySelector('.st-dur').value;
+              currentDoc.videoPipeline.stages[i].title = box.querySelector('.st-title').value;
+              currentDoc.videoPipeline.stages[i].detail = box.querySelector('.st-detail').value;
+              renderLivePreview();
+            });
+          });
+        });
+      }
+
+      function buildA4Page1Html(doc) {
+        recalcDocTotals(doc);
+        const fmt = window.VZPdfEngine.formatMoney;
+        const cur = doc.currency || 'INR';
+        const isPaid = ['paid', 'accepted'].includes(String(doc.status || '').toLowerCase());
+        const balance = Math.max(0, (doc.totalAmount || 0) - (Number(doc.paidAmount) || 0));
+        const heading = doc.docType === 'Quotation' ? 'PROJECT QUOTATION' : (doc.docType === 'Proforma' ? 'PROFORMA INVOICE' : 'STUDIO TAX INVOICE');
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid rgba(148,163,184,0.24);padding-bottom:16px;">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:${doc.templateStyle === 'gst-formal' ? '#475569' : '#c084fc'};font-weight:700;">VZONED STUDIO · VAIBHAV PATIL</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:0.04em;line-height:1;margin-top:4px;">${heading}</div>
+              <div class="a4-muted" style="font-size:10.5px;margin-top:4px;">${studioCfg.studioEmail} · ${studioCfg.studioPhone}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;">${doc.docId}</div>
+              <div class="a4-muted" style="font-family:'JetBrains Mono',monospace;font-size:10px;margin-top:4px;">Issue: ${doc.issueDate}</div>
+              <div class="a4-muted" style="font-family:'JetBrains Mono',monospace;font-size:10px;">${doc.docType === 'Quotation' ? 'Valid' : 'Due'}: ${doc.dueDate}</div>
+              <div style="margin-top:6px;"><span class="status-pill ${isPaid ? 'st-paid' : (doc.status === 'Partial' ? 'st-partial' : 'st-unpaid')}">${doc.status}</span></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+            <div class="a4-box">
+              <div class="a4-muted" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;">${doc.docType === 'Quotation' ? 'PREPARED FOR' : 'BILLED TO'}</div>
+              <div style="font-weight:700;font-size:13px;margin-top:4px;">${doc.clientName || 'Client Name'}</div>
+              <div class="a4-muted" style="font-size:11px;">${doc.clientBrand || 'Brand / Studio'}</div>
+              <div class="a4-muted" style="font-size:10.5px;margin-top:2px;">${[doc.clientEmail, doc.clientPhone].filter(Boolean).join(' · ')}</div>
+              ${doc.clientGst ? `<div class="a4-muted" style="font-size:10px;margin-top:2px;">GSTIN: ${doc.clientGst}</div>` : ''}
+            </div>
+            <div class="a4-box">
+              <div class="a4-muted" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;">PAYMENT DETAILS</div>
+              <div style="font-weight:600;font-size:12px;margin-top:4px;">${studioCfg.studioEntity}</div>
+              <div class="a4-muted" style="font-size:10.5px;margin-top:3px;">UPI: ${studioCfg.upiId}</div>
+              <div class="a4-muted" style="font-size:10.5px;">Bank: ${studioCfg.bankInfo}</div>
+              ${studioCfg.studioGst ? `<div class="a4-muted" style="font-size:10px;">Studio GST: ${studioCfg.studioGst}</div>` : ''}
+            </div>
+          </div>
+
+          <table class="a4-table">
+            <thead>
+              <tr><th>Deliverable / Scope</th><th>SAC</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr>
+            </thead>
+            <tbody>
+              ${(doc.lineItems || []).map((it) => `
+                <tr>
+                  <td><strong>${it.desc || 'Creative Service'}</strong></td>
+                  <td class="a4-muted" style="font-family:'JetBrains Mono',monospace;">${it.sac || '998386'}</td>
+                  <td style="text-align:right;">${it.qty || 1}</td>
+                  <td style="text-align:right;font-family:'JetBrains Mono',monospace;">${fmt(it.rate, cur)}</td>
+                  <td style="text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;">${fmt((Number(it.qty) || 0) * (Number(it.rate) || 0), cur)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <div style="display:grid;grid-template-columns:1fr 240px;gap:16px;margin-top:18px;align-items:start;">
+            <div class="a4-box">
+              <div class="a4-muted" style="font-family:'JetBrains Mono',monospace;font-size:9px;">NOTES &amp; TERMS</div>
+              <p class="a4-muted" style="font-size:11px;margin-top:5px;line-height:1.5;">${doc.notes || ''}</p>
+            </div>
+            <div class="a4-box" style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;">
+              <div style="display:flex;justify-content:space-between;"><span class="a4-muted">Subtotal</span><span>${fmt(doc.subtotal, cur)}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="a4-muted">Discount (${doc.discountPct || 0}%)</span><span>-${fmt(doc.discountAmount, cur)}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="a4-muted">GST (${doc.taxRate || 0}%)</span><span>${fmt(doc.taxAmount, cur)}</span></div>
+              <div style="display:flex;justify-content:space-between;color:#22c55e;"><span>Paid</span><span>${fmt(doc.paidAmount || 0, cur)}</span></div>
+              <div style="border-top:1px solid rgba(148,163,184,0.3);padding-top:6px;margin-top:2px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                <span>${doc.docType === 'Quotation' ? 'Estimate' : 'Balance Due'}</span>
+                <span>${fmt(doc.docType === 'Quotation' ? doc.totalAmount : balance, cur)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildA4Page2Html(doc) {
+        const pipe = doc.videoPipeline || window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels;
+        return `
+          <div style="border-bottom:1px solid rgba(148,163,184,0.24);padding-bottom:12px;margin-bottom:14px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#38bdf8;font-weight:700;">HOW YOUR VIDEO IS CREATED · ${doc.docId}</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.85rem;margin-top:4px;">STUDIO PRODUCTION ROADMAP</div>
+            <div class="a4-muted" style="font-size:11px;">${pipe.label || 'Production Flow'} · Window: ${pipe.timelineDays || '4–6 Days'}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${(pipe.stages || []).map((st, idx) => `
+              <div class="a4-box" style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;">
+                <div style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(192,132,252,0.5);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:#c084fc;">0${idx + 1}</div>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#38bdf8;text-transform:uppercase;">${st.duration}</div>
+                  <div style="font-weight:700;font-size:13px;">${st.title}</div>
+                  <div class="a4-muted" style="font-size:11px;margin-top:2px;">${st.detail}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderLivePreview() {
+        const preview = document.getElementById('liveA4Preview');
+        if (!preview || !currentDoc) return;
+        const tpl = currentDoc.templateStyle || 'obsidian';
+        const isLight = tpl === 'murphism' || tpl === 'gst-formal';
+        preview.className = 'a4-sheet tpl-' + tpl + (isLight ? ' is-light' : '');
+        preview.innerHTML = previewPageNum === 2 ? buildA4Page2Html(currentDoc) : buildA4Page1Html(currentDoc);
+
+        const quickBtn = document.getElementById('togglePaidQuickBtn');
+        if (quickBtn) {
+          const isPaid = String(currentDoc.status).toLowerCase() === 'paid';
+          quickBtn.textContent = isPaid ? '↺ Mark Unpaid' : '✓ Mark Paid';
+        }
+      }
+
+      function syncBuilderInputsFromDoc() {
+        if (!currentDoc) return;
+        document.getElementById('docIdInput').value = currentDoc.docId || '';
+        document.getElementById('issueDateInput').value = currentDoc.issueDate || todayIso(0);
+        document.getElementById('dueDateInput').value = currentDoc.dueDate || todayIso(7);
+        document.getElementById('docStatusSelect').value = currentDoc.status || 'Unpaid';
+        document.getElementById('clientNameInput').value = currentDoc.clientName || '';
+        document.getElementById('clientBrandInput').value = currentDoc.clientBrand || '';
+        document.getElementById('clientEmailInput').value = currentDoc.clientEmail || '';
+        document.getElementById('clientPhoneInput').value = currentDoc.clientPhone || '';
+        document.getElementById('clientGstInput').value = currentDoc.clientGst || '';
+        document.getElementById('currencySelect').value = currentDoc.currency || 'INR';
+        document.getElementById('taxRateInput').value = currentDoc.taxRate || 0;
+        document.getElementById('discountPctInput').value = currentDoc.discountPct || 0;
+        document.getElementById('paidAmountInput').value = currentDoc.paidAmount || 0;
+        document.getElementById('docNotesInput').value = currentDoc.notes || '';
+        document.getElementById('includePipelineCheck').checked = Boolean(currentDoc.includePipelinePage);
+        document.getElementById('pipelinePresetSelect').value = currentDoc.videoPipelinePreset || 'reels';
+
+        document.querySelectorAll('#docTypeSeg .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.doctype === currentDoc.docType));
+        document.querySelectorAll('#templateStyleGrid .tpl-chip').forEach((c) => c.classList.toggle('active', c.dataset.tpl === currentDoc.templateStyle));
+
+        renderLineItemsEditor();
+        renderPipelineStagesEditor();
+        renderLivePreview();
+      }
+
+      function renderLedger() {
+        const tbody = document.getElementById('ledgerTableBody');
+        if (!tbody) return;
+        const q = (document.getElementById('ledgerSearchInput')?.value || '').trim().toLowerCase();
+        const fmt = window.VZPdfEngine.formatMoney;
+
+        const rows = invoices.filter((inv) => {
+          const st = String(inv.status || '').toLowerCase();
+          if (ledgerFilter === 'Paid' && st !== 'paid') return false;
+          if (ledgerFilter === 'Unpaid' && !['unpaid', 'partial'].includes(st)) return false;
+          if (ledgerFilter === 'Quotation' && inv.docType !== 'Quotation') return false;
+          if (q) {
+            const hay = `${inv.docId} ${inv.clientName} ${inv.clientBrand} ${inv.docType}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        tbody.innerHTML = rows.length ? rows.map((inv) => {
+          const stLower = String(inv.status || '').toLowerCase();
+          const stCls = stLower === 'paid' ? 'st-paid' : (stLower === 'partial' ? 'st-partial' : (stLower === 'accepted' ? 'st-accepted' : (stLower === 'draft' ? 'st-draft' : 'st-unpaid')));
+          return `
+            <tr>
+              <td><strong style="font-family:'JetBrains Mono',monospace;">${inv.docId}</strong><div style="font-size:11px;color:var(--text-muted);">${inv.issueDate || ''}</div></td>
+              <td><strong>${inv.clientBrand || inv.clientName || 'Client'}</strong><div style="font-size:11px;color:var(--text-muted);">${inv.clientName || ''} ${inv.clientEmail ? '· ' + inv.clientEmail : ''}</div></td>
+              <td><span>${inv.docType}</span><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent-primary);">${inv.templateStyle || 'obsidian'}</div></td>
+              <td style="font-family:'JetBrains Mono',monospace;"><strong>${fmt(inv.totalAmount, inv.currency)}</strong><div style="font-size:10.5px;color:var(--text-muted);">Paid: ${fmt(inv.paidAmount || 0, inv.currency)}</div></td>
+              <td><span class="status-pill ${stCls}">${inv.status}</span></td>
+              <td>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="mini-btn pay" data-ld-pay="${inv.docId}">${stLower === 'paid' ? '↺ Unpay' : '✓ Paid'}</button>
+                  <button type="button" class="mini-btn" data-ld-edit="${inv.docId}">✎ Edit</button>
+                  <button type="button" class="mini-btn" data-ld-pdf="${inv.docId}">⬇ PDF</button>
+                  ${inv.docType === 'Quotation' ? `<button type="button" class="mini-btn" data-ld-conv="${inv.docId}">⇄ Convert Inv</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:26px;">No invoices or quotations match this filter yet.</td></tr>';
+
+        tbody.querySelectorAll('[data-ld-pay]').forEach((b) => b.addEventListener('click', () => markInvoicePaidToggle(b.dataset.ldPay)));
+        tbody.querySelectorAll('[data-ld-edit]').forEach((b) => b.addEventListener('click', () => {
+          const found = invoices.find((x) => x.docId === b.dataset.ldEdit);
+          if (!found) return;
+          currentDoc = JSON.parse(JSON.stringify(found));
+          syncBuilderInputsFromDoc();
+          switchTab('builder');
+        }));
+        tbody.querySelectorAll('[data-ld-pdf]').forEach((b) => b.addEventListener('click', () => {
+          const found = invoices.find((x) => x.docId === b.dataset.ldPdf);
+          if (found) {
+            window.VZPdfEngine.downloadPdfDocument(found, studioCfg);
+            showToast('✓ Downloaded ' + found.docId + '.pdf');
+          }
+        }));
+        tbody.querySelectorAll('[data-ld-conv]').forEach((b) => b.addEventListener('click', () => {
+          const q = invoices.find((x) => x.docId === b.dataset.ldConv);
+          if (!q) return;
+          const clone = JSON.parse(JSON.stringify(q));
+          clone.docId = nextDocId('Invoice');
+          clone.docType = 'Invoice';
+          clone.status = 'Unpaid';
+          clone.issueDate = todayIso(0);
+          clone.dueDate = todayIso(7);
+          currentDoc = recalcDocTotals(clone);
+          syncBuilderInputsFromDoc();
+          switchTab('builder');
+          showToast('Converted Quotation → new editable Invoice ' + clone.docId);
+        }));
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById('projectCardsGrid');
+        const svg = document.getElementById('priorityQuadrantSvg');
+        const sorted = [...projects].sort((a, b) => (b.priorityScore || 0) - (a.priorityScore || 0));
+
+        if (svg) {
+          const coordSeen = {};
+          const placedBoxes = [
+            // Reserve quadrant corner caption zones so data labels never touch them
+            [40, 16, 124, 36],
+            [290, 16, 378, 36]
+          ];
+          const dotOffsets = [
+            [0, 0], [0, 18], [-16, 0], [0, -18], [16, 0],
+            [-14, 14], [14, 14], [-14, -14], [14, -14]
+          ];
+          const points = sorted.map((p) => {
+            const u = Number(p.urgencyScore) || 5;
+            const im = Number(p.impactScore) || 5;
+            const key = u + '_' + im;
+            const countIdx = coordSeen[key] || 0;
+            coordSeen[key] = countIdx + 1;
+            const off = dotOffsets[countIdx] || [((countIdx % 3) - 1) * 14, Math.floor(countIdx / 3) * 14];
+            const x = Math.max(46, Math.min(382, 44 + (u - 1) * (340 / 9) + off[0]));
+            const y = Math.max(38, Math.min(214, 216 - (im - 1) * (180 / 9) + off[1]));
+            placedBoxes.push([x - 9, y - 9, x + 9, y + 9]);
+            const col = (p.priorityTier || '').startsWith('P0') ? '#f87171' : ((p.priorityTier || '').startsWith('P1') ? '#fbbf24' : '#38bdf8');
+            const rawLabel = String(p.clientName || p.projectTitle || p.projectId);
+            const label = rawLabel.length > 14 ? rawLabel.slice(0, 13) + '…' : rawLabel;
+            return { p, x, y, col, label };
+          });
+
+          const overlapsAny = (box) => placedBoxes.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
+          const inBounds = (box) => box[0] >= 38 && box[2] <= 414 && box[1] >= 18 && box[3] <= 222;
+          const makeBox = (lx, ly, w, anchor) => {
+            const left = anchor === 'end' ? lx - w : (anchor === 'middle' ? lx - w / 2 : lx);
+            return [left, ly - 10, left + w, ly + 3];
+          };
+
+          const dots = points.map(({ p, x, y, col, label }) => {
+            const w = Math.max(26, label.length * 6.3 + 4);
+            const candidates = x > 280
+              ? [
+                  [x - 11, y + 4, 'end'],
+                  [x - 11, y - 10, 'end'],
+                  [x - 11, y + 18, 'end'],
+                  [x, y - 13, 'middle'],
+                  [x, y + 21, 'middle'],
+                  [x + 11, y + 4, 'start'],
+                  [x - 11, y - 24, 'end'],
+                  [x - 11, y + 32, 'end']
+                ]
+              : [
+                  [x + 11, y + 4, 'start'],
+                  [x - 11, y + 4, 'end'],
+                  [x + 11, y - 10, 'start'],
+                  [x + 11, y + 18, 'start'],
+                  [x, y - 13, 'middle'],
+                  [x, y + 21, 'middle'],
+                  [x - 11, y - 10, 'end'],
+                  [x - 11, y + 18, 'end']
+                ];
+            for (let step = 28; step <= 68; step += 14) {
+              candidates.push([x - 11, y + step, 'end'], [x - 11, y - step, 'end'], [x + 11, y + step, 'start'], [x + 11, y - step, 'start']);
+            }
+            let chosen = candidates[0];
+            let chosenBox = makeBox(chosen[0], chosen[1], w, chosen[2]);
+            let found = false;
+            for (const cand of candidates) {
+              const box = makeBox(cand[0], cand[1], w, cand[2]);
+              if (inBounds(box) && !overlapsAny(box)) {
+                chosen = cand;
+                chosenBox = box;
+                found = true;
+                break;
+              }
+            }
+            if (!found) {
+              // Fall back to in-bounds slot with least intersection area
+              let bestScore = Infinity;
+              for (const cand of candidates) {
+                const box = makeBox(cand[0], cand[1], w, cand[2]);
+                if (!inBounds(box)) continue;
+                const area = placedBoxes.reduce((acc, b) => {
+                  const iw = Math.max(0, Math.min(box[2], b[2]) - Math.max(box[0], b[0]));
+                  const ih = Math.max(0, Math.min(box[3], b[3]) - Math.max(box[1], b[1]));
+                  return acc + iw * ih;
+                }, 0);
+                if (area < bestScore) {
+                  bestScore = area;
+                  chosen = cand;
+                  chosenBox = box;
+                }
+              }
+            }
+            placedBoxes.push([chosenBox[0] - 2, chosenBox[1] - 2, chosenBox[2] + 2, chosenBox[3] + 2]);
+            const showLeader = Math.abs(chosen[1] - (y + 4)) > 16 || Math.hypot(chosen[0] - x, chosen[1] - y) > 22;
+            const leaderEndX = chosen[2] === 'end' ? chosen[0] + 2 : (chosen[2] === 'start' ? chosen[0] - 2 : chosen[0]);
+            return `
+              <g style="cursor:pointer;" data-svg-proj="${p.projectId}">
+                ${showLeader ? `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${leaderEndX.toFixed(1)}" y2="${(chosen[1] - 3).toFixed(1)}" stroke="${col}" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 2" />` : ''}
+                <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${col}" fill-opacity="0.9" stroke="#fff" stroke-width="1.5" />
+                <text x="${chosen[0].toFixed(1)}" y="${chosen[1].toFixed(1)}" text-anchor="${chosen[2]}" fill="currentColor" font-size="10" font-family="JetBrains Mono, monospace">${label}</text>
+              </g>
+            `;
+          }).join('');
+          svg.innerHTML = `
+            <line x1="214" y1="16" x2="214" y2="224" stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4" />
+            <line x1="36" y1="126" x2="394" y2="126" stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4" />
+            <text x="295" y="30" fill="#f87171" font-size="9" font-family="JetBrains Mono, monospace">P0 DO FIRST</text>
+            <text x="44" y="30" fill="#fbbf24" font-size="9" font-family="JetBrains Mono, monospace">HIGH IMPACT</text>
+            <text x="295" y="238" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono, monospace">URGENT →</text>
+            <text x="12" y="130" fill="rgba(148,163,184,0.8)" font-size="9" font-family="JetBrains Mono, monospace" transform="rotate(-90 12 130)">IMPACT →</text>
+            ${dots}
+          `;
+        }
+
+        const circ = 163.36;
+        if (grid) {
+          grid.innerHTML = sorted.map((p) => {
+            const pct = Number(p.completionPct) || 0;
+            const offset = circ * (1 - pct / 100);
+            const cls = (p.priorityTier || '').startsWith('P0') ? 'st-p0' : ((p.priorityTier || '').startsWith('P1') ? 'st-p1' : ((p.priorityTier || '').startsWith('P2') ? 'st-p2' : 'st-p3'));
+            const checks = Array.isArray(p.checklist) ? p.checklist : [false, false, false, false, false, false];
+            return `
+              <article class="project-card" data-proj-id="${p.projectId}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                  <div>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+                      <span class="status-pill ${cls}">${p.priorityTier} · ${p.priorityScore} pts</span>
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);">${p.category} · Due ${p.deadline || 'TBD'}</span>
+                    </div>
+                    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.04em;">${p.projectTitle}</h3>
+                    <div style="font-size:12px;color:var(--text-secondary);">${p.clientName} · <strong style="color:var(--accent-primary);">${p.status}</strong></div>
+                  </div>
+                  <div class="proj-ring-box">
+                    <svg class="proj-ring-svg" viewBox="0 0 64 64"><circle class="proj-ring-bg" cx="32" cy="32" r="26"/><circle class="proj-ring-fill" cx="32" cy="32" r="26" style="stroke-dashoffset:${offset.toFixed(1)}"/></svg>
+                    <span class="proj-ring-val">${pct}%</span>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label" style="margin-bottom:6px;">Production Completion Checklist (Auto-updates %)</span>
+                  <div class="stage-pills">
+                    ${PROJECT_STAGES.map((label, sIdx) => `<button type="button" class="stage-toggle-pill ${checks[sIdx] ? 'done' : ''}" data-st-proj="${p.projectId}" data-st-idx="${sIdx}">${checks[sIdx] ? '✓ ' : ''}${label}</button>`).join('')}
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--glass-border);padding-top:10px;">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);">U:${p.urgencyScore} · I:${p.impactScore} · E:${p.effortScore}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="mini-btn" data-bill-proj="${p.projectId}">🧾 Create Bill</button>
+                    <button type="button" class="mini-btn" data-del-proj="${p.projectId}">✕</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('[data-st-proj]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const p = projects.find((x) => x.projectId === btn.dataset.stProj);
+              if (!p) return;
+              const sIdx = Number(btn.dataset.stIdx);
+              if (!Array.isArray(p.checklist)) p.checklist = [false, false, false, false, false, false];
+              p.checklist[sIdx] = !p.checklist[sIdx];
+              const doneCount = p.checklist.filter(Boolean).length;
+              p.completionPct = Math.round((doneCount / PROJECT_STAGES.length) * 100);
+              p.status = p.completionPct === 100 ? 'Delivered' : (p.completionPct >= 66 ? 'Client Review' : (p.completionPct >= 33 ? 'Editing / CGI' : (p.completionPct > 0 ? 'Pre-Prod' : 'Briefed')));
+              p.updatedAt = new Date().toISOString();
+              saveProjectToStore(p);
+            });
+          });
+
+          grid.querySelectorAll('[data-bill-proj]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const p = projects.find((x) => x.projectId === btn.dataset.billProj);
+              if (!p) return;
+              currentDoc = createFreshDoc('Invoice');
+              currentDoc.clientName = p.clientName;
+              currentDoc.clientBrand = p.clientName;
+              currentDoc.lineItems = [{ desc: p.projectTitle + ' (' + p.category + ')', sac: '998386', qty: 1, rate: 8500 }];
+              syncBuilderInputsFromDoc();
+              switchTab('builder');
+              showToast('Pre-filled bill for ' + p.projectTitle);
+            });
+          });
+
+          grid.querySelectorAll('[data-del-proj]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const pid = btn.dataset.delProj;
+              projects = projects.filter((x) => x.projectId !== pid);
+              persistLocalCache();
+              renderAllViews();
+              if (studioCfg.webAppUrl) {
+                window.VZSheetsBridge.deleteProject(studioCfg.webAppUrl, { pin: sessionPin, token: deviceToken }, pid).catch(() => {});
+              }
+            });
+          });
+        }
+      }
+
+      function renderAllViews() {
+        renderOverview();
+        renderLedger();
+        renderProjects();
+        renderLivePreview();
+      }
+
+      async function enterAuthorizedWorkspace() {
+        document.getElementById('adminGateScreen').style.display = 'none';
+        const shell = document.getElementById('adminAppShell');
+        shell.classList.add('unlocked');
+
+        if (!pillNavCtrl) {
+          pillNavCtrl = window.VZReactBits?.initPillNav?.(document.getElementById('vzAdminPillNav'), {
+            logo: 'images/vzoned.png',
+            logoAlt: 'VZONED',
+            logoHref: 'index.html#hero',
+            items: [
+              { label: 'Overview', href: '#tab-overview' },
+              { label: 'Bill Studio', href: '#tab-builder' },
+              { label: 'Ledger', href: '#tab-ledger' },
+              { label: 'Priority', href: '#tab-projects' },
+              { label: 'Sheets', href: '#tab-sheets' }
+            ],
+            activeHref: '#tab-overview',
+            itemStyle: 'pill',
+            hoverEffect: 'fill',
+            indicator: 'dot',
+            layout: 'split',
+            surface: 'glass',
+            size: 'md',
+            bounce: 0.3,
+            stretch: 0.5,
+            collapse: 'auto',
+            intro: true,
+            theme: activeTheme === 'silver-screen' ? 'light' : 'dark',
+            onItemClick: (item, _idx, e) => {
+              if (e) e.preventDefault();
+              switchTab(String(item.href || '#tab-overview').replace('#tab-', ''));
+            }
+          });
+        }
+
+        try {
+          window.VZReactBits?.enhanceTiltedCards?.(document.getElementById('tab-overview'), '.kpi-card', {
+            showTooltip: false, rotateAmplitude: 9, scaleOnHover: 1.03, glare: 0.4, shadow: 0.45
+          });
+          window.VZReactBits?.enhanceSpecularButtons?.(shell);
+        } catch (_) {}
+
+        applyTheme(activeTheme, false);
+        updateSyncBadge();
+
+        // Populate client presets, packages, and Apps Script preview
+        const cSel = document.getElementById('clientPresetSelect');
+        if (cSel && !cSel.options.length) {
+          cSel.innerHTML = '<option value="">— Pick Portfolio Brand or Type Below —</option>' +
+            window.VZPdfEngine.PORTFOLIO_CLIENTS.map((c, idx) => `<option value="${idx}">${c.name}</option>`).join('');
+        }
+        const pSel = document.getElementById('packagePicker');
+        if (pSel && !pSel.options.length) {
+          pSel.innerHTML = window.VZPdfEngine.STUDIO_PRESET_PACKAGES.map((p, idx) => `<option value="${idx}">${p.title}</option>`).join('');
+        }
+
+        document.getElementById('cfgWebAppUrl').value = studioCfg.webAppUrl || '';
+        document.getElementById('cfgStudioEntity').value = studioCfg.studioEntity || '';
+        document.getElementById('cfgStudioEmail').value = studioCfg.studioEmail || '';
+        document.getElementById('cfgStudioPhone').value = studioCfg.studioPhone || '';
+        document.getElementById('cfgUpiId').value = studioCfg.upiId || '';
+        document.getElementById('cfgBankInfo').value = studioCfg.bankInfo || '';
+        document.getElementById('cfgStudioGst').value = studioCfg.studioGst || '';
+
+        fetch('docs/vzoned-apps-script.gs').then((r) => r.ok ? r.text() : '').then((txt) => {
+          const box = document.getElementById('appsScriptPreview');
+          if (box && txt) box.textContent = txt;
+        }).catch(() => {});
+
+        await syncFromSheet();
+        if (!currentDoc) currentDoc = createFreshDoc('Invoice');
+        syncBuilderInputsFromDoc();
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const savedTheme = safeGet(THEME_KEY);
+        if (savedTheme && THEMES.includes(savedTheme)) activeTheme = savedTheme;
+
+        try {
+          const cfgRaw = JSON.parse(safeGet(CFG_KEY) || '{}');
+          Object.assign(studioCfg, cfgRaw);
+        } catch (_) {}
+        try {
+          const cacheRaw = JSON.parse((studioCfg.webAppUrl ? '' : (sessionStorage.getItem(CACHE_DRAFT_KEY) || '')) || '{}');
+          if (Array.isArray(cacheRaw.invoices)) invoices = cacheRaw.invoices;
+          if (Array.isArray(cacheRaw.projects)) projects = cacheRaw.projects;
+        } catch (_) {}
+
+        window.addEventListener('mousemove', (e) => {
+          document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+          document.documentElement.style.setProperty('--my', e.clientY + 'px');
+        }, { passive: true });
+
+        const atmoCanvas = document.getElementById('cinemaAtmosphere');
+        if (atmoCanvas && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          const actx = atmoCanvas.getContext('2d');
+          let aw = 0, ah = 0;
+          const pts = Array.from({ length: 30 }, () => ({
+            x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2,
+            vx: (Math.random() - 0.5) * 0.00025, vy: -0.00015 - Math.random() * 0.00035, a: 0.2 + Math.random() * 0.38
+          }));
+          const resizeAtmo = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            aw = window.innerWidth; ah = window.innerHeight;
+            atmoCanvas.width = Math.floor(aw * dpr); atmoCanvas.height = Math.floor(ah * dpr);
+            actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resizeAtmo();
+          window.addEventListener('resize', resizeAtmo);
+          (function tickAtmo() {
+            if (!document.hidden && actx) {
+              actx.clearRect(0, 0, aw, ah);
+              const rgb = getComputedStyle(document.body).getPropertyValue('--grade-rgb').trim() || '157, 80, 187';
+              pts.forEach((p) => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -0.02) p.y = 1.02;
+                if (p.x < -0.02) p.x = 1.02;
+                if (p.x > 1.02) p.x = -0.02;
+                actx.fillStyle = `rgba(${rgb}, ${p.a})`;
+                actx.beginPath();
+                actx.arc(p.x * aw, p.y * ah, p.r, 0, Math.PI * 2);
+                actx.fill();
+              });
+            }
+            requestAnimationFrame(tickAtmo);
+          })();
+        }
+
+        window.VZReactBits?.initVzGlassFilters?.();
+        window.VZReactBits?.enhanceSpecularButtons?.(document.getElementById('adminGateScreen'));
+        applyTheme(activeTheme, false);
+
+        const storedDeviceToken = safeGet(DEVICE_TOKEN_KEY) || '';
+        const gateUrlInput = document.getElementById('gateUrlInput');
+        if (gateUrlInput && studioCfg.webAppUrl) gateUrlInput.value = studioCfg.webAppUrl;
+
+        // Show optional Biometric Passkey Unlock if paired on this trusted device
+        if (storedDeviceToken && safeGet(WEBAUTHN_ID_KEY) && navigator.credentials) {
+          document.getElementById('gateBiometricBtn').style.display = 'inline-flex';
+        }
+
+        // Fast auto-unlock ONLY if this browser holds a verified device token & live Apps Script accepts it
+        if (storedDeviceToken && studioCfg.webAppUrl) {
+          try {
+            await window.VZSheetsBridge.authenticate(studioCfg.webAppUrl, { token: storedDeviceToken });
+            deviceToken = storedDeviceToken;
+            await enterAuthorizedWorkspace();
+          } catch (_) {}
+        }
+
+        // Gate login submission
+        document.getElementById('gateForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const pin = document.getElementById('gatePinInput').value.trim();
+          const urlOverride = document.getElementById('gateUrlInput').value.trim();
+          const trustDevice = document.getElementById('gateTrustDevice').checked;
+          const errBox = document.getElementById('gateErrorBox');
+          errBox.style.display = 'none';
+
+          if (failedAttempts >= 3) {
+            errBox.textContent = 'Too many invalid attempts. Redirecting to public portfolio...';
+            errBox.style.display = 'block';
+            setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+            return;
+          }
+
+          const targetUrl = urlOverride || studioCfg.webAppUrl;
+          if (targetUrl) {
+            try {
+              const authRes = await window.VZSheetsBridge.authenticate(targetUrl, { pin, trustDevice, deviceLabel: 'VZONED Studio Owner' });
+              studioCfg.webAppUrl = targetUrl;
+              if (authRes.sheetUrl) studioCfg.sheetUrl = authRes.sheetUrl;
+              sessionPin = pin;
+              if (trustDevice && authRes.deviceToken) {
+                deviceToken = authRes.deviceToken;
+                safeSet(DEVICE_TOKEN_KEY, deviceToken);
+              }
+              persistLocalCache();
+              await enterAuthorizedWorkspace();
+              return;
+            } catch (err) {
+              failedAttempts++;
+              errBox.textContent = err.message || 'Incorrect Admin PIN or Sheet URL.';
+              errBox.style.display = 'block';
+              return;
+            }
+          }
+
+          // Initial Setup Verification before Google Sheet Web App URL is attached
+          const defaultHash = await sha256Hex('vzoned2026');
+          const expectedHash = safeGet(AUTH_PIN_HASH_KEY) || defaultHash;
+          const enteredHash = await sha256Hex(pin);
+          if (enteredHash === expectedHash) {
+            sessionPin = pin;
+            if (!safeGet(AUTH_PIN_HASH_KEY)) safeSet(AUTH_PIN_HASH_KEY, expectedHash);
+            if (trustDevice) safeSet(DEVICE_TOKEN_KEY, 'local-trusted-' + enteredHash.slice(0, 12));
+            await enterAuthorizedWorkspace();
+          } else {
+            failedAttempts++;
+            errBox.textContent = 'Invalid Admin PIN (' + (3 - failedAttempts) + ' attempts left).';
+            errBox.style.display = 'block';
+          }
+        });
+
+        document.getElementById('gateBiometricBtn')?.addEventListener('click', async () => {
+          try {
+            const credIdB64 = safeGet(WEBAUTHN_ID_KEY);
+            if (!credIdB64 || !navigator.credentials) throw new Error('Passkey unavailable');
+            const rawId = Uint8Array.from(atob(credIdB64), (c) => c.charCodeAt(0));
+            const challenge = crypto.getRandomValues(new Uint8Array(32));
+            await navigator.credentials.get({
+              publicKey: { challenge, allowCredentials: [{ id: rawId, type: 'public-key' }], userVerification: 'required', timeout: 30000 }
+            });
+            deviceToken = safeGet(DEVICE_TOKEN_KEY) || '';
+            await enterAuthorizedWorkspace();
+          } catch (err) {
+            showToast('Biometric unlock cancelled or unavailable — enter Studio PIN.');
+          }
+        });
+
+        document.getElementById('lockAdminBtn').addEventListener('click', () => {
+          sessionPin = '';
+          deviceToken = '';
+          document.getElementById('adminAppShell').classList.remove('unlocked');
+          document.getElementById('adminGateScreen').style.display = 'flex';
+          document.getElementById('gatePinInput').value = '';
+          showToast('Studio Admin locked');
+        });
+
+        // Theme buttons
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.theme-btn');
+          if (btn && btn.dataset.theme) applyTheme(btn.dataset.theme, true);
+        });
+
+        // Overview quick jump buttons
+        document.querySelectorAll('[data-tab-jump]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tabJump)));
+        document.querySelectorAll('[data-go-builder]').forEach((b) => {
+          b.addEventListener('click', () => {
+            currentDoc = createFreshDoc(b.dataset.goBuilder);
+            syncBuilderInputsFromDoc();
+            switchTab('builder');
+          });
+        });
+        document.getElementById('syncNowTopBtn').addEventListener('click', syncFromSheet);
+
+        // Doc Type & Template Style switches
+        document.querySelectorAll('#docTypeSeg .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentDoc.docType = btn.dataset.doctype;
+            if (!currentDoc.docId || /^VZ-(INV|QTE|PRF)-/.test(currentDoc.docId)) currentDoc.docId = nextDocId(currentDoc.docType);
+            if (currentDoc.docType === 'Quotation') {
+              currentDoc.includePipelinePage = true;
+              currentDoc.templateStyle = 'pipeline-quote';
+              currentDoc.status = 'Draft';
+            }
+            syncBuilderInputsFromDoc();
+          });
+        });
+        document.querySelectorAll('#templateStyleGrid .tpl-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            currentDoc.templateStyle = chip.dataset.tpl;
+            if (chip.dataset.tpl === 'pipeline-quote') currentDoc.includePipelinePage = true;
+            syncBuilderInputsFromDoc();
+          });
+        });
+
+        // Bind live builder form inputs
+        const liveMap = [
+          ['docIdInput', 'docId'], ['issueDateInput', 'issueDate'], ['dueDateInput', 'dueDate'],
+          ['docStatusSelect', 'status'], ['clientNameInput', 'clientName'], ['clientBrandInput', 'clientBrand'],
+          ['clientEmailInput', 'clientEmail'], ['clientPhoneInput', 'clientPhone'], ['clientGstInput', 'clientGst'],
+          ['currencySelect', 'currency'], ['taxRateInput', 'taxRate'], ['discountPctInput', 'discountPct'],
+          ['paidAmountInput', 'paidAmount'], ['docNotesInput', 'notes']
+        ];
+        liveMap.forEach(([elId, field]) => {
+          document.getElementById(elId)?.addEventListener('input', (e) => {
+            currentDoc[field] = e.target.value;
+            if (field === 'status' && e.target.value === 'Paid') {
+              recalcDocTotals(currentDoc);
+              currentDoc.paidAmount = currentDoc.totalAmount;
+              document.getElementById('paidAmountInput').value = currentDoc.paidAmount;
+            }
+            renderLivePreview();
+          });
+        });
+
+        document.getElementById('clientPresetSelect').addEventListener('change', (e) => {
+          if (e.target.value === '') return;
+          const c = window.VZPdfEngine.PORTFOLIO_CLIENTS[Number(e.target.value)];
+          if (!c) return;
+          currentDoc.clientName = c.name;
+          currentDoc.clientBrand = c.brand;
+          currentDoc.clientEmail = c.email || '';
+          currentDoc.clientPhone = c.phone || '';
+          syncBuilderInputsFromDoc();
+        });
+
+        document.getElementById('addPresetItemBtn').addEventListener('click', () => {
+          const pkg = window.VZPdfEngine.STUDIO_PRESET_PACKAGES[Number(document.getElementById('packagePicker').value) || 0];
+          if (!pkg) return;
+          const rate = currentDoc.currency === 'USD' ? pkg.rateUsd : pkg.rateInr;
+          currentDoc.lineItems.push({ desc: pkg.title, sac: pkg.sacCode, qty: 1, rate });
+          renderLineItemsEditor();
+          renderLivePreview();
+        });
+
+        document.getElementById('addBlankItemBtn').addEventListener('click', () => {
+          currentDoc.lineItems.push({ desc: '', sac: '998386', qty: 1, rate: currentDoc.currency === 'USD' ? 100 : 5000 });
+          renderLineItemsEditor();
+          renderLivePreview();
+        });
+
+        document.getElementById('gst18Btn').addEventListener('click', () => {
+          currentDoc.taxRate = Number(currentDoc.taxRate) === 18 ? 0 : 18;
+          document.getElementById('taxRateInput').value = currentDoc.taxRate;
+          renderLivePreview();
+        });
+
+        document.getElementById('includePipelineCheck').addEventListener('change', (e) => {
+          currentDoc.includePipelinePage = e.target.checked;
+          renderPipelineStagesEditor();
+          renderLivePreview();
+        });
+
+        document.getElementById('pipelinePresetSelect').addEventListener('change', (e) => {
+          const key = e.target.value;
+          const preset = window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES[key];
+          if (preset) {
+            currentDoc.videoPipelinePreset = key;
+            currentDoc.videoPipeline = JSON.parse(JSON.stringify(preset));
+            renderPipelineStagesEditor();
+            renderLivePreview();
+          }
+        });
+
+        document.querySelectorAll('#previewPageTabs .seg-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            previewPageNum = Number(b.dataset.pp) || 1;
+            document.querySelectorAll('#previewPageTabs .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+            renderLivePreview();
+          });
+        });
+
+        document.getElementById('togglePaidQuickBtn').addEventListener('click', () => {
+          recalcDocTotals(currentDoc);
+          const nextPaid = String(currentDoc.status).toLowerCase() !== 'paid';
+          currentDoc.status = nextPaid ? 'Paid' : 'Unpaid';
+          currentDoc.paidAmount = nextPaid ? currentDoc.totalAmount : 0;
+          syncBuilderInputsFromDoc();
+        });
+
+        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+          recalcDocTotals(currentDoc);
+          window.VZPdfEngine.downloadPdfDocument(currentDoc, studioCfg);
+          showToast('✓ Downloaded ' + currentDoc.docId + '.pdf');
+        });
+
+        document.getElementById('printVectorBtn').addEventListener('click', () => {
+          const host = document.getElementById('printVectorHost');
+          const tpl = currentDoc.templateStyle || 'obsidian';
+          const isLight = tpl === 'murphism' || tpl === 'gst-formal';
+          host.innerHTML = `<div class="a4-sheet tpl-${tpl} ${isLight ? 'is-light' : ''}">${buildA4Page1Html(currentDoc)}</div>` +
+            (currentDoc.includePipelinePage ? `<div class="a4-sheet tpl-${tpl} ${isLight ? 'is-light' : ''}">${buildA4Page2Html(currentDoc)}</div>` : '');
+          window.print();
+        });
+
+        document.getElementById('saveToSheetBtn').addEventListener('click', () => saveDocToStore(currentDoc));
+
+        // Ledger filters & CSV export
+        document.querySelectorAll('#ledgerFilterRow .seg-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            ledgerFilter = b.dataset.lfilter;
+            document.querySelectorAll('#ledgerFilterRow .seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+            renderLedger();
+          });
+        });
+        document.getElementById('ledgerSearchInput').addEventListener('input', renderLedger);
+        document.getElementById('exportLedgerCsvBtn').addEventListener('click', () => {
+          window.VZPdfEngine.downloadCsvFile('VZONED-Invoices-Quotations.csv', ['docId', 'docType', 'templateStyle', 'status', 'issueDate', 'dueDate', 'clientName', 'clientBrand', 'currency', 'totalAmount', 'paidAmount', 'notes'], invoices);
+        });
+        document.getElementById('exportProjectsCsvBtn').addEventListener('click', () => {
+          window.VZPdfEngine.downloadCsvFile('VZONED-Projects-Priority.csv', ['projectId', 'clientName', 'projectTitle', 'category', 'urgencyScore', 'impactScore', 'effortScore', 'priorityScore', 'priorityTier', 'status', 'completionPct', 'deadline'], projects);
+        });
+
+        // Priority sliders live feedback
+        const updatePriorityPreview = () => {
+          const u = Number(document.getElementById('projUrgencyRange').value);
+          const i = Number(document.getElementById('projImpactRange').value);
+          const e = Number(document.getElementById('projEffortRange').value);
+          document.getElementById('uVal').textContent = u;
+          document.getElementById('iVal').textContent = i;
+          document.getElementById('eVal').textContent = e;
+          const res = computePriority(u, i, e);
+          const badge = document.getElementById('livePriorityBadge');
+          badge.className = 'status-pill ' + res.badgeCls;
+          badge.textContent = res.tier + ' (' + res.score + ' pts)';
+        };
+        ['projUrgencyRange', 'projImpactRange', 'projEffortRange'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updatePriorityPreview);
+        });
+        updatePriorityPreview();
+
+        document.getElementById('projectForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = Number(document.getElementById('projUrgencyRange').value);
+          const i = Number(document.getElementById('projImpactRange').value);
+          const eff = Number(document.getElementById('projEffortRange').value);
+          const calc = computePriority(u, i, eff);
+          const proj = {
+            projectId: 'VZ-PRJ-' + String(projects.length + 1).padStart(3, '0') + '-' + Date.now().toString().slice(-3),
+            clientName: document.getElementById('projClientInput').value.trim(),
+            projectTitle: document.getElementById('projTitleInput').value.trim(),
+            category: document.getElementById('projCatSelect').value,
+            urgencyScore: u,
+            impactScore: i,
+            effortScore: eff,
+            priorityScore: calc.score,
+            priorityTier: calc.tier,
+            status: 'Briefed',
+            completionPct: 0,
+            deadline: document.getElementById('projDeadlineInput').value || todayIso(7),
+            checklist: [false, false, false, false, false, false],
+            linkedDocId: '',
+            updatedAt: new Date().toISOString()
+          };
+          saveProjectToStore(proj);
+          e.target.reset();
+          updatePriorityPreview();
+        });
+
+        // Sheets config, Passkey & Security Controls
+        document.getElementById('saveConnConfigBtn').addEventListener('click', async () => {
+          studioCfg.webAppUrl = document.getElementById('cfgWebAppUrl').value.trim();
+          studioCfg.studioEntity = document.getElementById('cfgStudioEntity').value.trim();
+          studioCfg.studioEmail = document.getElementById('cfgStudioEmail').value.trim();
+          studioCfg.studioPhone = document.getElementById('cfgStudioPhone').value.trim();
+          studioCfg.upiId = document.getElementById('cfgUpiId').value.trim();
+          studioCfg.bankInfo = document.getElementById('cfgBankInfo').value.trim();
+          studioCfg.studioGst = document.getElementById('cfgStudioGst').value.trim();
+          persistLocalCache();
+          updateSyncBadge();
+          await syncFromSheet();
+        });
+
+        document.getElementById('copyAppsScriptBtn').addEventListener('click', () => {
+          const code = document.getElementById('appsScriptPreview').textContent || '';
+          navigator.clipboard?.writeText(code).catch(() => {});
+          showToast('✓ Copied vzoned-apps-script.gs to clipboard');
+        });
+
+        document.getElementById('updatePinBtn').addEventListener('click', async () => {
+          const np = document.getElementById('newAdminPinInput').value.trim();
+          if (np.length < 4) { showToast('PIN must be at least 4 characters'); return; }
+          const prevPin = sessionPin;
+          if (studioCfg.webAppUrl) {
+            try {
+              await window.VZSheetsBridge.requestPost(studioCfg.webAppUrl, { action: 'changePin', pin: prevPin, token: deviceToken, newPin: np });
+              const h = await sha256Hex(np);
+              safeSet(AUTH_PIN_HASH_KEY, h);
+              sessionPin = np;
+              showToast('✓ Updated Admin PIN on Google Sheets!');
+            } catch (err) {
+              showToast('Sheet PIN update failed: ' + err.message);
+            }
+          } else {
+            const h = await sha256Hex(np);
+            safeSet(AUTH_PIN_HASH_KEY, h);
+            sessionPin = np;
+            showToast('✓ Admin PIN updated on this device');
+          }
+          document.getElementById('newAdminPinInput').value = '';
+        });
+
+        document.getElementById('registerBiometricBtn').addEventListener('click', async () => {
+          if (!navigator.credentials || !window.PublicKeyCredential) {
+            showToast('Biometric WebAuthn is not supported in this context (requires HTTPS/localhost)');
+            return;
+          }
+          try {
+            const challenge = crypto.getRandomValues(new Uint8Array(32));
+            const cred = await navigator.credentials.create({
+              publicKey: {
+                challenge,
+                rp: { name: 'VZONED Studio Admin' },
+                user: { id: new TextEncoder().encode('vaibhav-patil'), name: 'patilvaibhav5619@gmail.com', displayName: 'Vaibhav Patil' },
+                pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                timeout: 45000
+              }
+            });
+            const b64 = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+            safeSet(WEBAUTHN_ID_KEY, b64);
+            if (!safeGet(DEVICE_TOKEN_KEY)) safeSet(DEVICE_TOKEN_KEY, 'biometric-paired');
+            showToast('✓ Paired device Touch ID / Biometric unlock!');
+          } catch (err) {
+            showToast('Biometric pairing skipped: ' + err.message);
+          }
+        });
+
+        document.getElementById('revokeDeviceBtn').addEventListener('click', () => {
+          try {
+            localStorage.removeItem(DEVICE_TOKEN_KEY);
+            localStorage.removeItem(WEBAUTHN_ID_KEY);
+          } catch (_) {}
+          deviceToken = '';
+          showToast('Trusted device & biometric token cleared from this browser');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
