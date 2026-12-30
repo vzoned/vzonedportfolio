@@ -100,11 +100,31 @@ function setupTemplate() {
     styleHeaderRow_(pkgSheet, pkgHeaders.length);
     pkgSheet.setFrozenRows(1);
     const defaults = [
-      ['VZ-REEL', 'High-Retention Vertical Reel (45-60s)', 'Reels', 4500, 75, '998386', 'reels', 'Hook script + speed ramps + kinetic captions + SFX'],
-      ['VZ-CGI', '3D & CGI Product Commercial (30s)', '3D / CGI', 35000, 480, '998386', 'cgi', 'Blender 3D lookdev + physics sim + compositing + grade'],
-      ['VZ-AI', 'AI Hybrid Brand Film (Google Flow + Edit)', 'AI Video Lab', 18000, 260, '998386', 'ai', 'Generative keyframes + 60fps flow + voice/SFX cut'],
-      ['VZ-FILM', 'Commercial Film / Podcast Multi-Cam Edit', 'Long-Form', 24000, 320, '998386', 'film', 'Full narrative cut + DaVinci color + mastered stereo mix'],
-      ['VZ-GFX', 'Campaign Poster & Key Visual System', 'Graphics', 6000, 95, '998313', 'design', '4:5 hero key art + story sizes + print-ready export']
+      // VIDEO EDIT — Reels (60s), Long Form (4 min+), Podcasts (45 min)
+      ['VZ-REEL-T1', 'Reels (60s) · Simple Cuts + Transitions', 'Video Edit', 1000, 18, '998386', 'reels', '+Rs 100 added on videos over 60 seconds'],
+      ['VZ-REEL-T2', 'Reels (60s) · Simple Cuts + Subtitles', 'Video Edit', 1500, 25, '998386', 'reels', '+Rs 100 added on videos over 60 seconds'],
+      ['VZ-REEL-T3', 'Reels (60s) · Effects + Motion Graphics', 'Video Edit', 2500, 40, '998386', 'reels', '+Rs 100 added on videos over 60 seconds'],
+      ['VZ-LF-T1', 'Long Form (4 min+) · Simple Cuts + Transitions (/min)', 'Video Edit', 1200, 20, '998386', 'film', 'Additional revisions after 3 revisions: Rs 100 each'],
+      ['VZ-LF-T2', 'Long Form (4 min+) · Cuts + Subtitles + AI Content (/min)', 'Video Edit', 2000, 32, '998386', 'film', 'Additional revisions after 3 revisions: Rs 100 each'],
+      ['VZ-LF-T3', 'Long Form (4 min+) · Effects + Motion Graphics (/min)', 'Video Edit', 4000, 60, '998386', 'cgi', 'Additional revisions after 3 revisions: Rs 100 each'],
+      ['VZ-POD-T1', 'Podcast (45 min) · Basic Intro', 'Podcasts', 6000, 90, '998386', 'film', 'Separately individual thumbnail Rs 600'],
+      ['VZ-POD-T2', 'Podcast (45 min) · Subtitles + Motion Graphic Intro', 'Podcasts', 8000, 120, '998386', 'film', 'Separately individual thumbnail Rs 600'],
+      ['VZ-POD-T3', 'Podcast (45 min) · Intro + 4 Reels + Thumbnail', 'Podcasts', 10000, 150, '998386', 'film', 'Full podcast episode + 4 cutdown reels + cover'],
+      // POSTERS AND GRAPHICS — Posts, Invitations, Brandings
+      ['VZ-IG-2R', 'Instagram Post · 2 Revisions', 'Graphics', 1200, 20, '998313', 'design', '2 revision rounds included'],
+      ['VZ-IG-4R', 'Instagram Post · 4 Revisions', 'Graphics', 2000, 32, '998313', 'design', '4 revision rounds included'],
+      ['VZ-IG-CAR', 'Instagram 4-Slide Carousel + 5 Revisions', 'Graphics', 3000, 48, '998313', 'design', 'Rs 500 for each extra slide'],
+      ['VZ-INV-2R', 'Invitation / Flyer · 2 Revisions', 'Graphics', 1000, 16, '998313', 'design', '2 revision rounds'],
+      ['VZ-INV-4R', 'Invitation / Flyer · Multi-Size + 4 Revisions', 'Graphics', 1500, 24, '998313', 'design', 'Adapted sizes + 4 revisions'],
+      ['VZ-INV-VID', 'Invitation Video (30-45 Seconds)', 'Video Edit', 2500, 40, '998386', 'reels', '30-45 second animated video invite'],
+      ['VZ-BRD-LOG', 'Brandings · Logo Design', 'Branding', 5000, 75, '998313', 'design', 'Primary vector identity design'],
+      ['VZ-BRD-SYS', 'Brandings · Logo Design + Brand Designs', 'Branding', 8000, 120, '998313', 'design', 'Identity system + brand collateral'],
+      ['VZ-BRD-ANI', 'Brandings · Logo Design + Animation (10 Sec)', 'Branding', 12000, 180, '998386', 'cgi', 'Logo identity + 10 sec intro animation'],
+      // AI CONTENT
+      ['VZ-AI-POST', 'AI Instagram Post (2 Revisions)', 'AI Content', 700, 12, '998313', 'ai', 'Rs 200 each extra revision'],
+      ['VZ-AI-REEL', 'AI Reel · Storytelling (2 Revisions)', 'AI Content', 1500, 25, '998386', 'ai', 'Rs 200 each extra revision'],
+      ['VZ-AI-MG', 'AI Video + Motion Graphics (Max 2 min, 2 Rev)', 'AI Content', 2500, 40, '998386', 'ai', 'Rs 200/rev; Rs 500 surcharge over 2 min'],
+      ['VZ-RET-MON', 'Monthly Retainer (8 Reels + 15 Graphics + Postings)', 'Retainer', 15500, 240, '998386', 'reels', '6 Months Rs 85,000 | Yearly Rs 1,50,000 | 60% Advance required']
     ];
     defaults.forEach(function (r) { pkgSheet.appendRow(r); });
   }

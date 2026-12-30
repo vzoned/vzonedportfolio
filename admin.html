@@ -413,7 +413,7 @@
     /* Template Format Picker */
     .tpl-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
       gap: 10px;
       margin-top: 8px;
     }
@@ -436,14 +436,67 @@
     .tpl-chip strong { display: block; font-size: 12.5px; }
     .tpl-chip span { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--text-muted); }
 
-    /* Line Items */
-    .line-item-row {
-      display: grid;
-      grid-template-columns: 1fr 78px 66px 104px 36px;
-      gap: 8px;
-      align-items: center;
+    /* Line Items & Official Packages Rate Card Drawer */
+    .line-item-card {
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(255, 255, 255, 0.025);
       margin-bottom: 8px;
     }
+    .line-item-row {
+      display: grid;
+      grid-template-columns: 1fr 74px 64px 100px 34px;
+      gap: 8px;
+      align-items: center;
+    }
+    .line-sub-input {
+      margin-top: 6px;
+      font-size: 11.5px !important;
+      padding: 6px 10px !important;
+      opacity: 0.9;
+    }
+    .rate-drawer {
+      display: none;
+      margin: 10px 0 12px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      background: rgba(139, 58, 232, 0.08);
+    }
+    .rate-drawer.open { display: block; }
+    .rate-group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin: 10px 0 6px;
+    }
+    .rate-group-title:first-child { margin-top: 0; }
+    .rate-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rate-pill-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .rate-pill-btn:hover {
+      border-color: #a855f7;
+      background: rgba(139, 58, 232, 0.2);
+      transform: translateY(-1px);
+    }
+    .rate-pill-btn strong { color: #c084fc; font-family: 'JetBrains Mono', monospace; margin-left: 6px; }
+    body.silver-screen .rate-pill-btn strong { color: #7e22ce; }
     .icon-del-btn {
       width: 34px;
       height: 36px;
@@ -501,6 +554,239 @@
       background: #ffffff;
       color: #0f172a;
       border-top: 8px solid #0f172a;
+    }
+    /* Official VZONED Brand Invoice/Quotation Format */
+    .a4-sheet.tpl-vzoned-brand {
+      background: #ffffff;
+      color: #18181b;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .vz-brand-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 18px 150px 14px 22px;
+      position: relative;
+    }
+    .vz-brand-logo {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+    }
+    .vz-brand-sep {
+      width: 2px;
+      height: 52px;
+      background: #4f4c52;
+    }
+    .vz-brand-title {
+      flex: 1;
+      min-width: 0;
+    }
+    .vz-brand-title h4 {
+      margin: 0;
+      font-size: clamp(13px, 1.85vw, 19px);
+      font-weight: 800;
+      color: #3d3a40;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      word-break: break-word;
+    }
+    .vz-brand-title div {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #4a474d;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+    .vz-brand-meta-badge {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      color: #6d6875;
+    }
+    .vz-brand-rule {
+      height: 5px;
+      background: #57555a;
+      width: 100%;
+    }
+    .vz-brand-body {
+      padding: 18px 26px 20px;
+      flex: 1;
+    }
+    .vz-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 4px 12px 18px;
+    }
+    .vz-meta-k {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #4a474d;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .vz-lav-card {
+      position: relative;
+      background: #efe8f9;
+      border-radius: 22px;
+      padding: 26px 18px 16px;
+      margin-top: 14px;
+      color: #18181b;
+    }
+    .vz-pill-head {
+      display: grid;
+      grid-template-columns: 1fr 54px 76px 84px;
+      gap: 10px;
+      position: absolute;
+      top: -13px;
+      left: 18px;
+      right: 18px;
+    }
+    .vz-pill-th {
+      background: #8b3ae8;
+      color: #ffffff;
+      border-radius: 999px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 5px 10px;
+      box-shadow: 0 4px 12px rgba(139, 58, 232, 0.25);
+    }
+    .vz-brand-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .vz-brand-row {
+      display: grid;
+      grid-template-columns: 1fr 54px 76px 84px;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 11px;
+    }
+    .vz-brand-row-sub {
+      font-size: 9.5px;
+      color: #3f3f46;
+      margin-top: 1px;
+    }
+    .vz-lav-hr {
+      height: 1px;
+      background: #6f677d;
+      margin: 12px 0;
+    }
+    .vz-lav-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .vz-totals-col {
+      min-width: 196px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+    }
+    .vz-tot-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .vz-tot-grand {
+      border-top: 1px solid #6f677d;
+      margin-top: 4px;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 800;
+    }
+    .vz-tot-grand strong { font-size: 16px; }
+    .vz-confirm-line {
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #18181b;
+      margin-top: 14px;
+    }
+    .vz-retainer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .vz-retainer-card {
+      position: relative;
+      background: #efe8f9;
+      border-radius: 18px;
+      padding: 20px 10px 12px;
+      text-align: left;
+      font-size: 10px;
+      color: #18181b;
+    }
+    .vz-retainer-pill {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #8b3ae8;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 16px;
+      font-weight: 700;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    .vz-retainer-price {
+      border-top: 1px solid #6f677d;
+      margin-top: 8px;
+      padding-top: 6px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .vz-charcoal-foot {
+      background: #57555a;
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.5px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .vz-foot-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vz-foot-ico {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #6f2dbd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
     .a4-sheet.is-light .a4-muted { color: #475569; }
     .a4-muted { color: #94a3b8; }
@@ -593,6 +879,159 @@
     .mini-btn:hover { border-color: var(--accent-primary); transform: translateY(-1px); }
     .mini-btn.pay { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #4ade80; }
     body.silver-screen .mini-btn.pay { color: #15803d; }
+
+    /* Weekly Studio Work Timetable & Completion Cards */
+    .timetable-card {
+      margin-top: 22px;
+      padding: 20px;
+    }
+    .tt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tt-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tt-grid {
+      display: grid;
+      grid-template-columns: 108px repeat(7, minmax(136px, 1fr));
+      gap: 8px;
+      min-width: 1060px;
+    }
+    .tt-corner, .tt-day-hdr, .tt-slot-label, .tt-cell {
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .tt-corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      padding: 10px 6px;
+    }
+    .tt-day-hdr {
+      padding: 9px 10px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.045);
+    }
+    .tt-day-hdr.is-today {
+      border-color: var(--accent-primary);
+      background: rgba(var(--grade-rgb), 0.18);
+      box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.45);
+    }
+    .tt-day-hdr strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.05em;
+    }
+    .tt-day-hdr span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+    .tt-slot-label {
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+    .tt-slot-label strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+    }
+    .tt-slot-label span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+    .tt-cell {
+      min-height: 92px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .tt-cell.is-empty {
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      border-style: dashed;
+    }
+    .tt-cell.is-empty:hover {
+      border-color: var(--accent-primary);
+      background: rgba(var(--grade-rgb), 0.08);
+    }
+    .tt-empty-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+    .tt-item {
+      padding: 8px 8px;
+      border-radius: 10px;
+      background: rgba(15, 18, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3.5px solid #38bdf8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    body.silver-screen .tt-item {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-left-color: #7c3aed;
+    }
+    .tt-item.p0 { border-left-color: #f87171; }
+    .tt-item.p1 { border-left-color: #fbbf24; }
+    .tt-item.p2 { border-left-color: #38bdf8; }
+    .tt-item.p3 { border-left-color: #94a3b8; }
+    .tt-item-title {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+    .tt-item-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .tt-item-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .tt-tiny-btn {
+      flex: 1;
+      padding: 3px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      cursor: pointer;
+    }
+    .tt-tiny-btn:hover { border-color: var(--accent-primary); }
 
     /* Priority Matrix & Project Completion Cards */
     .project-list {
@@ -706,15 +1145,19 @@
     }
 
     /* Direct Crisp Vector Print Layout */
-    @page { size: A4; margin: 12mm; }
+    @page { size: A4; margin: 10mm; }
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body > *:not(#printVectorHost) { display: none !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
       #printVectorHost { display: block !important; position: static !important; width: 100% !important; }
       .a4-sheet {
         box-shadow: none !important;
         border-radius: 0 !important;
-        min-height: auto !important;
+        min-height: 274mm !important;
         padding: 0 !important;
         page-break-after: always;
       }
@@ -812,6 +1255,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="ov-action" data-go-builder="Invoice" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">+ New Invoice / Bill</button>
             <button type="button" class="ov-action" data-go-builder="Quotation" data-specular-btn="true" data-specular-size="md">+ Video Quotation</button>
+            <button type="button" id="downloadRateCardOvBtn" data-specular-btn="true" data-specular-size="md">📄 Price List PDF</button>
             <button type="button" id="syncNowTopBtn" data-specular-btn="true" data-specular-size="md">↻ Sync Sheet</button>
           </div>
         </div>
@@ -882,9 +1326,12 @@
           <!-- Left: Form -->
           <div class="glass-card" style="display:flex;flex-direction:column;gap:18px;">
             <div>
-              <span class="field-label">1. Select Document Format Style (4 Templates)</span>
+              <span class="field-label">1. Select Document Format Style (5 Templates)</span>
               <div class="tpl-grid" id="templateStyleGrid">
-                <button type="button" class="tpl-chip active" data-tpl="obsidian">
+                <button type="button" class="tpl-chip active" data-tpl="vzoned-brand">
+                  <strong>VZONED Official Brand</strong><span>White + Purple Pill Signature Format</span>
+                </button>
+                <button type="button" class="tpl-chip" data-tpl="obsidian">
                   <strong>Obsidian Noir</strong><span>Dark VZONED Flagship Bill</span>
                 </button>
                 <button type="button" class="tpl-chip" data-tpl="murphism">
@@ -914,9 +1361,13 @@
               </div>
             </div>
 
-            <div class="form-grid-2">
+            <div class="form-grid-3">
               <div>
-                <label class="field-label" for="clientPresetSelect">Quick-Pick Portfolio Brand</label>
+                <label class="field-label" for="quotePresetSelect">Initial Quote Preset (1-Click)</label>
+                <select id="quotePresetSelect" class="vz-select"></select>
+              </div>
+              <div>
+                <label class="field-label" for="clientPresetSelect">Quick-Pick Client</label>
                 <select id="clientPresetSelect" class="vz-select"></select>
               </div>
               <div>
@@ -933,11 +1384,11 @@
 
             <div class="form-grid-2">
               <div>
-                <label class="field-label" for="clientNameInput">Client / Contact Name</label>
-                <input type="text" id="clientNameInput" class="vz-input" placeholder="Client or Brand Rep" />
+                <label class="field-label" for="clientNameInput">Customer / Client Name</label>
+                <input type="text" id="clientNameInput" class="vz-input" placeholder="e.g., MURPHISM / Harshit Kashyap" />
               </div>
               <div>
-                <label class="field-label" for="clientBrandInput">Brand / Studio Name</label>
+                <label class="field-label" for="clientBrandInput">Brand / Organization (Optional)</label>
                 <input type="text" id="clientBrandInput" class="vz-input" placeholder="Company / Brand Name" />
               </div>
               <div>
@@ -964,17 +1415,35 @@
               </div>
             </div>
 
-            <!-- Line Items -->
+            <!-- Line Items & Official Packages Rate Card -->
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span class="field-label" style="margin:0;">2. Deliverables &amp; Services</span>
+                <span class="field-label" style="margin:0;">2. Deliverables &amp; Initial Quotation Pricings</span>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <select id="packagePicker" class="vz-select" style="width:auto;padding:5px 10px;font-size:11px;"></select>
-                  <button type="button" id="addPresetItemBtn" class="mini-btn">+ Insert Package</button>
+                  <button type="button" id="toggleRateCardBtn" class="mini-btn" style="border-color:rgba(192,132,252,0.45);">💰 Packages Rate Card</button>
+                  <select id="packagePicker" class="vz-select" style="width:auto;max-width:240px;padding:5px 10px;font-size:11px;"></select>
+                  <button type="button" id="addPresetItemBtn" class="mini-btn">+ Insert</button>
                   <button type="button" id="addBlankItemBtn" class="mini-btn">+ Custom Row</button>
                 </div>
               </div>
+              <div id="rateCardDrawer" class="rate-drawer"></div>
               <div id="lineItemsContainer"></div>
+            </div>
+
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label" for="deliverablesSummaryInput">Header Deliverables Summary (Right Column)</label>
+                <textarea id="deliverablesSummaryInput" class="vz-textarea" rows="2" placeholder="Auto-filled from deliverables (or customize line by line)"></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="advanceNoteInput">Advance Payment Notice (e.g. 60% / 40%)</label>
+                <div style="display:flex;gap:6px;margin-bottom:6px;">
+                  <button type="button" class="mini-btn adv-chip" data-adv="60% Advance payment required.">60% Advance</button>
+                  <button type="button" class="mini-btn adv-chip" data-adv="40% Advance payment required.">40% Advance</button>
+                  <button type="button" class="mini-btn adv-chip" data-adv="">None</button>
+                </div>
+                <input type="text" id="advanceNoteInput" class="vz-input" placeholder="60% Advance payment required." />
+              </div>
             </div>
 
             <div class="form-grid-3">
@@ -986,13 +1455,33 @@
                 </div>
               </div>
               <div>
-                <label class="field-label" for="discountPctInput">Discount (%)</label>
-                <input type="number" id="discountPctInput" class="vz-input" min="0" max="90" step="0.5" value="0" />
+                <label class="field-label" for="discountValueInput">Discount</label>
+                <div style="display:grid;grid-template-columns:1fr 78px;gap:6px;">
+                  <input type="number" id="discountValueInput" class="vz-input" min="0" step="50" value="0" />
+                  <select id="discountTypeSelect" class="vz-select" style="padding:8px 6px;font-size:11px;">
+                    <option value="flat">Flat ₹/$</option>
+                    <option value="pct">%</option>
+                  </select>
+                </div>
               </div>
               <div>
-                <label class="field-label" for="paidAmountInput">Paid / Advance Amount</label>
-                <input type="number" id="paidAmountInput" class="vz-input" min="0" step="1" value="0" />
+                <label class="field-label" for="discountLabelSelect">Discount Label &amp; Paid</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <select id="discountLabelSelect" class="vz-select" style="padding:8px 6px;font-size:11px;">
+                    <option value="Discount">Discount</option>
+                    <option value="Bulk Discount">Bulk Disc.</option>
+                  </select>
+                  <input type="number" id="paidAmountInput" class="vz-input" min="0" step="1" value="0" title="Paid / Advance Amount" placeholder="Paid" />
+                </div>
               </div>
+            </div>
+
+            <div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="includeRetainersCheck" />
+                <span>Show 3-Card Retainer Pricing Row (Monthly / 6 Months / Yearly) inside Quote</span>
+              </label>
+              <div id="retainerPlansEditor" class="form-grid-3" style="display:none;margin-top:8px;"></div>
             </div>
 
             <!-- Quotation "How a Video Is Created" Pipeline Section -->
@@ -1086,35 +1575,36 @@
         </div>
       </section>
 
-      <!-- PANEL 4: PROJECTS PRIORITY DECIDER & COMPLETION TRACKER -->
+      <!-- PANEL 4: PROJECTS WORK TIMETABLE & COMPLETION TRACKER -->
       <section id="tab-projects" class="admin-panel" data-no-section-glass="true">
         <div class="head-row">
           <div>
-            <span class="section-eyebrow">URGENCY × IMPACT SCORING ENGINE</span>
-            <h2 class="page-title">PROJECTS PRIORITY DECIDER &amp; COMPLETION TRACKER</h2>
+            <span class="section-eyebrow">STUDIO TIME-BLOCKING &amp; PRIORITY QUEUE</span>
+            <h2 class="page-title">WORK SCHEDULE TIMETABLE &amp; TRACKER</h2>
           </div>
-          <button type="button" id="exportProjectsCsvBtn" class="mini-btn">⬇ Export Projects CSV</button>
+          <button type="button" id="exportProjectsCsvBtn" class="mini-btn">⬇ Export Schedule CSV</button>
         </div>
 
         <div class="two-col">
           <form id="projectForm" class="glass-card" style="display:flex;flex-direction:column;gap:14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="field-label" style="margin:0;">Add / Evaluate Project Priority</span>
+              <span class="field-label" style="margin:0;">Schedule Work Block &amp; Priority</span>
               <span id="livePriorityBadge" class="status-pill st-p1">P1 · HIGH (74 pts)</span>
             </div>
 
             <div class="form-grid-2">
               <div>
                 <label class="field-label" for="projClientInput">Client / Brand</label>
-                <input type="text" id="projClientInput" class="vz-input" placeholder="e.g., Murphism / SamXInk" required />
+                <input type="text" id="projClientInput" class="vz-input" placeholder="e.g., Himanshu &amp; Priya" required />
               </div>
               <div>
-                <label class="field-label" for="projTitleInput">Project Title</label>
-                <input type="text" id="projTitleInput" class="vz-input" placeholder="e.g., Launch CGI Film" required />
+                <label class="field-label" for="projTitleInput">Work / Project Task</label>
+                <input type="text" id="projTitleInput" class="vz-input" placeholder="e.g., Wedding Invitation Edit" required />
               </div>
               <div>
                 <label class="field-label" for="projCatSelect">Category</label>
                 <select id="projCatSelect" class="vz-select">
+                  <option value="Invitation Video">Invitation Video</option>
                   <option value="Reels">Reels</option>
                   <option value="3D / CGI">3D / CGI</option>
                   <option value="AI Video">AI Video</option>
@@ -1126,6 +1616,19 @@
               <div>
                 <label class="field-label" for="projDeadlineInput">Target Delivery Date</label>
                 <input type="date" id="projDeadlineInput" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="projScheduleDateInput">Work Schedule Day (Timetable)</label>
+                <input type="date" id="projScheduleDateInput" class="vz-input" />
+              </div>
+              <div>
+                <label class="field-label" for="projTimeSlotSelect">Time Slot Block</label>
+                <select id="projTimeSlotSelect" class="vz-select">
+                  <option value="morning">Morning (09:00 AM – 01:00 PM)</option>
+                  <option value="afternoon" selected>Afternoon (01:00 PM – 06:00 PM)</option>
+                  <option value="evening">Evening (06:00 PM – 10:30 PM)</option>
+                  <option value="fullday">Full Day Shoot / Lock</option>
+                </select>
               </div>
             </div>
 
@@ -1145,7 +1648,7 @@
             </div>
 
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="submit" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">+ Add to Priority Queue &amp; Sheet</button>
+              <button type="submit" data-specular-btn="true" data-specular-variant="primary" data-specular-size="md">+ Add to Timetable &amp; Sheet</button>
               <input type="hidden" id="editingProjectId" value="" />
             </div>
           </form>
@@ -1158,6 +1661,8 @@
             <svg id="priorityQuadrantSvg" class="quadrant-svg" viewBox="0 0 420 250" aria-label="Priority Decision Quadrant"></svg>
           </div>
         </div>
+
+        <div class="glass-card timetable-card" id="workTimetableCard"></div>
 
         <div class="project-list" id="projectCardsGrid"></div>
       </section>
@@ -1209,6 +1714,10 @@
                 <label class="field-label" for="cfgStudioGst">Studio GSTIN (Optional)</label>
                 <input type="text" id="cfgStudioGst" class="vz-input" placeholder="Optional" />
               </div>
+              <div>
+                <label class="field-label" for="cfgStudioInstagram">Social Handles (Footer)</label>
+                <input type="text" id="cfgStudioInstagram" class="vz-input" placeholder="@vzoned & @__paav" />
+              </div>
             </div>
 
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -1249,7 +1758,7 @@
   <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
 
   <script src="assets/vz-reactbits.js?v=2"></script>
-  <script src="assets/vz-pdf.js"></script>
+  <script src="assets/vz-pdf.js?v=6"></script>
   <script>
     (() => {
       'use strict';
@@ -1261,6 +1770,15 @@
       const DEVICE_TOKEN_KEY = 'vz_admin_device_token_v1';
       const WEBAUTHN_ID_KEY = 'vz_admin_webauthn_id_v1';
       const CACHE_DRAFT_KEY = 'vz_admin_workspace_cache_v1';
+      const CLEAN_SLATE_KEY = 'vz_clean_workspace_v3';
+
+      const TIME_SLOTS = [
+        { key: 'morning', label: 'Morning', range: '09:00 – 13:00' },
+        { key: 'afternoon', label: 'Afternoon', range: '13:00 – 18:00' },
+        { key: 'evening', label: 'Evening', range: '18:00 – 22:30' },
+        { key: 'fullday', label: 'Full Day', range: 'Shoot / Lock' }
+      ];
+      let timetableWeekOffset = 0;
 
       const PROJECT_STAGES = [
         'Script / Brief',
@@ -1282,11 +1800,12 @@
 
       let studioCfg = {
         webAppUrl: '',
-        sheetUrl: '',
-        studioEntity: 'Vaibhav Patil (VZONED)',
-        studioTagline: 'Video Editing • CGI / 3D Production • AI Media Studio · Indore, MP',
+        sheetUrl: 'https://docs.google.com/spreadsheets/d/19f02cyf701wwHYZv5WpdXfAsC2CDta-5EHUYuB__tR4/edit?usp=drivesdk',
+        studioEntity: 'VAIBHAV PATIL',
+        studioTagline: 'VIDEO EDITOR • GRAPHIC DESIGNER',
         studioEmail: 'patilvaibhav5619@gmail.com',
-        studioPhone: '+91 95750 91584',
+        studioPhone: '+91-9575091584, +91-9303731642',
+        studioInstagram: '@vzoned & @__paav',
         upiId: '9575091584@ybl',
         bankInfo: 'HDFC / Studio Business A/C',
         studioGst: ''
@@ -1295,6 +1814,14 @@
       let invoices = [];
       let projects = [];
       let currentDoc = null;
+
+      function defaultRetainerPlans() {
+        return [
+          { title: 'Monthly', lines: ['8 Promotional Reels', '15 Graphics', 'Postings'], priceText: '₹ 15500/Month' },
+          { title: '6 Months', lines: ['8 Promotional Reels/Month', '15 Graphics/Month', 'Postings'], priceText: '₹ 85000/-' },
+          { title: 'Yearly', lines: ['8 Promotional Reels/Month', '15 Graphics/Month', 'Postings'], priceText: '₹ 150000/-' }
+        ];
+      }
 
       function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
       function safeSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (_) {} }
@@ -1354,7 +1881,7 @@
         return {
           docId: nextDocId(type),
           docType: type,
-          templateStyle: type === 'Quotation' ? 'pipeline-quote' : 'obsidian',
+          templateStyle: 'vzoned-brand',
           status: type === 'Quotation' ? 'Draft' : 'Unpaid',
           issueDate: todayIso(0),
           dueDate: todayIso(type === 'Quotation' ? 14 : 7),
@@ -1365,97 +1892,82 @@
           clientGst: '',
           currency: 'INR',
           taxRate: 0,
+          discountType: 'flat',
+          discountFlat: 0,
           discountPct: 0,
+          discountLabel: 'Discount',
           paidAmount: 0,
+          advanceNote: '60% Advance payment required.',
+          deliverablesSummary: '',
+          includeRetainers: false,
+          retainerPlans: defaultRetainerPlans(),
           includePipelinePage: type === 'Quotation',
           videoPipelinePreset: 'reels',
           videoPipeline: pipe,
           lineItems: [
-            { desc: 'High-Retention Vertical Reel Edit (45–60s)', sac: '998386', qty: 2, rate: 4500 }
+            { desc: 'Reels (60s) · Simple Cuts + Subtitles', subNote: '+₹100/- added on videos over 60 Seconds', sac: '998386', qty: 4, rate: 1500 }
           ],
-          notes: 'Includes up to 2 structured revision rounds. 50% booking advance to lock studio calendar; balance prior to final 4K export delivery.',
+          notes: '60% Advance payment required. Remaining 40% prior to final export delivery.',
           updatedAt: new Date().toISOString()
         };
       }
 
       function recalcDocTotals(doc) {
-        const sub = (doc.lineItems || []).reduce((sum, it) => sum + (Number(it.qty) || 0) * (Number(it.rate) || 0), 0);
-        const disc = sub * ((Number(doc.discountPct) || 0) / 100);
-        const taxable = Math.max(0, sub - disc);
-        const tax = taxable * ((Number(doc.taxRate) || 0) / 100);
-        const total = taxable + tax;
-        doc.subtotal = Math.round(sub * 100) / 100;
-        doc.discountAmount = Math.round(disc * 100) / 100;
-        doc.taxAmount = Math.round(tax * 100) / 100;
-        doc.totalAmount = Math.round(total * 100) / 100;
-        return doc;
+        return window.VZPdfEngine.computeDocTotals(doc);
       }
 
       function seedInitialExamplesIfEmpty() {
         if (invoices.length || projects.length) return;
-        const sampleQuote = createFreshDoc('Quotation');
-        sampleQuote.docId = 'VZ-QTE-' + new Date().getFullYear() + '-001';
-        sampleQuote.clientName = 'Studio Team';
-        sampleQuote.clientBrand = 'ScaleUp.Co · Indore';
-        sampleQuote.clientEmail = 'growth@scaleup.co';
-        sampleQuote.status = 'Draft';
-        sampleQuote.lineItems = [
-          { desc: 'Monthly Reels Retainer Pack (4 Reels)', sac: '998386', qty: 1, rate: 16000 },
-          { desc: 'Campaign Key Poster System (4:5 + Stories)', sac: '998313', qty: 2, rate: 3000 }
+
+        const himanshuQuote = createFreshDoc('Quotation');
+        himanshuQuote.docId = 'VZ-QTE-2026-001';
+        himanshuQuote.docType = 'Quotation';
+        himanshuQuote.templateStyle = 'vzoned-brand';
+        himanshuQuote.status = 'Unpaid';
+        himanshuQuote.issueDate = '2026-12-30';
+        himanshuQuote.dueDate = '2027-01-06';
+        himanshuQuote.clientName = 'Himanshu & Priya Wedding Invitation';
+        himanshuQuote.clientBrand = 'Himanshu & Priya';
+        himanshuQuote.clientPhone = '7999033794';
+        himanshuQuote.deliverablesSummary = 'Wedding invitation';
+        himanshuQuote.advanceNote = '';
+        himanshuQuote.includePipelinePage = true;
+        himanshuQuote.videoPipelinePreset = 'reels';
+        himanshuQuote.notes = '60% Advance payment required. Remaining 40% prior to final export delivery.';
+        himanshuQuote.lineItems = [
+          {
+            desc: 'Invitation Video (30–45 Seconds)',
+            subNote: 'Animated motion invitation 30–45 sec duration',
+            sac: '998386',
+            qty: 1,
+            rate: 2500
+          }
         ];
-        recalcDocTotals(sampleQuote);
+        recalcDocTotals(himanshuQuote);
+        himanshuQuote.paidAmount = 0;
 
-        const sampleInv = createFreshDoc('Invoice');
-        sampleInv.docId = 'VZ-INV-' + new Date().getFullYear() + '-001';
-        sampleInv.clientName = 'SamXInk Studio';
-        sampleInv.clientBrand = 'SamXInk Tattoos · Indore';
-        sampleInv.clientPhone = '6262828242';
-        sampleInv.status = 'Paid';
-        sampleInv.lineItems = [
-          { desc: 'High-Retention Vertical Reel Edit + Sound Design', sac: '998386', qty: 3, rate: 4500 }
-        ];
-        recalcDocTotals(sampleInv);
-        sampleInv.paidAmount = sampleInv.totalAmount;
+        invoices = [himanshuQuote];
 
-        invoices = [sampleInv, sampleQuote];
-
-        const p1 = computePriority(9, 9, 4);
-        const p2 = computePriority(7, 8, 6);
+        const p1 = computePriority(9, 8, 4);
         projects = [
           {
             projectId: 'VZ-PRJ-001',
-            clientName: 'Estairra AI',
-            projectTitle: 'AI Construction SaaS Hero Film',
-            category: 'AI Video',
+            clientName: 'Himanshu & Priya',
+            projectTitle: 'Wedding Invitation Video (30–45s)',
+            category: 'Invitation Video',
+            scheduledDate: todayIso(0),
+            timeSlot: 'afternoon',
             urgencyScore: 9,
-            impactScore: 9,
+            impactScore: 8,
             effortScore: 4,
             priorityScore: p1.score,
             priorityTier: p1.tier,
-            status: 'Editing / CGI',
-            completionPct: 67,
-            deadline: todayIso(5),
-            checklist: [true, true, true, true, false, false],
-            linkedDocId: '',
-            notes: 'Google Flow + 16:9 voiceover master',
-            updatedAt: new Date().toISOString()
-          },
-          {
-            projectId: 'VZ-PRJ-002',
-            clientName: 'Retro Events',
-            projectTitle: 'Retro Carnival Highlight Reels Pack',
-            category: 'Reels',
-            urgencyScore: 7,
-            impactScore: 8,
-            effortScore: 6,
-            priorityScore: p2.score,
-            priorityTier: p2.tier,
             status: 'Pre-Prod',
-            completionPct: 33,
-            deadline: todayIso(9),
-            checklist: [true, true, false, false, false, false],
-            linkedDocId: '',
-            notes: '3 event recap reels + promo poster set',
+            completionPct: 17,
+            deadline: '2027-01-05',
+            checklist: [true, false, false, false, false, false],
+            linkedDocId: 'VZ-QTE-2026-001',
+            notes: 'Animated motion invitation 30–45 sec duration · Quotation Unpaid ₹ 2,500/-',
             updatedAt: new Date().toISOString()
           }
         ];
@@ -1494,12 +2006,36 @@
           invoices = (res.invoices || []).map((r) => {
             const copy = Object.assign({}, r);
             try { copy.lineItems = typeof copy.lineItemsJson === 'string' && copy.lineItemsJson ? JSON.parse(copy.lineItemsJson) : (copy.lineItems || []); } catch (_) { copy.lineItems = []; }
-            try { copy.videoPipeline = typeof copy.videoPipelineJson === 'string' && copy.videoPipelineJson ? JSON.parse(copy.videoPipelineJson) : (copy.videoPipeline || window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels); } catch (_) { copy.videoPipeline = window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels; }
+            try {
+              const vp = typeof copy.videoPipelineJson === 'string' && copy.videoPipelineJson ? JSON.parse(copy.videoPipelineJson) : (copy.videoPipeline || {});
+              if (vp && vp._formatMeta) {
+                Object.assign(copy, vp._formatMeta);
+              }
+              copy.videoPipeline = (vp && vp.stages) ? vp : window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels;
+            } catch (_) {
+              copy.videoPipeline = window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels;
+            }
+            if (!Array.isArray(copy.retainerPlans) || !copy.retainerPlans.length) copy.retainerPlans = defaultRetainerPlans();
             return recalcDocTotals(copy);
           });
           projects = (res.projects || []).map((p) => {
             const copy = Object.assign({}, p);
-            try { copy.checklist = typeof copy.checklistJson === 'string' && copy.checklistJson ? JSON.parse(copy.checklistJson) : (copy.checklist || [false, false, false, false, false, false]); } catch (_) { copy.checklist = [false, false, false, false, false, false]; }
+            try {
+              const rawCk = typeof copy.checklistJson === 'string' && copy.checklistJson ? JSON.parse(copy.checklistJson) : copy.checklist;
+              if (Array.isArray(rawCk)) {
+                copy.checklist = rawCk;
+              } else if (rawCk && typeof rawCk === 'object') {
+                copy.checklist = Array.isArray(rawCk.stages) ? rawCk.stages : [false, false, false, false, false, false];
+                if (rawCk.scheduledDate) copy.scheduledDate = rawCk.scheduledDate;
+                if (rawCk.timeSlot) copy.timeSlot = rawCk.timeSlot;
+              } else {
+                copy.checklist = [false, false, false, false, false, false];
+              }
+            } catch (_) {
+              copy.checklist = [false, false, false, false, false, false];
+            }
+            if (!copy.scheduledDate) copy.scheduledDate = copy.deadline || todayIso(0);
+            if (!copy.timeSlot) copy.timeSlot = 'afternoon';
             return copy;
           });
           if (!invoices.length && !projects.length) seedInitialExamplesIfEmpty();
@@ -1525,9 +2061,22 @@
           return;
         }
         try {
+          const vpPacked = Object.assign({}, doc.videoPipeline || {}, {
+            _formatMeta: {
+              discountType: doc.discountType || 'pct',
+              discountFlat: Number(doc.discountFlat) || 0,
+              discountLabel: doc.discountLabel || 'Discount',
+              advanceNote: doc.advanceNote || '',
+              deliverablesSummary: doc.deliverablesSummary || '',
+              includeRetainers: Boolean(doc.includeRetainers),
+              retainerPlans: doc.retainerPlans || [],
+              includePipelinePage: Boolean(doc.includePipelinePage),
+              videoPipelinePreset: doc.videoPipelinePreset || 'reels'
+            }
+          });
           const payload = Object.assign({}, doc, {
             lineItemsJson: JSON.stringify(doc.lineItems || []),
-            videoPipelineJson: JSON.stringify(doc.videoPipeline || {})
+            videoPipelineJson: JSON.stringify(vpPacked)
           });
           delete payload.lineItems;
           delete payload.videoPipeline;
@@ -1579,10 +2128,16 @@
           return;
         }
         try {
-          const rec = Object.assign({}, proj, { checklistJson: JSON.stringify(proj.checklist || []) });
+          const rec = Object.assign({}, proj, {
+            checklistJson: JSON.stringify({
+              stages: proj.checklist || [],
+              scheduledDate: proj.scheduledDate || todayIso(0),
+              timeSlot: proj.timeSlot || 'afternoon'
+            })
+          });
           delete rec.checklist;
           await window.VZSheetsBridge.upsertProject(studioCfg.webAppUrl, { pin: sessionPin, token: deviceToken }, rec);
-          showToast('✓ Synced project ' + proj.projectTitle + ' to Google Sheet');
+          showToast('✓ Synced schedule ' + proj.projectTitle + ' to Google Sheet');
         } catch (err) {
           showToast('Project sync error: ' + err.message);
         }
@@ -1632,7 +2187,7 @@
             <div><strong>${inv.docId} · ${inv.clientBrand || inv.clientName || 'Draft Client'}</strong><div class="a4-muted" style="font-size:11.5px;">${inv.docType} · ${fmt(inv.totalAmount, inv.currency)}</div></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <span class="status-pill ${isPaid ? 'st-paid' : 'st-unpaid'}">${inv.status}</span>
-              ${inv.docType !== 'Quotation' ? `<button type="button" class="mini-btn pay" data-ov-pay="${inv.docId}">${isPaid ? 'Unpay' : 'Mark Paid'}</button>` : ''}
+              <button type="button" class="mini-btn pay" data-ov-pay="${inv.docId}">${isPaid ? 'Unpay' : 'Mark Paid'}</button>
             </div>
           </div>`;
         }).join('');
@@ -1646,22 +2201,27 @@
         const container = document.getElementById('lineItemsContainer');
         if (!container) return;
         container.innerHTML = (currentDoc.lineItems || []).map((it, idx) => `
-          <div class="line-item-row" data-row-idx="${idx}">
-            <input type="text" class="vz-input li-desc" value="${String(it.desc || '').replace(/"/g, '&quot;')}" placeholder="Deliverable description" />
-            <input type="text" class="vz-input li-sac" value="${it.sac || '998386'}" placeholder="SAC" />
-            <input type="number" class="vz-input li-qty" min="1" step="1" value="${it.qty || 1}" />
-            <input type="number" class="vz-input li-rate" min="0" step="50" value="${it.rate || 0}" />
-            <button type="button" class="icon-del-btn li-del" title="Remove row">✕</button>
+          <div class="line-item-card" data-row-idx="${idx}">
+            <div class="line-item-row">
+              <input type="text" class="vz-input li-desc" value="${String(it.desc || '').replace(/"/g, '&quot;')}" placeholder="Deliverable description" />
+              <input type="text" class="vz-input li-sac" value="${it.sac || '998386'}" placeholder="SAC" />
+              <input type="number" class="vz-input li-qty" min="0" step="1" value="${it.qty ?? 1}" title="Qty (0 renders '-' on quote)" />
+              <input type="number" class="vz-input li-rate" min="0" step="50" value="${it.rate || 0}" />
+              <button type="button" class="icon-del-btn li-del" title="Remove row">✕</button>
+            </div>
+            <input type="text" class="vz-input line-sub-input li-sub" value="${String(it.subNote || '').replace(/"/g, '&quot;')}" placeholder="Optional spec / revision note (e.g. Subtitles + Basic MG, ₹100 over 60s)" />
           </div>
         `).join('');
 
-        container.querySelectorAll('.line-item-row').forEach((row) => {
+        container.querySelectorAll('.line-item-card').forEach((row) => {
           const idx = Number(row.dataset.rowIdx);
           const syncRow = () => {
+            const qtyVal = row.querySelector('.li-qty').value;
             currentDoc.lineItems[idx] = {
               desc: row.querySelector('.li-desc').value,
+              subNote: row.querySelector('.li-sub').value,
               sac: row.querySelector('.li-sac').value || '998386',
-              qty: Number(row.querySelector('.li-qty').value) || 0,
+              qty: qtyVal === '' ? 0 : Math.max(0, Number(qtyVal) || 0),
               rate: Number(row.querySelector('.li-rate').value) || 0
             };
             renderLivePreview();
@@ -1671,6 +2231,99 @@
             currentDoc.lineItems.splice(idx, 1);
             renderLineItemsEditor();
             renderLivePreview();
+          });
+        });
+      }
+
+      function renderRetainerPlansEditor() {
+        const wrap = document.getElementById('retainerPlansEditor');
+        if (!wrap) return;
+        const show = Boolean(currentDoc.includeRetainers);
+        wrap.style.display = show ? 'grid' : 'none';
+        if (!show) return;
+        if (!Array.isArray(currentDoc.retainerPlans) || !currentDoc.retainerPlans.length) {
+          currentDoc.retainerPlans = defaultRetainerPlans();
+        }
+        wrap.innerHTML = currentDoc.retainerPlans.map((pl, idx) => `
+          <div class="stage-box" data-ret-idx="${idx}" style="margin:0;">
+            <input type="text" class="vz-input ret-title" value="${String(pl.title || '').replace(/"/g, '&quot;')}" placeholder="Plan Title" style="margin-bottom:6px;font-weight:700;" />
+            <textarea class="vz-textarea ret-lines" rows="3" placeholder="1 deliverable per line" style="font-size:11px;margin-bottom:6px;">${(pl.lines || []).join('\n')}</textarea>
+            <input type="text" class="vz-input ret-price" value="${String(pl.priceText || '').replace(/"/g, '&quot;')}" placeholder="₹ 15500/Month" />
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('[data-ret-idx]').forEach((box) => {
+          const i = Number(box.dataset.retIdx);
+          box.querySelectorAll('input, textarea').forEach((el) => {
+            el.addEventListener('input', () => {
+              currentDoc.retainerPlans[i] = {
+                title: box.querySelector('.ret-title').value,
+                lines: box.querySelector('.ret-lines').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean),
+                priceText: box.querySelector('.ret-price').value
+              };
+              renderLivePreview();
+            });
+          });
+        });
+      }
+
+      function renderRateCardDrawer() {
+        const drawer = document.getElementById('rateCardDrawer');
+        if (!drawer) return;
+        const groups = new Map();
+        window.VZPdfEngine.STUDIO_PRESET_PACKAGES.forEach((pkg, idx) => {
+          const g = pkg.group || 'General';
+          if (!groups.has(g)) groups.set(g, []);
+          groups.get(g).push({ pkg, idx });
+        });
+        const cur = currentDoc?.currency || 'INR';
+        const fmt = window.VZPdfEngine.formatMoney;
+        let html = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(192,132,252,0.22);">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#e9d5ff;">CLIENT RATE CARD &amp; WORKFLOW DOSSIER (2-PAGE PDF)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn pay" id="dlRateEditorialBtn">📄 Download Price List (Editorial)</button>
+              <button type="button" class="mini-btn" id="dlRateNoirBtn">🎬 Download Price List (Noir)</button>
+            </div>
+          </div>
+        `;
+        groups.forEach((list, gName) => {
+          html += `<div class="rate-group-title">${gName}</div><div class="rate-pill-grid">` +
+            list.map(({ pkg, idx }) => {
+              const pRate = cur === 'USD' ? pkg.rateUsd : pkg.rateInr;
+              return `<button type="button" class="rate-pill-btn" data-rc-idx="${idx}" title="${pkg.subNote || ''}">
+                <span>${pkg.title}</span><strong>${fmt(pRate, cur)}</strong>
+              </button>`;
+            }).join('') +
+            `</div>`;
+        });
+        html += `<div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);">* Standard Studio Policy: 60% Advance payment required · Click any package pill to append to current bill/quote.</div>`;
+        drawer.innerHTML = html;
+
+        document.getElementById('dlRateEditorialBtn')?.addEventListener('click', async () => {
+          await window.VZPdfEngine.downloadRateCardPdf(studioCfg, { mode: 'atelier', currency: currentDoc?.currency || 'INR' });
+          showToast('✓ Downloaded Redesigned Client Price List & Workflow PDF (Editorial)');
+        });
+        document.getElementById('dlRateNoirBtn')?.addEventListener('click', async () => {
+          await window.VZPdfEngine.downloadRateCardPdf(studioCfg, { mode: 'noir', currency: currentDoc?.currency || 'INR' });
+          showToast('✓ Downloaded Redesigned Client Price List & Workflow PDF (Cinema Noir)');
+        });
+
+        drawer.querySelectorAll('[data-rc-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pkg = window.VZPdfEngine.STUDIO_PRESET_PACKAGES[Number(btn.dataset.rcIdx)];
+            if (!pkg) return;
+            const rate = currentDoc.currency === 'USD' ? pkg.rateUsd : pkg.rateInr;
+            currentDoc.lineItems.push({
+              desc: pkg.title,
+              subNote: pkg.subNote || '',
+              sac: pkg.sacCode || '998386',
+              qty: 1,
+              rate
+            });
+            renderLineItemsEditor();
+            renderLivePreview();
+            showToast('+ Added ' + pkg.title);
           });
         });
       }
@@ -1703,18 +2356,141 @@
         });
       }
 
-      function buildA4Page1Html(doc) {
+      function buildVzonedBrandPage1Html(doc) {
         recalcDocTotals(doc);
         const fmt = window.VZPdfEngine.formatMoney;
+        const lineAmt = window.VZPdfEngine.lineAmountForItem;
+        const delivLines = window.VZPdfEngine.buildDeliverablesSummaryLines(doc);
+        const cur = doc.currency || 'INR';
+        const isPaid = ['paid', 'accepted'].includes(String(doc.status || '').toLowerCase());
+        const balance = Math.max(0, (doc.totalAmount || 0) - (Number(doc.paidAmount) || 0));
+        const grandNum = doc.docType === 'Quotation' ? doc.totalAmount : ((Number(doc.paidAmount) || 0) > 0 && balance > 0 ? balance : doc.totalAmount);
+        const grandLabel = (doc.docType !== 'Quotation' && (Number(doc.paidAmount) || 0) > 0 && balance > 0) ? 'Balance Due' : 'Grand Total';
+
+        const promptText = doc.docType === 'Quotation'
+          ? 'PLEASE CONFIRM YOUR ACCEPTANCE OF THIS QUOTE:'
+          : (isPaid ? 'PAYMENT RECEIVED IN FULL — THANK YOU FOR CHOOSING VZONED' : 'PLEASE SETTLE BY DUE DATE VIA UPI OR BANK TRANSFER:');
+
+        return `
+          <div class="vz-brand-hdr">
+            <img src="assets/logos/vzoned-primary.webp" alt="VZONED Turning Visions" class="vz-brand-logo" />
+            <div class="vz-brand-sep"></div>
+            <div class="vz-brand-title">
+              <h4>${studioCfg.studioEntity || 'VAIBHAV PATIL'}</h4>
+              <div>VIDEO EDITOR</div>
+              <div>GRAPHIC DESIGNER</div>
+            </div>
+            <div class="vz-brand-meta-badge">
+              <div>${doc.docId} · ${doc.issueDate || ''}</div>
+              <div style="color:${isPaid ? '#15803d' : '#7e22ce'};font-weight:700;">${String(doc.docType || 'INVOICE').toUpperCase()} · ${String(doc.status || '').toUpperCase()}</div>
+            </div>
+          </div>
+          <div class="vz-brand-rule"></div>
+
+          <div class="vz-brand-body">
+            <div class="vz-meta-grid">
+              <div>
+                <div class="vz-meta-k">${doc.docType === 'Quotation' ? 'CUSTOMER' : 'BILLED TO / CUSTOMER'}</div>
+                <div style="font-size:12px;font-weight:600;color:#18181b;">${doc.clientName || doc.clientBrand || 'Valued Client'}</div>
+                ${doc.clientBrand && doc.clientBrand !== doc.clientName ? `<div style="font-size:10.5px;color:#52525b;">${doc.clientBrand}</div>` : ''}
+                ${[doc.clientEmail, doc.clientPhone].filter(Boolean).length ? `<div style="font-size:10px;color:#52525b;margin-top:2px;">${[doc.clientEmail, doc.clientPhone].filter(Boolean).join(' · ')}</div>` : ''}
+                ${doc.clientGst ? `<div style="font-size:9.5px;color:#52525b;">GSTIN: ${doc.clientGst}</div>` : ''}
+              </div>
+              <div>
+                <div class="vz-meta-k">DELIVERABLES:</div>
+                <div style="font-size:11.5px;color:#18181b;line-height:1.45;">
+                  ${delivLines.map((ln) => `<div>${ln}</div>`).join('') || '<div>Custom Studio Package</div>'}
+                </div>
+              </div>
+            </div>
+
+            <div class="vz-lav-card">
+              <div class="vz-pill-head">
+                <div class="vz-pill-th">Deliverables</div>
+                <div class="vz-pill-th">Qty</div>
+                <div class="vz-pill-th">Price</div>
+                <div class="vz-pill-th">Total</div>
+              </div>
+
+              <div class="vz-brand-rows">
+                ${(doc.lineItems || []).map((it) => {
+                  const amt = lineAmt(it);
+                  return `
+                    <div class="vz-brand-row">
+                      <div>
+                        <strong>${it.desc || 'Creative Deliverable'}</strong>
+                        ${it.subNote ? `<div class="vz-brand-row-sub">${it.subNote}</div>` : ''}
+                      </div>
+                      <div style="text-align:center;">${Number(it.qty) > 0 ? it.qty : '-'}</div>
+                      <div style="text-align:center;">${Number(it.rate) > 0 ? fmt(it.rate, cur) : '-'}</div>
+                      <div style="text-align:right;font-weight:700;">${amt > 0 ? fmt(amt, cur) : '-'}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="vz-lav-hr"></div>
+
+              <div class="vz-lav-foot">
+                <div style="flex:1;font-size:11.5px;color:#27272a;">
+                  ${doc.advanceNote ? `<div style="font-weight:500;">${doc.advanceNote}</div>` : ''}
+                  ${Number(doc.paidAmount) > 0 ? `<div style="color:#15803d;font-weight:600;font-size:10px;margin-top:4px;">Paid / Advance Received: ${fmt(doc.paidAmount, cur)}</div>` : ''}
+                  ${doc.docType !== 'Quotation' && studioCfg.upiId ? `<div style="color:#52525b;font-size:9.5px;margin-top:3px;">UPI: ${studioCfg.upiId} · ${studioCfg.bankInfo || ''}</div>` : ''}
+                </div>
+                <div class="vz-totals-col">
+                  <div class="vz-tot-line"><span>Subtotal</span><strong>${fmt(doc.subtotal, cur)}</strong></div>
+                  ${(Number(doc.discountAmount) || 0) > 0 ? `<div class="vz-tot-line"><span>${doc.discountLabel || 'Discount'}</span><strong>- ${fmt(doc.discountAmount, cur)}</strong></div>` : ''}
+                  ${(Number(doc.taxRate) || 0) > 0 ? `<div class="vz-tot-line"><span>GST (${doc.taxRate}%)</span><strong>${fmt(doc.taxAmount, cur)}</strong></div>` : ''}
+                  <div class="vz-tot-grand">
+                    <span>${grandLabel}</span>
+                    <strong>${fmt(grandNum, cur)}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vz-confirm-line">${promptText}</div>
+
+            ${doc.includeRetainers && Array.isArray(doc.retainerPlans) && doc.retainerPlans.length ? `
+              <div class="vz-retainer-grid">
+                ${doc.retainerPlans.slice(0, 3).map((pl) => `
+                  <div class="vz-retainer-card">
+                    <div class="vz-retainer-pill">${pl.title || 'Plan'}</div>
+                    <div style="line-height:1.45;">${(pl.lines || []).map((ln) => `<div>${ln}</div>`).join('')}</div>
+                    <div class="vz-retainer-price">${pl.priceText || ''}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : (doc.notes ? `<div style="text-align:center;font-size:9.5px;color:#52525b;margin-top:10px;line-height:1.45;">${doc.notes}</div>` : '')}
+          </div>
+
+          <div class="vz-charcoal-foot">
+            <div class="vz-foot-item"><span class="vz-foot-ico">📞</span><span>${studioCfg.studioPhone || '+91-9575091584, +91-9303731642'}</span></div>
+            <div class="vz-foot-item"><span class="vz-foot-ico">✉</span><span>${studioCfg.studioEmail || 'patilvaibhav5619@gmail.com'}</span></div>
+            <div class="vz-foot-item"><span class="vz-foot-ico">IG</span><span>${studioCfg.studioInstagram || '@vzoned & @__paav'}</span></div>
+          </div>
+        `;
+      }
+
+      function buildA4Page1Html(doc) {
+        if ((doc.templateStyle || 'vzoned-brand') === 'vzoned-brand') {
+          return buildVzonedBrandPage1Html(doc);
+        }
+        recalcDocTotals(doc);
+        const fmt = window.VZPdfEngine.formatMoney;
+        const lineAmt = window.VZPdfEngine.lineAmountForItem;
         const cur = doc.currency || 'INR';
         const isPaid = ['paid', 'accepted'].includes(String(doc.status || '').toLowerCase());
         const balance = Math.max(0, (doc.totalAmount || 0) - (Number(doc.paidAmount) || 0));
         const heading = doc.docType === 'Quotation' ? 'PROJECT QUOTATION' : (doc.docType === 'Proforma' ? 'PROFORMA INVOICE' : 'STUDIO TAX INVOICE');
+        const discText = doc.discountType === 'flat'
+          ? `${doc.discountLabel || 'Discount'}`
+          : `${doc.discountLabel || 'Discount'} (${doc.discountPct || 0}%)`;
 
         return `
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid rgba(148,163,184,0.24);padding-bottom:16px;">
             <div>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:${doc.templateStyle === 'gst-formal' ? '#475569' : '#c084fc'};font-weight:700;">VZONED STUDIO · VAIBHAV PATIL</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:${doc.templateStyle === 'gst-formal' ? '#475569' : '#c084fc'};font-weight:700;">VZONED STUDIO · ${studioCfg.studioEntity}</div>
               <div style="font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:0.04em;line-height:1;margin-top:4px;">${heading}</div>
               <div class="a4-muted" style="font-size:10.5px;margin-top:4px;">${studioCfg.studioEmail} · ${studioCfg.studioPhone}</div>
             </div>
@@ -1750,11 +2526,14 @@
             <tbody>
               ${(doc.lineItems || []).map((it) => `
                 <tr>
-                  <td><strong>${it.desc || 'Creative Service'}</strong></td>
+                  <td>
+                    <strong>${it.desc || 'Creative Service'}</strong>
+                    ${it.subNote ? `<div class="a4-muted" style="font-size:10px;">${it.subNote}</div>` : ''}
+                  </td>
                   <td class="a4-muted" style="font-family:'JetBrains Mono',monospace;">${it.sac || '998386'}</td>
-                  <td style="text-align:right;">${it.qty || 1}</td>
+                  <td style="text-align:right;">${Number(it.qty) > 0 ? it.qty : '-'}</td>
                   <td style="text-align:right;font-family:'JetBrains Mono',monospace;">${fmt(it.rate, cur)}</td>
-                  <td style="text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;">${fmt((Number(it.qty) || 0) * (Number(it.rate) || 0), cur)}</td>
+                  <td style="text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;">${fmt(lineAmt(it), cur)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -1763,11 +2542,12 @@
           <div style="display:grid;grid-template-columns:1fr 240px;gap:16px;margin-top:18px;align-items:start;">
             <div class="a4-box">
               <div class="a4-muted" style="font-family:'JetBrains Mono',monospace;font-size:9px;">NOTES &amp; TERMS</div>
-              <p class="a4-muted" style="font-size:11px;margin-top:5px;line-height:1.5;">${doc.notes || ''}</p>
+              ${doc.advanceNote ? `<div style="font-weight:600;font-size:11px;margin-top:5px;">${doc.advanceNote}</div>` : ''}
+              <p class="a4-muted" style="font-size:11px;margin-top:4px;line-height:1.5;">${doc.notes || ''}</p>
             </div>
             <div class="a4-box" style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;">
               <div style="display:flex;justify-content:space-between;"><span class="a4-muted">Subtotal</span><span>${fmt(doc.subtotal, cur)}</span></div>
-              <div style="display:flex;justify-content:space-between;"><span class="a4-muted">Discount (${doc.discountPct || 0}%)</span><span>-${fmt(doc.discountAmount, cur)}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="a4-muted">${discText}</span><span>-${fmt(doc.discountAmount, cur)}</span></div>
               <div style="display:flex;justify-content:space-between;"><span class="a4-muted">GST (${doc.taxRate || 0}%)</span><span>${fmt(doc.taxAmount, cur)}</span></div>
               <div style="display:flex;justify-content:space-between;color:#22c55e;"><span>Paid</span><span>${fmt(doc.paidAmount || 0, cur)}</span></div>
               <div style="border-top:1px solid rgba(148,163,184,0.3);padding-top:6px;margin-top:2px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
@@ -1781,6 +2561,45 @@
 
       function buildA4Page2Html(doc) {
         const pipe = doc.videoPipeline || window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES.reels;
+        const isVzBrand = (doc.templateStyle || 'vzoned-brand') === 'vzoned-brand';
+        if (isVzBrand) {
+          return `
+            <div class="vz-brand-hdr">
+              <img src="assets/logos/vzoned-primary.webp" alt="VZONED Turning Visions" class="vz-brand-logo" />
+              <div class="vz-brand-sep"></div>
+              <div class="vz-brand-title">
+                <h4>${studioCfg.studioEntity || 'VAIBHAV PATIL'}</h4>
+                <div>VIDEO EDITOR</div>
+                <div>GRAPHIC DESIGNER</div>
+              </div>
+              <div class="vz-brand-meta-badge">${doc.docId} · PRODUCTION WORKFLOW</div>
+            </div>
+            <div class="vz-brand-rule"></div>
+            <div class="vz-brand-body">
+              <div style="margin-bottom:12px;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8b3ae8;font-weight:700;">HOW YOUR VIDEO IS CREATED · ${pipe.label || 'STUDIO WORKFLOW'}</div>
+                <div style="font-size:11px;color:#52525b;margin-top:2px;">Estimated Production Window: <strong>${pipe.timelineDays || '4–6 Working Days'}</strong></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                ${(pipe.stages || []).map((st, idx) => `
+                  <div style="background:#efe8f9;border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#8b3ae8;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;">0${idx + 1}</div>
+                    <div>
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#8b3ae8;font-weight:700;text-transform:uppercase;">${st.duration}</div>
+                      <div style="font-weight:700;font-size:12px;color:#18181b;">${st.title}</div>
+                      <div style="font-size:10.5px;color:#3f3f46;margin-top:2px;">${st.detail}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="vz-charcoal-foot">
+              <div class="vz-foot-item"><span class="vz-foot-ico">📞</span><span>${studioCfg.studioPhone || '+91-9575091584, +91-9303731642'}</span></div>
+              <div class="vz-foot-item"><span class="vz-foot-ico">✉</span><span>${studioCfg.studioEmail || 'patilvaibhav5619@gmail.com'}</span></div>
+              <div class="vz-foot-item"><span class="vz-foot-ico">IG</span><span>${studioCfg.studioInstagram || '@vzoned & @__paav'}</span></div>
+            </div>
+          `;
+        }
         return `
           <div style="border-bottom:1px solid rgba(148,163,184,0.24);padding-bottom:12px;margin-bottom:14px;">
             <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#38bdf8;font-weight:700;">HOW YOUR VIDEO IS CREATED · ${doc.docId}</div>
@@ -1805,8 +2624,8 @@
       function renderLivePreview() {
         const preview = document.getElementById('liveA4Preview');
         if (!preview || !currentDoc) return;
-        const tpl = currentDoc.templateStyle || 'obsidian';
-        const isLight = tpl === 'murphism' || tpl === 'gst-formal';
+        const tpl = currentDoc.templateStyle || 'vzoned-brand';
+        const isLight = tpl === 'vzoned-brand' || tpl === 'murphism' || tpl === 'gst-formal';
         preview.className = 'a4-sheet tpl-' + tpl + (isLight ? ' is-light' : '');
         preview.innerHTML = previewPageNum === 2 ? buildA4Page2Html(currentDoc) : buildA4Page1Html(currentDoc);
 
@@ -1830,8 +2649,14 @@
         document.getElementById('clientGstInput').value = currentDoc.clientGst || '';
         document.getElementById('currencySelect').value = currentDoc.currency || 'INR';
         document.getElementById('taxRateInput').value = currentDoc.taxRate || 0;
-        document.getElementById('discountPctInput').value = currentDoc.discountPct || 0;
+        const dType = currentDoc.discountType || 'flat';
+        document.getElementById('discountTypeSelect').value = dType;
+        document.getElementById('discountValueInput').value = dType === 'flat' ? (currentDoc.discountFlat || 0) : (currentDoc.discountPct || 0);
+        document.getElementById('discountLabelSelect').value = currentDoc.discountLabel || 'Discount';
         document.getElementById('paidAmountInput').value = currentDoc.paidAmount || 0;
+        document.getElementById('advanceNoteInput').value = currentDoc.advanceNote || '';
+        document.getElementById('deliverablesSummaryInput').value = currentDoc.deliverablesSummary || '';
+        document.getElementById('includeRetainersCheck').checked = Boolean(currentDoc.includeRetainers);
         document.getElementById('docNotesInput').value = currentDoc.notes || '';
         document.getElementById('includePipelineCheck').checked = Boolean(currentDoc.includePipelinePage);
         document.getElementById('pipelinePresetSelect').value = currentDoc.videoPipelinePreset || 'reels';
@@ -1840,6 +2665,7 @@
         document.querySelectorAll('#templateStyleGrid .tpl-chip').forEach((c) => c.classList.toggle('active', c.dataset.tpl === currentDoc.templateStyle));
 
         renderLineItemsEditor();
+        renderRetainerPlansEditor();
         renderPipelineStagesEditor();
         renderLivePreview();
       }
@@ -2032,6 +2858,124 @@
           `;
         }
 
+        function getWeekDates(weekOffset) {
+          const now = new Date();
+          const day = now.getDay(); // 0=Sun..6=Sat
+          const diffToMon = (day === 0 ? -6 : 1 - day) + (weekOffset * 7);
+          const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+          const days = [];
+          const names = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+          const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const dt = String(d.getDate()).padStart(2, '0');
+            days.push({
+              iso: `${y}-${m}-${dt}`,
+              dayName: names[i],
+              shortDate: `${dt} ${months[d.getMonth()]}`
+            });
+          }
+          return days;
+        }
+
+        function shiftIsoDays(iso, delta) {
+          const parts = String(iso || todayIso(0)).split('-').map(Number);
+          const d = new Date(parts[0], (parts[1] || 1) - 1, (parts[2] || 1) + delta);
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        const ttCard = document.getElementById('workTimetableCard');
+        if (ttCard) {
+          const weekDays = getWeekDates(timetableWeekOffset);
+          const todayStr = todayIso(0);
+          let gridHtml = '<div class="tt-corner">TIME / DAY</div>';
+          weekDays.forEach((d) => {
+            const isT = d.iso === todayStr;
+            gridHtml += `<div class="tt-day-hdr ${isT ? 'is-today' : ''}"><strong>${d.dayName}${isT ? ' · TODAY' : ''}</strong><span>${d.shortDate}</span></div>`;
+          });
+
+          TIME_SLOTS.forEach((slot) => {
+            gridHtml += `<div class="tt-slot-label"><strong>${slot.label}</strong><span>${slot.range}</span></div>`;
+            weekDays.forEach((d) => {
+              const items = sorted.filter((p) => (p.scheduledDate || todayStr) === d.iso && (p.timeSlot || 'afternoon') === slot.key);
+              if (!items.length) {
+                gridHtml += `<div class="tt-cell is-empty" data-tt-pick-day="${d.iso}" data-tt-pick-slot="${slot.key}" title="Click to schedule block here"><span class="tt-empty-hint">+ Slot</span></div>`;
+              } else {
+                gridHtml += `<div class="tt-cell">` + items.map((p) => {
+                  const pCls = (p.priorityTier || '').startsWith('P0') ? 'p0' : ((p.priorityTier || '').startsWith('P1') ? 'p1' : ((p.priorityTier || '').startsWith('P2') ? 'p2' : 'p3'));
+                  return `
+                    <div class="tt-item ${pCls}">
+                      <div class="tt-item-title">${p.projectTitle}</div>
+                      <div class="tt-item-meta"><span>${p.clientName}</span><strong>${p.completionPct || 0}%</strong></div>
+                      <div class="tt-item-actions">
+                        <button type="button" class="tt-tiny-btn" data-tt-step="${p.projectId}" title="Advance to next workflow stage">+Stage ✓</button>
+                        <button type="button" class="tt-tiny-btn" data-tt-next="${p.projectId}" title="Move to next day">→ +1d</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('') + `</div>`;
+              }
+            });
+          });
+
+          ttCard.innerHTML = `
+            <div class="tt-head">
+              <div>
+                <span class="section-eyebrow">WEEKLY WORK TIMETABLE</span>
+                <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:0.04em;">${weekDays[0].shortDate} — ${weekDays[6].shortDate}</h3>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="mini-btn" id="ttPrevWeekBtn">◀ Prev Week</button>
+                <button type="button" class="mini-btn pay" id="ttTodayWeekBtn">This Week</button>
+                <button type="button" class="mini-btn" id="ttNextWeekBtn">Next Week ▶</button>
+              </div>
+            </div>
+            <div class="tt-scroll"><div class="tt-grid">${gridHtml}</div></div>
+          `;
+
+          document.getElementById('ttPrevWeekBtn')?.addEventListener('click', () => { timetableWeekOffset -= 1; renderProjects(); });
+          document.getElementById('ttTodayWeekBtn')?.addEventListener('click', () => { timetableWeekOffset = 0; renderProjects(); });
+          document.getElementById('ttNextWeekBtn')?.addEventListener('click', () => { timetableWeekOffset += 1; renderProjects(); });
+
+          ttCard.querySelectorAll('[data-tt-pick-day]').forEach((cell) => {
+            cell.addEventListener('click', () => {
+              document.getElementById('projScheduleDateInput').value = cell.dataset.ttPickDay;
+              document.getElementById('projTimeSlotSelect').value = cell.dataset.ttPickSlot;
+              document.getElementById('projTitleInput').focus();
+              showToast('Selected slot: ' + cell.dataset.ttPickDay + ' (' + cell.dataset.ttPickSlot + ')');
+            });
+          });
+
+          ttCard.querySelectorAll('[data-tt-step]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const p = projects.find((x) => x.projectId === btn.dataset.ttStep);
+              if (!p) return;
+              if (!Array.isArray(p.checklist)) p.checklist = [false, false, false, false, false, false];
+              const nextIdx = p.checklist.findIndex((c) => !c);
+              if (nextIdx >= 0) p.checklist[nextIdx] = true;
+              const doneCount = p.checklist.filter(Boolean).length;
+              p.completionPct = Math.round((doneCount / PROJECT_STAGES.length) * 100);
+              p.status = p.completionPct === 100 ? 'Delivered' : (p.completionPct >= 66 ? 'Client Review' : (p.completionPct >= 33 ? 'Editing / CGI' : (p.completionPct > 0 ? 'Pre-Prod' : 'Briefed')));
+              p.updatedAt = new Date().toISOString();
+              saveProjectToStore(p);
+            });
+          });
+
+          ttCard.querySelectorAll('[data-tt-next]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const p = projects.find((x) => x.projectId === btn.dataset.ttNext);
+              if (!p) return;
+              p.scheduledDate = shiftIsoDays(p.scheduledDate || todayIso(0), 1);
+              p.updatedAt = new Date().toISOString();
+              saveProjectToStore(p);
+            });
+          });
+        }
+
         const circ = 163.36;
         if (grid) {
           grid.innerHTML = sorted.map((p) => {
@@ -2039,6 +2983,8 @@
             const offset = circ * (1 - pct / 100);
             const cls = (p.priorityTier || '').startsWith('P0') ? 'st-p0' : ((p.priorityTier || '').startsWith('P1') ? 'st-p1' : ((p.priorityTier || '').startsWith('P2') ? 'st-p2' : 'st-p3'));
             const checks = Array.isArray(p.checklist) ? p.checklist : [false, false, false, false, false, false];
+            const schedDay = p.scheduledDate || todayIso(0);
+            const schedSlot = p.timeSlot || 'afternoon';
             return `
               <article class="project-card" data-proj-id="${p.projectId}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
@@ -2053,6 +2999,19 @@
                   <div class="proj-ring-box">
                     <svg class="proj-ring-svg" viewBox="0 0 64 64"><circle class="proj-ring-bg" cx="32" cy="32" r="26"/><circle class="proj-ring-fill" cx="32" cy="32" r="26" style="stroke-dashoffset:${offset.toFixed(1)}"/></svg>
                     <span class="proj-ring-val">${pct}%</span>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div>
+                    <label class="field-label" style="margin-bottom:3px;font-size:9px;">Scheduled Day</label>
+                    <input type="date" class="vz-input proj-card-date" data-sched-date="${p.projectId}" value="${schedDay}" style="padding:6px 9px;font-size:11px;" />
+                  </div>
+                  <div>
+                    <label class="field-label" style="margin-bottom:3px;font-size:9px;">Timetable Slot</label>
+                    <select class="vz-select proj-card-slot" data-sched-slot="${p.projectId}" style="padding:6px 9px;font-size:11px;">
+                      ${TIME_SLOTS.map((s) => `<option value="${s.key}" ${schedSlot === s.key ? 'selected' : ''}>${s.label} (${s.range})</option>`).join('')}
+                    </select>
                   </div>
                 </div>
 
@@ -2073,6 +3032,25 @@
               </article>
             `;
           }).join('');
+
+          grid.querySelectorAll('[data-sched-date]').forEach((inp) => {
+            inp.addEventListener('change', () => {
+              const p = projects.find((x) => x.projectId === inp.dataset.schedDate);
+              if (!p) return;
+              p.scheduledDate = inp.value || todayIso(0);
+              p.updatedAt = new Date().toISOString();
+              saveProjectToStore(p);
+            });
+          });
+          grid.querySelectorAll('[data-sched-slot]').forEach((sel) => {
+            sel.addEventListener('change', () => {
+              const p = projects.find((x) => x.projectId === sel.dataset.schedSlot);
+              if (!p) return;
+              p.timeSlot = sel.value || 'afternoon';
+              p.updatedAt = new Date().toISOString();
+              saveProjectToStore(p);
+            });
+          });
 
           grid.querySelectorAll('[data-st-proj]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -2170,16 +3148,35 @@
         applyTheme(activeTheme, false);
         updateSyncBadge();
 
-        // Populate client presets, packages, and Apps Script preview
+        // Populate quote presets, client presets, grouped rate-card packages, and Apps Script preview
+        const qSel = document.getElementById('quotePresetSelect');
+        if (qSel && !qSel.options.length) {
+          qSel.innerHTML = '<option value="">— Load Initial Quote Preset —</option>' +
+            (window.VZPdfEngine.QUOTE_TEMPLATES || []).map((q, idx) => `<option value="${idx}">${q.label}</option>`).join('');
+        }
         const cSel = document.getElementById('clientPresetSelect');
         if (cSel && !cSel.options.length) {
-          cSel.innerHTML = '<option value="">— Pick Portfolio Brand or Type Below —</option>' +
+          cSel.innerHTML = '<option value="">— Pick Portfolio Client —</option>' +
             window.VZPdfEngine.PORTFOLIO_CLIENTS.map((c, idx) => `<option value="${idx}">${c.name}</option>`).join('');
         }
         const pSel = document.getElementById('packagePicker');
         if (pSel && !pSel.options.length) {
-          pSel.innerHTML = window.VZPdfEngine.STUDIO_PRESET_PACKAGES.map((p, idx) => `<option value="${idx}">${p.title}</option>`).join('');
+          const fmtPkg = window.VZPdfEngine.formatMoney;
+          const groups = new Map();
+          window.VZPdfEngine.STUDIO_PRESET_PACKAGES.forEach((p, idx) => {
+            const g = p.group || 'Studio Packages';
+            if (!groups.has(g)) groups.set(g, []);
+            groups.get(g).push({ p, idx });
+          });
+          let optHtml = '';
+          groups.forEach((arr, gName) => {
+            optHtml += `<optgroup label="${gName}">` +
+              arr.map(({ p, idx }) => `<option value="${idx}">${p.title} (${fmtPkg(p.rateInr, 'INR')})</option>`).join('') +
+              `</optgroup>`;
+          });
+          pSel.innerHTML = optHtml;
         }
+        renderRateCardDrawer();
 
         document.getElementById('cfgWebAppUrl').value = studioCfg.webAppUrl || '';
         document.getElementById('cfgStudioEntity').value = studioCfg.studioEntity || '';
@@ -2188,6 +3185,7 @@
         document.getElementById('cfgUpiId').value = studioCfg.upiId || '';
         document.getElementById('cfgBankInfo').value = studioCfg.bankInfo || '';
         document.getElementById('cfgStudioGst').value = studioCfg.studioGst || '';
+        document.getElementById('cfgStudioInstagram').value = studioCfg.studioInstagram || '';
 
         fetch('docs/vzoned-apps-script.gs').then((r) => r.ok ? r.text() : '').then((txt) => {
           const box = document.getElementById('appsScriptPreview');
@@ -2195,7 +3193,11 @@
         }).catch(() => {});
 
         await syncFromSheet();
-        if (!currentDoc) currentDoc = createFreshDoc('Invoice');
+        if (!currentDoc) {
+          currentDoc = invoices.length ? JSON.parse(JSON.stringify(invoices[0])) : createFreshDoc('Quotation');
+        }
+        const schedInp = document.getElementById('projScheduleDateInput');
+        if (schedInp && !schedInp.value) schedInp.value = todayIso(0);
         syncBuilderInputsFromDoc();
       }
 
@@ -2206,7 +3208,20 @@
         try {
           const cfgRaw = JSON.parse(safeGet(CFG_KEY) || '{}');
           Object.assign(studioCfg, cfgRaw);
+          if (studioCfg.studioEntity === 'Vaibhav Patil (VZONED)') studioCfg.studioEntity = 'VAIBHAV PATIL';
+          if (studioCfg.studioPhone === '+91 95750 91584') studioCfg.studioPhone = '+91-9575091584, +91-9303731642';
+          if (String(studioCfg.studioTagline || '').startsWith('Video Editing • CGI')) studioCfg.studioTagline = 'VIDEO EDITOR • GRAPHIC DESIGNER';
+          if (!studioCfg.studioInstagram) studioCfg.studioInstagram = '@vzoned & @__paav';
+          if (!studioCfg.sheetUrl) studioCfg.sheetUrl = 'https://docs.google.com/spreadsheets/d/19f02cyf701wwHYZv5WpdXfAsC2CDta-5EHUYuB__tR4/edit?usp=drivesdk';
         } catch (_) {}
+
+        if (safeGet(CLEAN_SLATE_KEY) !== '1') {
+          try {
+            sessionStorage.removeItem(CACHE_DRAFT_KEY);
+            localStorage.removeItem(CACHE_DRAFT_KEY);
+          } catch (_) {}
+          safeSet(CLEAN_SLATE_KEY, '1');
+        }
         try {
           const cacheRaw = JSON.parse((studioCfg.webAppUrl ? '' : (sessionStorage.getItem(CACHE_DRAFT_KEY) || '')) || '{}');
           if (Array.isArray(cacheRaw.invoices)) invoices = cacheRaw.invoices;
@@ -2370,6 +3385,10 @@
           });
         });
         document.getElementById('syncNowTopBtn').addEventListener('click', syncFromSheet);
+        document.getElementById('downloadRateCardOvBtn')?.addEventListener('click', async () => {
+          await window.VZPdfEngine.downloadRateCardPdf(studioCfg, { mode: 'atelier', currency: currentDoc?.currency || 'INR' });
+          showToast('✓ Downloaded 2-Page Studio Price List & Workflow PDF');
+        });
 
         // Doc Type & Template Style switches
         document.querySelectorAll('#docTypeSeg .seg-btn').forEach((btn) => {
@@ -2378,7 +3397,7 @@
             if (!currentDoc.docId || /^VZ-(INV|QTE|PRF)-/.test(currentDoc.docId)) currentDoc.docId = nextDocId(currentDoc.docType);
             if (currentDoc.docType === 'Quotation') {
               currentDoc.includePipelinePage = true;
-              currentDoc.templateStyle = 'pipeline-quote';
+              if (!currentDoc.templateStyle) currentDoc.templateStyle = 'vzoned-brand';
               currentDoc.status = 'Draft';
             }
             syncBuilderInputsFromDoc();
@@ -2397,8 +3416,10 @@
           ['docIdInput', 'docId'], ['issueDateInput', 'issueDate'], ['dueDateInput', 'dueDate'],
           ['docStatusSelect', 'status'], ['clientNameInput', 'clientName'], ['clientBrandInput', 'clientBrand'],
           ['clientEmailInput', 'clientEmail'], ['clientPhoneInput', 'clientPhone'], ['clientGstInput', 'clientGst'],
-          ['currencySelect', 'currency'], ['taxRateInput', 'taxRate'], ['discountPctInput', 'discountPct'],
-          ['paidAmountInput', 'paidAmount'], ['docNotesInput', 'notes']
+          ['currencySelect', 'currency'], ['taxRateInput', 'taxRate'],
+          ['paidAmountInput', 'paidAmount'], ['advanceNoteInput', 'advanceNote'],
+          ['deliverablesSummaryInput', 'deliverablesSummary'], ['discountLabelSelect', 'discountLabel'],
+          ['docNotesInput', 'notes']
         ];
         liveMap.forEach(([elId, field]) => {
           document.getElementById(elId)?.addEventListener('input', (e) => {
@@ -2408,8 +3429,76 @@
               currentDoc.paidAmount = currentDoc.totalAmount;
               document.getElementById('paidAmountInput').value = currentDoc.paidAmount;
             }
+            if (field === 'currency') renderRateCardDrawer();
             renderLivePreview();
           });
+        });
+
+        const syncDiscountField = () => {
+          const val = Number(document.getElementById('discountValueInput').value) || 0;
+          const mode = document.getElementById('discountTypeSelect').value || 'flat';
+          currentDoc.discountType = mode;
+          if (mode === 'flat') currentDoc.discountFlat = val;
+          else currentDoc.discountPct = val;
+          renderLivePreview();
+        };
+        document.getElementById('discountValueInput')?.addEventListener('input', syncDiscountField);
+        document.getElementById('discountTypeSelect')?.addEventListener('change', syncDiscountField);
+
+        document.querySelectorAll('.adv-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentDoc.advanceNote = btn.dataset.adv || '';
+            document.getElementById('advanceNoteInput').value = currentDoc.advanceNote;
+            renderLivePreview();
+          });
+        });
+
+        document.getElementById('includeRetainersCheck')?.addEventListener('change', (e) => {
+          currentDoc.includeRetainers = e.target.checked;
+          if (!Array.isArray(currentDoc.retainerPlans) || !currentDoc.retainerPlans.length) {
+            currentDoc.retainerPlans = defaultRetainerPlans();
+          }
+          renderRetainerPlansEditor();
+          renderLivePreview();
+        });
+
+        document.getElementById('toggleRateCardBtn')?.addEventListener('click', () => {
+          const dr = document.getElementById('rateCardDrawer');
+          if (!dr) return;
+          const opening = !dr.classList.contains('open');
+          dr.classList.toggle('open', opening);
+          if (opening) renderRateCardDrawer();
+        });
+
+        document.getElementById('quotePresetSelect')?.addEventListener('change', (e) => {
+          if (e.target.value === '') return;
+          const tpl = (window.VZPdfEngine.QUOTE_TEMPLATES || [])[Number(e.target.value)];
+          if (!tpl) return;
+          currentDoc.docType = 'Quotation';
+          if (!currentDoc.docId || /^VZ-(INV|QTE|PRF)-/.test(currentDoc.docId)) {
+            currentDoc.docId = nextDocId('Quotation');
+          }
+          currentDoc.status = 'Draft';
+          currentDoc.templateStyle = 'vzoned-brand';
+          currentDoc.clientName = tpl.clientName || '';
+          currentDoc.clientBrand = tpl.clientBrand || '';
+          currentDoc.deliverablesSummary = tpl.deliverablesSummary || '';
+          currentDoc.advanceNote = tpl.advanceNote || '60% Advance payment required.';
+          currentDoc.discountType = tpl.discountType || 'flat';
+          currentDoc.discountFlat = Number(tpl.discountValue) || 0;
+          currentDoc.discountLabel = tpl.discountLabel || 'Discount';
+          currentDoc.includeRetainers = Boolean(tpl.includeRetainers);
+          if (Array.isArray(tpl.retainerPlans) && tpl.retainerPlans.length) {
+            currentDoc.retainerPlans = JSON.parse(JSON.stringify(tpl.retainerPlans));
+          }
+          currentDoc.lineItems = JSON.parse(JSON.stringify(tpl.lineItems || []));
+          const pKey = tpl.pipelinePreset || 'reels';
+          if (window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES[pKey]) {
+            currentDoc.videoPipelinePreset = pKey;
+            currentDoc.videoPipeline = JSON.parse(JSON.stringify(window.VZPdfEngine.DEFAULT_VIDEO_PIPELINES[pKey]));
+          }
+          syncBuilderInputsFromDoc();
+          showToast('Loaded Quote Preset: ' + (tpl.clientName || tpl.label));
         });
 
         document.getElementById('clientPresetSelect').addEventListener('change', (e) => {
@@ -2427,7 +3516,7 @@
           const pkg = window.VZPdfEngine.STUDIO_PRESET_PACKAGES[Number(document.getElementById('packagePicker').value) || 0];
           if (!pkg) return;
           const rate = currentDoc.currency === 'USD' ? pkg.rateUsd : pkg.rateInr;
-          currentDoc.lineItems.push({ desc: pkg.title, sac: pkg.sacCode, qty: 1, rate });
+          currentDoc.lineItems.push({ desc: pkg.title, subNote: pkg.subNote || '', sac: pkg.sacCode, qty: 1, rate });
           renderLineItemsEditor();
           renderLivePreview();
         });
@@ -2477,9 +3566,9 @@
           syncBuilderInputsFromDoc();
         });
 
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
           recalcDocTotals(currentDoc);
-          window.VZPdfEngine.downloadPdfDocument(currentDoc, studioCfg);
+          await window.VZPdfEngine.downloadPdfDocument(currentDoc, studioCfg);
           showToast('✓ Downloaded ' + currentDoc.docId + '.pdf');
         });
 
@@ -2539,6 +3628,8 @@
             clientName: document.getElementById('projClientInput').value.trim(),
             projectTitle: document.getElementById('projTitleInput').value.trim(),
             category: document.getElementById('projCatSelect').value,
+            scheduledDate: document.getElementById('projScheduleDateInput').value || todayIso(0),
+            timeSlot: document.getElementById('projTimeSlotSelect').value || 'afternoon',
             urgencyScore: u,
             impactScore: i,
             effortScore: eff,
@@ -2553,6 +3644,8 @@
           };
           saveProjectToStore(proj);
           e.target.reset();
+          document.getElementById('projScheduleDateInput').value = todayIso(0);
+          document.getElementById('projTimeSlotSelect').value = 'afternoon';
           updatePriorityPreview();
         });
 
@@ -2565,6 +3658,7 @@
           studioCfg.upiId = document.getElementById('cfgUpiId').value.trim();
           studioCfg.bankInfo = document.getElementById('cfgBankInfo').value.trim();
           studioCfg.studioGst = document.getElementById('cfgStudioGst').value.trim();
+          studioCfg.studioInstagram = document.getElementById('cfgStudioInstagram').value.trim();
           persistLocalCache();
           updateSyncBadge();
           await syncFromSheet();

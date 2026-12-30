@@ -3711,6 +3711,9 @@
               <a href="tel:+919575091584" class="contact-pill"><span>☏</span> +91 95750 91584</a>
               <a href="tel:+919303731642" class="contact-pill"><span>☏</span> +91 93037 31642</a>
               <a href="about.html" class="contact-pill"><span>🪪</span> About &amp; Digital Card ↗</a>
+              <button type="button" class="contact-pill" id="downloadPriceListBtn" style="border-color: rgba(192,132,252,0.5); background: rgba(157,80,187,0.16);">
+                <span>📄</span> Studio Price List &amp; Workflow <strong>PDF ⬇</strong>
+              </button>
             </div>
           </div>
 
@@ -3747,6 +3750,7 @@
       </p>
       <div class="footer-tools-row">
         <button type="button" class="footer-pill-btn" id="assetManagerBtn">⚙ Drive Asset Manager</button>
+        <button type="button" class="footer-pill-btn" id="footerRateCardBtn">📄 Price List &amp; Workflow PDF</button>
         <button type="button" class="footer-pill-btn" id="retroTvBtn" title="Experimental Lab">📺 Retro TV</button>
         <a href="admin.html" class="footer-pill-btn" id="studioAdminBtn" title="Owner-Only Billing &amp; Priority Portal">🔒 Studio Admin</a>
       </div>
@@ -3767,6 +3771,7 @@
   <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
 
   <script src="assets/vz-reactbits.js"></script>
+  <script src="assets/vz-pdf.js?v=6"></script>
   <script>
     (() => {
       'use strict';
@@ -9617,6 +9622,18 @@ void main() {
         document.getElementById('vzModalClose').addEventListener('click', closeVzModal);
         document.getElementById('vzModal').addEventListener('click', (e) => { if (e.target.id === 'vzModal') closeVzModal(); });
         document.getElementById('assetManagerBtn').addEventListener('click', openAssetManagerModal);
+        const triggerClientRateCardDownload = async () => {
+          if (!window.VZPdfEngine?.downloadRateCardPdf) return;
+          await window.VZPdfEngine.downloadRateCardPdf({
+            studioEntity: 'VAIBHAV PATIL',
+            studioPhone: '+91-9575091584, +91-9303731642',
+            studioEmail: 'patilvaibhav5619@gmail.com',
+            studioInstagram: '@vzoned & @__paav'
+          }, { mode: 'atelier', currency: 'INR' });
+          showToast('✓ Downloaded VZONED 2026 Rate Card & Workflow PDF');
+        };
+        document.getElementById('downloadPriceListBtn')?.addEventListener('click', triggerClientRateCardDownload);
+        document.getElementById('footerRateCardBtn')?.addEventListener('click', triggerClientRateCardDownload);
         if (window.location.hash === '#prompt-tool') {
           setTimeout(() => openPromptToolModal(), 250);
         }
