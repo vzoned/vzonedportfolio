@@ -1758,7 +1758,7 @@
   <div class="vz-toast" id="vzToast" role="status" aria-live="polite"></div>
 
   <script src="assets/vz-reactbits.js?v=2"></script>
-  <script src="assets/vz-pdf.js?v=6"></script>
+  <script src="assets/vz-pdf.js?v=8"></script>
   <script>
     (() => {
       'use strict';
@@ -1770,7 +1770,7 @@
       const DEVICE_TOKEN_KEY = 'vz_admin_device_token_v1';
       const WEBAUTHN_ID_KEY = 'vz_admin_webauthn_id_v1';
       const CACHE_DRAFT_KEY = 'vz_admin_workspace_cache_v1';
-      const CLEAN_SLATE_KEY = 'vz_clean_workspace_v3';
+      const CLEAN_SLATE_KEY = 'vz_clean_workspace_v4';
 
       const TIME_SLOTS = [
         { key: 'morning', label: 'Morning', range: '09:00 – 13:00' },
@@ -1919,6 +1919,7 @@
       function seedInitialExamplesIfEmpty() {
         if (invoices.length || projects.length) return;
 
+        // 1. Himanshu & Priya Wedding Invitation (Unpaid Quotation)
         const himanshuQuote = createFreshDoc('Quotation');
         himanshuQuote.docId = 'VZ-QTE-2026-001';
         himanshuQuote.docType = 'Quotation';
@@ -1946,9 +1947,122 @@
         recalcDocTotals(himanshuQuote);
         himanshuQuote.paidAmount = 0;
 
-        invoices = [himanshuQuote];
+        // 2. Samxink Tattoo Studio — Aug–Dec Cumulative Statement (₹8,400 gross | ₹1,300 paid | ₹7,100 due)
+        const samxinkInv = createFreshDoc('Invoice');
+        samxinkInv.docId = 'VZ-INV-2026-SAMX';
+        samxinkInv.docType = 'Invoice';
+        samxinkInv.templateStyle = 'vzoned-brand';
+        samxinkInv.status = 'Partial';
+        samxinkInv.issueDate = '2026-12-30';
+        samxinkInv.dueDate = '2027-01-05';
+        samxinkInv.clientName = 'Samxink Tattoo Studio';
+        samxinkInv.clientBrand = 'Samxink Tattoo Studio · Indore';
+        samxinkInv.clientPhone = '6262828242';
+        samxinkInv.deliverablesSummary = '2 Tattoo Graphics (Aug–Sep)\n27 Completed Reels (Aug–Dec)\n4 Complimentary Fun Reels';
+        samxinkInv.advanceNote = '₹800 paid (Aug–Sep) + ₹500 paid (Nov–Dec) = ₹1,300 received.';
+        samxinkInv.includePipelinePage = false;
+        samxinkInv.notes = 'Copied from Aug–Dec sheet: Gross ₹8,400/- minus ₹1,300/- received = ₹7,100/- Balance Due.';
+        samxinkInv.lineItems = [
+          {
+            desc: 'Aug–Sep: Tattoo Graphics (Graphic 1 & Graphic 2)',
+            subNote: 'Static tattoo design creatives',
+            sac: '998313',
+            qty: 2,
+            rate: 150
+          },
+          {
+            desc: 'Aug–Sep: Tattoo Reels (Reel 1, Dog, Dhruv, Review, Yuvraj, Madara, Ganpati + 4 Fun @ ₹0)',
+            subNote: '11 Aug–Sep reels delivered (4 complimentary)',
+            sac: '998386',
+            qty: 7,
+            rate: 300
+          },
+          {
+            desc: 'Oct: Tattoo Reels (Bigg Boss, Tatakae, Aaru 1, Uday 1, Uday 2, Uday 3)',
+            subNote: 'October deliverables batch (Subtotal ₹1,800/-)',
+            sac: '998386',
+            qty: 6,
+            rate: 300
+          },
+          {
+            desc: 'Nov–Dec: Tattoo Reels (Uday 4, Baldwin, Aaru 2, White/Color Ink, Lioness, Artist Kya Hai, Badi Machli, Chinese Neck, Billi, GTA VI, Goku Vagita, Tulip, Bird)',
+            subNote: '14 completed Nov–Dec reels (Subtotal ₹4,200/-)',
+            sac: '998386',
+            qty: 14,
+            rate: 300
+          }
+        ];
+        recalcDocTotals(samxinkInv);
+        samxinkInv.paidAmount = 1300;
 
-        const p1 = computePriority(9, 8, 4);
+        // 3. Nature Art Studio (Nail Art) — Aug–Dec Cumulative Statement (₹2,200 unpaid)
+        const natureInv = createFreshDoc('Invoice');
+        natureInv.docId = 'VZ-INV-2026-NAIL';
+        natureInv.docType = 'Invoice';
+        natureInv.templateStyle = 'vzoned-brand';
+        natureInv.status = 'Unpaid';
+        natureInv.issueDate = '2026-12-30';
+        natureInv.dueDate = '2027-01-05';
+        natureInv.clientName = 'Nature Art Studio (Nail Art)';
+        natureInv.clientBrand = 'Nature Nail Art Studio';
+        natureInv.deliverablesSummary = '3 Posters + 1 AI Reel (Aug–Sep)\n4 Promo/Inauguration Reels\nSreenathji & Leena Ma\'am Reels';
+        natureInv.advanceNote = 'Aug–Dec billing cycle pending settlement.';
+        natureInv.includePipelinePage = false;
+        natureInv.notes = 'Copied from Aug–Dec sheet: Aug–Sep ₹1,600 + Oct ₹300 + Nov–Dec ₹300 = ₹2,200/- Balance Due.';
+        natureInv.lineItems = [
+          {
+            desc: 'Aug–Sep Posters (Nature Nail Art Poster, Inauguration Poster, Studio Poster)',
+            subNote: '3 promotional posters @ ₹150/-',
+            sac: '998313',
+            qty: 3,
+            rate: 150
+          },
+          {
+            desc: 'Aug–Sep Nature Nail Art AI Reel',
+            subNote: 'AI reel deliverable',
+            sac: '998386',
+            qty: 1,
+            rate: 150
+          },
+          {
+            desc: 'Aug–Sep Promo / BGM Reels (We Are Ready, BGM Reel)',
+            subNote: '2 motion/audio reels @ ₹200/-',
+            sac: '998386',
+            qty: 2,
+            rate: 200
+          },
+          {
+            desc: 'Aug–Sep Inauguration Reels (Inauguration 1, Inauguration 2)',
+            subNote: '2 launch reels @ ₹300/-',
+            sac: '998386',
+            qty: 2,
+            rate: 300
+          },
+          {
+            desc: 'Oct Deliverable: Sreenathji Reel',
+            subNote: 'October cycle deliverable',
+            sac: '998386',
+            qty: 1,
+            rate: 300
+          },
+          {
+            desc: 'Nov–Dec Deliverable: Leena Ma\'am Reel',
+            subNote: 'Nov–Dec cycle deliverable',
+            sac: '998386',
+            qty: 1,
+            rate: 300
+          }
+        ];
+        recalcDocTotals(natureInv);
+        natureInv.paidAmount = 0;
+
+        invoices = [himanshuQuote, samxinkInv, natureInv];
+
+        const p0 = computePriority(9, 8, 4);
+        const pToday = computePriority(9, 6, 3);
+        const pNext = computePriority(8, 6, 3);
+        const pQueue = computePriority(6, 6, 4);
+
         projects = [
           {
             projectId: 'VZ-PRJ-001',
@@ -1960,14 +2074,94 @@
             urgencyScore: 9,
             impactScore: 8,
             effortScore: 4,
-            priorityScore: p1.score,
-            priorityTier: p1.tier,
+            priorityScore: p0.score,
+            priorityTier: p0.tier,
             status: 'Pre-Prod',
             completionPct: 17,
             deadline: '2027-01-05',
             checklist: [true, false, false, false, false, false],
             linkedDocId: 'VZ-QTE-2026-001',
             notes: 'Animated motion invitation 30–45 sec duration · Quotation Unpaid ₹ 2,500/-',
+            updatedAt: new Date().toISOString()
+          },
+          {
+            projectId: 'VZ-PRJ-SAMX-1',
+            clientName: 'Samxink Tattoo Studio',
+            projectTitle: 'Leg 1 Reel (Today)',
+            category: 'Reels',
+            scheduledDate: todayIso(0),
+            timeSlot: 'evening',
+            urgencyScore: 9,
+            impactScore: 6,
+            effortScore: 3,
+            priorityScore: pToday.score,
+            priorityTier: pToday.tier,
+            status: 'Briefed',
+            completionPct: 0,
+            deadline: todayIso(0),
+            checklist: [false, false, false, false, false, false],
+            linkedDocId: 'VZ-INV-2026-SAMX',
+            notes: 'Copied from Nov dec pending list: "Leg 1 -> today"',
+            updatedAt: new Date().toISOString()
+          },
+          {
+            projectId: 'VZ-PRJ-SAMX-2',
+            clientName: 'Samxink Tattoo Studio',
+            projectTitle: 'Leg 2 Reel (Next)',
+            category: 'Reels',
+            scheduledDate: todayIso(1),
+            timeSlot: 'morning',
+            urgencyScore: 8,
+            impactScore: 6,
+            effortScore: 3,
+            priorityScore: pNext.score,
+            priorityTier: pNext.tier,
+            status: 'Briefed',
+            completionPct: 0,
+            deadline: todayIso(1),
+            checklist: [false, false, false, false, false, false],
+            linkedDocId: 'VZ-INV-2026-SAMX',
+            notes: 'Copied from Nov dec pending list: "Leg 2 -> next"',
+            updatedAt: new Date().toISOString()
+          },
+          {
+            projectId: 'VZ-PRJ-SAMX-3',
+            clientName: 'Samxink Tattoo Studio',
+            projectTitle: 'Whale Reel (After Leg)',
+            category: 'Reels',
+            scheduledDate: todayIso(1),
+            timeSlot: 'afternoon',
+            urgencyScore: 6,
+            impactScore: 6,
+            effortScore: 4,
+            priorityScore: pQueue.score,
+            priorityTier: pQueue.tier,
+            status: 'Briefed',
+            completionPct: 0,
+            deadline: todayIso(2),
+            checklist: [false, false, false, false, false, false],
+            linkedDocId: 'VZ-INV-2026-SAMX',
+            notes: 'Copied from Nov dec pending list: "Whale -> after leg"',
+            updatedAt: new Date().toISOString()
+          },
+          {
+            projectId: 'VZ-PRJ-SAMX-4',
+            clientName: 'Samxink Tattoo Studio',
+            projectTitle: 'Choti Machli, Gloves & Gangnam Style Reels',
+            category: 'Reels',
+            scheduledDate: todayIso(2),
+            timeSlot: 'afternoon',
+            urgencyScore: 6,
+            impactScore: 6,
+            effortScore: 4,
+            priorityScore: pQueue.score,
+            priorityTier: pQueue.tier,
+            status: 'Briefed',
+            completionPct: 0,
+            deadline: todayIso(3),
+            checklist: [false, false, false, false, false, false],
+            linkedDocId: 'VZ-INV-2026-SAMX',
+            notes: 'Copied from Nov dec pending backlog (Choti machli, Gloves, Gangnum Style)',
             updatedAt: new Date().toISOString()
           }
         ];
@@ -2154,15 +2348,22 @@
 
       function renderOverview() {
         const fmt = window.VZPdfEngine.formatMoney;
-        const paidInr = invoices.filter((x) => String(x.status).toLowerCase() === 'paid' && (x.currency || 'INR') === 'INR').reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
-        const paidUsd = invoices.filter((x) => String(x.status).toLowerCase() === 'paid' && x.currency === 'USD').reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
+        const collectedAmt = (x) => {
+          const st = String(x.status || '').toLowerCase();
+          if (st === 'paid') return Math.max(Number(x.paidAmount) || 0, Number(x.totalAmount) || 0);
+          return Number(x.paidAmount) || 0;
+        };
+        const paidInr = invoices.filter((x) => (x.currency || 'INR') === 'INR').reduce((s, x) => s + collectedAmt(x), 0);
+        const paidUsd = invoices.filter((x) => x.currency === 'USD').reduce((s, x) => s + collectedAmt(x), 0);
         const unpaidInr = invoices.filter((x) => ['unpaid', 'partial'].includes(String(x.status).toLowerCase()) && (x.currency || 'INR') === 'INR').reduce((s, x) => s + Math.max(0, (Number(x.totalAmount) || 0) - (Number(x.paidAmount) || 0)), 0);
         const openQuotes = invoices.filter((x) => x.docType === 'Quotation');
         const quoteTotalInr = openQuotes.filter((x) => (x.currency || 'INR') === 'INR').reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
         const avgPct = projects.length ? Math.round(projects.reduce((s, p) => s + (Number(p.completionPct) || 0), 0) / projects.length) : 0;
 
+        const paidDocs = invoices.filter((x) => String(x.status).toLowerCase() === 'paid').length;
+        const partialDocs = invoices.filter((x) => String(x.status).toLowerCase() === 'partial').length;
         document.getElementById('kpiPaidVal').textContent = fmt(paidInr, 'INR');
-        document.getElementById('kpiPaidSub').textContent = invoices.filter((x) => String(x.status).toLowerCase() === 'paid').length + ' paid' + (paidUsd > 0 ? ' + ' + fmt(paidUsd, 'USD') : '');
+        document.getElementById('kpiPaidSub').textContent = paidDocs + ' paid' + (partialDocs ? ' + ' + partialDocs + ' partial' : '') + (paidUsd > 0 ? ' + ' + fmt(paidUsd, 'USD') : '');
         document.getElementById('kpiUnpaidVal').textContent = fmt(unpaidInr, 'INR');
         document.getElementById('kpiUnpaidSub').textContent = invoices.filter((x) => ['unpaid', 'partial'].includes(String(x.status).toLowerCase())).length + ' awaiting clearance';
         document.getElementById('kpiQuoteVal').textContent = fmt(quoteTotalInr, 'INR');

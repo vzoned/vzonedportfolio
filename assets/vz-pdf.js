@@ -235,6 +235,8 @@
 
   const PORTFOLIO_CLIENTS = [
     { name: 'Himanshu & Priya Wedding Invitation', email: '', phone: '7999033794', brand: 'Himanshu & Priya' },
+    { name: 'Samxink Tattoo Studio', email: '', phone: '6262828242', brand: 'Samxink Tattoo Studio · Mahalaxmi Nagar, Indore' },
+    { name: 'Nature Art Studio (Nail Art)', email: '', phone: '', brand: 'Nature Art Studio · Nail Art' },
     { name: 'Murphism', email: 'hello@murphism.com', phone: '+91-9575091584', brand: 'MURPHISM · Indore' },
     { name: 'Airbnb', email: '', phone: '', brand: 'Airbnb Campaign Proposal' },
     { name: 'ScaleUp.Co', email: 'growth@scaleup.co', phone: '', brand: 'ScaleUp.Co Studio Partner · Indore' },
@@ -645,10 +647,10 @@
     const cur = doc.currency || 'INR';
     let itemsHeight = 0;
     const preparedRows = items.slice(0, 8).map((it) => {
-      const wrappedDesc = wrapTextLines(ctx, it.desc || 'Creative Deliverable', 490);
+      const wrappedDesc = wrapTextLines(ctx, it.desc || 'Creative Deliverable', 490).slice(0, 4);
       const hasSub = Boolean(it.subNote && String(it.subNote).trim());
-      const wrappedSub = hasSub ? wrapTextLines(ctx, it.subNote, 490).slice(0, 2) : [];
-      const rowH = (wrappedDesc.length > 1 ? 58 : 38) + (wrappedSub.length * 24) + 10;
+      const wrappedSub = hasSub ? wrapTextLines(ctx, it.subNote, 490).slice(0, 3) : [];
+      const rowH = (wrappedDesc.length * 25 + 14) + (wrappedSub.length * 23);
       itemsHeight += rowH;
       return { it, wrappedDesc, wrappedSub, rowH };
     });
@@ -685,13 +687,13 @@
     preparedRows.forEach(({ it, wrappedDesc, wrappedSub, rowH }) => {
       ctx.fillStyle = '#18181b';
       ctx.font = '600 19px Inter, sans-serif';
-      wrappedDesc.slice(0, 2).forEach((ln, li) => {
+      wrappedDesc.forEach((ln, li) => {
         ctx.fillText(ln, 134, ry + li * 25);
       });
       if (wrappedSub.length) {
         ctx.fillStyle = '#3f3f46';
-        ctx.font = '400 17px Inter, sans-serif';
-        const baseSubY = ry + (wrappedDesc.length > 1 ? 50 : 28);
+        ctx.font = '400 16.5px Inter, sans-serif';
+        const baseSubY = ry + wrappedDesc.length * 25 + 2;
         wrappedSub.forEach((sln, si) => ctx.fillText(sln, 134, baseSubY + si * 22));
       }
 
